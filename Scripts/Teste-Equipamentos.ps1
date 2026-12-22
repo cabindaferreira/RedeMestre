@@ -171,7 +171,7 @@ foreach ($f in $ferramentas) {
     Start-Sleep 2
     $null = Elemento $p $f ([System.Windows.Automation.ControlType]::Text)
     Captura "ferramenta-$([array]::IndexOf($ferramentas, $f) + 1)"
-    Clicar $p "Todas as ferramentas"
+    Clicar $p "Todas as ferramentas" ([System.Windows.Automation.ControlType]::Text)
     Start-Sleep 1
 }
 # Definicoes e regresso pela barra de cima

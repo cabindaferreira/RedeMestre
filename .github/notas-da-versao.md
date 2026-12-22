@@ -13,8 +13,10 @@ Os ficheiros não têm assinatura digital, por isso o Windows pode mostrar um av
 - **Equipamentos**: inventário da rede, com aviso de equipamentos novos e desligados.
 - **Diagnosticar**: encontra problemas de rede do computador, como conflitos de IP, e tem reparações de um clique. Funciona sem internet.
 - **Configurar**: tarefas comuns em routers e switches sem escrever comandos, por SSH ou cabo de consola.
-- **Patch panels**: que tomada está ligada a que porta do switch.
-- Novo aspecto azul-noite e ciano.
+- **Patch panels**: o painel desenhado, com as portas livres e as cores das VLANs. Carregue numa porta para ver onde vai dar.
+- **Aspecto totalmente novo**: a lista do lado esquerdo deu lugar a seis páginas no topo da janela, com cores claras e outro tipo de letra. Quem preferir escuro muda em Configurações > Aparência.
+- **Início**: mostra em que ponto a ligação à internet falha, os avisos e as tarefas mais comuns.
+- **Ferramentas**: as 28 ferramentas numa só página, arrumadas pelo que quer fazer, com pesquisa.
 - Instalador `.exe` com tudo incluído.
 
 ## Antes de usar em equipamentos importantes

@@ -931,7 +931,7 @@ Crie um...</value>
     <value>Abrir</value>
   </data>
   <data name="OpenPorts" xml:space="preserve">
-    <value>Open ports</value>
+    <value>Portas abertas</value>
   </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>Abrir licença</value>
@@ -3564,7 +3564,7 @@ Clique direito para mais opções.</value>
     <value>Next scan in {0}</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
-    <value>Scan every</value>
+    <value>Verificar a cada</value>
   </data>
   <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
     <value>Show notification popup on changes</value>

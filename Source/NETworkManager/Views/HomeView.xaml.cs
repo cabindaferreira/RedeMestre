@@ -25,7 +25,8 @@ public partial class HomeView
 
     private void Check()
     {
-        _isOutdated = false;
+        // Checked again the next time if a check is already running
+        _isOutdated = _viewModel.Diagnosis.IsRunning;
         _ = _viewModel.Diagnosis.CheckAsync();
     }
 

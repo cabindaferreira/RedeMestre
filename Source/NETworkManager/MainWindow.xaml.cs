@@ -493,7 +493,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         ConfigureDNSServer();
 
         // Set window title
-        Title = $"NETworkManager {AssemblyManager.Current.Version}";
+        Title = $"RedeMestre {AssemblyManager.Current.Version}";
 
         // Register navigation requests (e.g. from the run command or other applications)
         SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
@@ -1626,7 +1626,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         // Get the application icon for the tray
         using (var iconStream = Application
-                   .GetResourceStream(new Uri("pack://application:,,,/NETworkManager.ico"))?.Stream)
+                   .GetResourceStream(new Uri("pack://application:,,,/RedeMestre.ico"))?.Stream)
         {
             if (iconStream != null)
                 _notifyIcon.Icon = new Icon(iconStream);

@@ -5,16 +5,16 @@
             <Files Include="$(var.NETworkManager.TargetDir)**">
                 <Exclude Files="$(var.NETworkManager.TargetDir)**\*.pdb"/>
                 <Exclude Files="$(var.NETworkManager.TargetDir)WebView2Loader.dll"/>
-                <Exclude Files="$(var.NETworkManager.TargetDir)NETworkManager.exe"/>
+                <Exclude Files="$(var.NETworkManager.TargetDir)RedeMestre.exe"/>
             </Files>
 
             <!-- NETworkManager executable -->
             <Component>
-                <File Id="NETworkManagerExecutable"
-                      Source="$(var.NETworkManager.TargetDir)NETworkManager.exe"
+                <File Id="RedeMestreExecutable"
+                      Source="$(var.NETworkManager.TargetDir)RedeMestre.exe"
                       KeyPath="yes">
                     <!-- Start menu shortcut -->
-                    <Shortcut Name="NETworkManager"
+                    <Shortcut Name="RedeMestre"
                               Directory="ProgramMenuFolder"
                               Advertise="true"
                               Icon="icon.ico"
@@ -24,10 +24,10 @@
 
             <!-- Desktop shortcut -->
             <Component Directory="DesktopFolder">
-                <RegistryValue Root="HKCU" Key="SOFTWARE\NETworkManager" Name="DesktopShortcutEnabled" Value="1"/>
-                <Shortcut Name="NETworkManager"
+                <RegistryValue Root="HKCU" Key="SOFTWARE\RedeMestre" Name="DesktopShortcutEnabled" Value="1"/>
+                <Shortcut Name="RedeMestre"
                           Directory="DesktopFolder"
-                          Target="[#NETworkManagerExecutable]"
+                          Target="[#RedeMestreExecutable]"
                           Icon="icon.ico"
                           Description="A powerful open-source tool for managing networks and troubleshooting network problems!"/>
             </Component>

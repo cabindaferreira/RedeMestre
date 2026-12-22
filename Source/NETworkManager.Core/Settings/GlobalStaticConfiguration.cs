@@ -431,7 +431,7 @@ public static class GlobalStaticConfiguration
 
     // PuTTY
     public static ConnectionMode PuTTY_DefaultConnectionMode => ConnectionMode.SSH;
-    public static string PuTTY_DefaultProfile => "NETworkManager";
+    public static string PuTTY_DefaultProfile => "RedeMestre";
     public static LogMode PuTTY_LogMode => LogMode.SessionLog;
 
     public static string PuTTY_LogPath =>

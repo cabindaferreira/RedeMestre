@@ -3,7 +3,7 @@
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
 		<RootNamespace>NETworkManager</RootNamespace>
-		<AssemblyName>NETworkManager</AssemblyName>
+		<AssemblyName>RedeMestre</AssemblyName>
         <!-- Restore resolves NuGet assets for both RIDs; the active one for a given build is picked below and can be overridden via -p:RuntimeIdentifier / -p:PlatformTarget -->
         <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
         <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
@@ -13,12 +13,12 @@
         <UseWindowsForms>true</UseWindowsForms>		
         <StartupObject>NETworkManager.App</StartupObject>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
-		<ApplicationIcon>NETworkManager.ico</ApplicationIcon>		
-        <Authors>BornToBeRoot</Authors>
-        <PackageProjectUrl>https://github.com/BornToBeRoot/NETworkManager</PackageProjectUrl>
-        <RepositoryUrl>https://github.com/BornToBeRoot/NETworkManager</RepositoryUrl>
+		<ApplicationIcon>RedeMestre.ico</ApplicationIcon>		
+        <Authors>cabindaferreira, BornToBeRoot</Authors>
+        <PackageProjectUrl>https://github.com/cabindaferreira/RedeMestre</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/cabindaferreira/RedeMestre</RepositoryUrl>
         <PackageLicenseFile>NETworkManager.txt</PackageLicenseFile>
-        <PackageIcon>NETworkManager.ico</PackageIcon>
+        <PackageIcon>RedeMestre.ico</PackageIcon>
         <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
         <Description>A powerful open-source tool for managing networks and troubleshooting network problems!</Description>
     </PropertyGroup>
@@ -37,10 +37,10 @@
     </PropertyGroup>
     <ItemGroup>
         <None Remove="log4net.config" />
-        <None Remove="NETworkManager.ico" />
+        <None Remove="RedeMestre.ico" />
         <None Remove="SplashScreen.png" />
         <None Include="..\.editorconfig" Link=".editorconfig" />
-        <None Include="NETworkManager.ico">
+        <None Include="RedeMestre.ico">
             <Pack>True</Pack>
         </None>
     </ItemGroup>
@@ -83,7 +83,7 @@
         <ProjectReference Include="..\NETworkManager.UI\NETworkManager.UI.csproj" />
     </ItemGroup>
     <ItemGroup>
-        <Resource Include="NETworkManager.ico" />
+        <Resource Include="RedeMestre.ico" />
         <Resource Include="SplashScreen.png" />
         <!-- Flags of the languages (LocalizationManager): in the application, a Resource is only compiled into an
              assembly with UseWPF (not in NETworkManager.Core) -->

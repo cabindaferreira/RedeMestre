@@ -33,7 +33,7 @@ public class Firewall
     /// Prefix applied to the <c>DisplayName</c> of every rule managed by NETworkManager.
     /// Used to scope <c>Get-NetFirewallRule</c> queries to only our own rules.
     /// </summary>
-    private const string RuleIdentifier = "NETworkManager_";
+    private const string RuleIdentifier = "RedeMestre_";
 
     /// <summary>
     /// Ensures that only one PowerShell pipeline runs on <see cref="SharedRunspace"/> at a time.

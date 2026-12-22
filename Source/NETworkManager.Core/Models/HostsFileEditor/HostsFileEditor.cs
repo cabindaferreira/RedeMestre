@@ -42,7 +42,7 @@ public static class HostsFileEditor
     /// <summary>
     /// Identifier for the hosts file backup.
     /// </summary>
-    private static string HostsFileBackupIdentifier => "hosts_backup_NETworkManager";
+    private static string HostsFileBackupIdentifier => "hosts_backup_RedeMestre";
 
     /// <summary>
     /// Number of backups to keep.

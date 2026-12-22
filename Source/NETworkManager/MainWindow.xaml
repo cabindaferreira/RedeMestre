@@ -242,29 +242,6 @@
                     </Rectangle>
                 </StackPanel>
             </Button>
-            <Button Command="{Binding OpenWebsiteCommand}"
-                    ToolTip="{x:Static localization:Strings.SupportThisProjectWithADonation}"
-                    CommandParameter="{x:Static resources:Resources.NETworkManager_DonateUrl}"
-                    Cursor="Hand"
-                    Focusable="False">
-                <StackPanel Orientation="Horizontal">
-                    <Rectangle Width="20" Height="20">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Heart}" />
-                        </Rectangle.OpacityMask>
-                        <Rectangle.Style>
-                            <Style TargetType="Rectangle">
-                                <Setter Property="Fill" Value="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
-                                        <Setter Property="Fill" Value="{DynamicResource Brushes.Status.Error}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Rectangle.Style>
-                    </Rectangle>
-                </StackPanel>
-            </Button>
         </mah:WindowCommands>
     </mah:MetroWindow.RightWindowCommands>
     <!-- Title on the left and the run command in the center of the window (like the command center of VS Code) -->

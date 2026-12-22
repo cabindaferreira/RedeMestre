@@ -51,15 +51,10 @@ public partial class App
         StackOrganiser.AnimationsEnabled = () => AppearanceManager.AnimationsEnabled;
 
         var startLog = $@"
-  _   _ _____ _____                    _    __  __                                   
- | \ | | ____|_   _|_      _____  _ __| | _|  \/  | __ _ _ __   __ _  __ _  ___ _ __ 
- |  \| |  _|   | | \ \ /\ / / _ \| '__| |/ / |\/| |/ _` | '_ \ / _` |/ _` |/ _ \ '__|
- | |\  | |___  | |  \ V  V / (_) | |  |   <| |  | | (_| | | | | (_| | (_| |  __/ |   
- |_| \_|_____| |_|   \_/\_/ \___/|_|  |_|\_\_|  |_|\__,_|_| |_|\__,_|\__, |\___|_|   
-                                                                     |___/        
-            
-                                               by BornToBeRoot
-                                               GitHub.com/BornToBeRoot/NETworkManager
+RedeMestre
+https://github.com/cabindaferreira/RedeMestre
+Based on NETworkManager by BornToBeRoot (GPL-3.0)
+
 
                                                Version: {AssemblyManager.Current.Version}
 ";
@@ -77,13 +72,13 @@ public partial class App
         if (CommandLineManager.Current.RestartPid != -1)
         {
             Log.Info(
-                $"Waiting for another NETworkManager process with Pid {CommandLineManager.Current.RestartPid} to exit...");
+                $"Waiting for another RedeMestre process with Pid {CommandLineManager.Current.RestartPid} to exit...");
 
             var processList = Process.GetProcesses();
             var process = processList.FirstOrDefault(x => x.Id == CommandLineManager.Current.RestartPid);
             process?.WaitForExit();
 
-            Log.Info($"NETworkManager process with Pid {CommandLineManager.Current.RestartPid} has been exited.");
+            Log.Info($"RedeMestre process with Pid {CommandLineManager.Current.RestartPid} has been exited.");
         }
 
         // Load system-wide policies
@@ -137,7 +132,7 @@ public partial class App
         {
             // Bring the already running application into the foreground
             Log.Info(
-                "Another NETworkManager process is already running. Trying to bring the window to the foreground...");
+                "Another RedeMestre process is already running. Trying to bring the window to the foreground...");
             SingleInstance.PostMessage(SingleInstance.HWND_BROADCAST, SingleInstance.WM_SHOWME, IntPtr.Zero,
                 IntPtr.Zero);
 
@@ -258,7 +253,7 @@ public partial class App
     /// <param name="e">The event data associated with the application exit event.</param>
     private void Application_Exit(object sender, ExitEventArgs e)
     {
-        Log.Info("Exiting NETworkManager...");
+        Log.Info("Exiting RedeMestre...");
 
         // Save settings, when the application is normally closed (not as second instance, after the help or when the
         // settings can't be loaded / upgraded)

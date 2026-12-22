@@ -27,29 +27,6 @@
                 <TextBlock Text="{x:Static Member=localization:Strings.Welcome}" Style="{StaticResource HeaderTextBlock}" />
                 <TextBlock Text="{x:Static Member=localization:Strings.WelcomeMessage}"
                            Style="{StaticResource ResourceKey=DefaultTextBlock}" Margin="0,0,0,10" TextWrapping="Wrap" />
-                <Button ToolTip="{x:Static localization:Strings.SupportThisProjectWithADonation}"
-              Command="{Binding OpenWebsiteCommand}"
-              CommandParameter="{x:Static resources:Resources.NETworkManager_DonateUrl}"
-              Style="{StaticResource ImageWithTextButton}"                        
-              HorizontalAlignment="Left"
-                        Margin="0,0,0,20">
-                    <Button.Content>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Heart}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                            <TextBlock Grid.Column="1" Grid.Row="0"                                           
-                                       Text="{x:Static localization:Strings.Donate}"
-                                       Style="{StaticResource ButtonWithImageTextBlock}" />
-                        </Grid>
-                    </Button.Content>
-                </Button>
                 <TextBlock Text="{x:Static Member=localization:Strings.Privacy}"
                            Style="{StaticResource ResourceKey=HeaderTextBlock}" />
                 <TextBlock Text="{x:Static Member=localization:Strings.WelcomePrivacyMessage}"

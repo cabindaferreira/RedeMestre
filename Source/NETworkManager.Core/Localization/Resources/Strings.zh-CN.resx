@@ -1798,7 +1798,7 @@
     <value>检查公网 IP 地址</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>感谢使用 NETworkManager！
+    <value>感谢使用 RedeMestre！
 
 如果您喜欢这款软件，请考虑支持其开发——无论是去 GitHub 上点个 Star、进行捐赠，还是简单地分享给他人。您的支持是项目持续发展与成长的动力。</value>
   </data>
@@ -2817,7 +2817,7 @@ URL: https://api.github.com/</value>
 
 仅修改在 PowerShell 设置中配置的 PowerShell 控制台。同时支持 Windows PowerShell 和 PWSH（PowerShell 7 及更高版本）。
 
-点击右上角的帮助/文档按钮（最小化按钮左侧）或访问 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解更多详情。此处记录了将被调整的值。
+点击右上角的帮助/文档按钮（最小化按钮左侧）或访问 https://borntoberoot.net/RedeMestre/Documentation/Settings/Appearance 了解更多详情。此处记录了将被调整的值。
 
 如果再次禁用此选项，将不再修改这些值。但是，不会恢复原始值。</value>
   </data>
@@ -3315,7 +3315,7 @@ URL：https://edns.ip-api.com/</value>
 URL：http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>某些功能使用第三方服务，你可以在下方将其关闭。NETworkManager 不会收集任何数据，也不会向开发者发送任何内容。</value>
+    <value>某些功能使用第三方服务，你可以在下方将其关闭。RedeMestre 不会收集任何数据，也不会向开发者发送任何内容。</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>正在检查 DNS 解析器...</value>
@@ -3488,7 +3488,7 @@ URL：http://ip-api.com/</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>从 Windows 11 24H2 开始，您需要允许程序访问 Wi-Fi 适配器。
 
-打开“Windows 设置 &gt; 隐私和安全性 &gt; 位置”，为桌面应用 / NETworkManager 启用访问权限，然后重启应用程序。</value>
+打开“Windows 设置 &gt; 隐私和安全性 &gt; 位置”，为桌面应用 / RedeMestre 启用访问权限，然后重启应用程序。</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>拖放应用程序以重新排序它们。
@@ -3903,10 +3903,10 @@ URL：http://ip-api.com/</value>
     <value>防火墙规则</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>显示所有活动的 Windows 防火墙规则（例如 Windows 内置规则、其他应用程序创建的规则或组策略创建的规则），而不仅仅是 NETworkManager 管理的规则。非 NETworkManager 管理的规则可以启用、禁用、删除或复制，但不能编辑。来自策略的规则（例如组策略或 MDM）只能复制。</value>
+    <value>显示所有活动的 Windows 防火墙规则（例如 Windows 内置规则、其他应用程序创建的规则或组策略创建的规则），而不仅仅是 RedeMestre 管理的规则。非 RedeMestre 管理的规则可以启用、禁用、删除或复制，但不能编辑。来自策略的规则（例如组策略或 MDM）只能复制。</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>此规则使用了 NETworkManager 不支持的值（例如 RPC 等端口关键字、接口类型的组合、IGMP 等协议或 System 程序）。不支持（尚不支持）编辑或复制该规则，因为这些值会丢失，而且新规则可能会应用于更多流量（例如应用于所有端口）。</value>
+    <value>此规则使用了 RedeMestre 不支持的值（例如 RPC 等端口关键字、接口类型的组合、IGMP 等协议或 System 程序）。不支持（尚不支持）编辑或复制该规则，因为这些值会丢失，而且新规则可能会应用于更多流量（例如应用于所有端口）。</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>由组策略管理。该规则无法在本地更改，但可以复制。</value>
@@ -3945,7 +3945,7 @@ URL：http://ip-api.com/</value>
     <value>应用程序包</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>规则“{0}”使用了以下属性，NETworkManager 不支持这些属性，因此不会复制：
+    <value>规则“{0}”使用了以下属性，RedeMestre 不支持这些属性，因此不会复制：
 
 {1}
 
@@ -3955,10 +3955,10 @@ URL：http://ip-api.com/</value>
     <value>显示所有规则</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>由 NETworkManager 管理。</value>
+    <value>由 RedeMestre 管理。</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>不由 NETworkManager 管理（例如 Windows 内置规则或由其他应用程序创建的规则）。可以启用、禁用、删除或复制该规则，但（暂）不支持编辑。</value>
+    <value>不由 RedeMestre 管理（例如 Windows 内置规则或由其他应用程序创建的规则）。可以启用、禁用、删除或复制该规则，但（暂）不支持编辑。</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>启用规则（{0}）</value>
@@ -3967,12 +3967,12 @@ URL：http://ip-api.com/</value>
     <value>禁用规则（{0}）</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>以下规则不由 NETworkManager 管理（例如 Windows 内置规则或由其他应用程序创建的规则）。更改这些规则可能会影响 Windows 或其他应用程序的网络功能：
+    <value>以下规则不由 RedeMestre 管理（例如 Windows 内置规则或由其他应用程序创建的规则）。更改这些规则可能会影响 Windows 或其他应用程序的网络功能：
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>（暂）不支持编辑不由 NETworkManager 管理的规则，因为这些规则可能使用了对话框中无法显示的属性（例如规则组、服务或 ICMP 类型）。请使用“复制为...”创建该规则的受管理副本。</value>
+    <value>（暂）不支持编辑不由 RedeMestre 管理的规则，因为这些规则可能使用了对话框中无法显示的属性（例如规则组、服务或 ICMP 类型）。请使用“复制为...”创建该规则的受管理副本。</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows 防火墙设置</value>
@@ -4895,7 +4895,7 @@ Cloudflare 可能会记录您的 IP 地址和网络信息。有关详细信息�
     <value>读取 Windows 主机信息</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>通过 SMB（TCP 端口 445）读取每个可达主机的 Windows 主机信息：如果启用了端口扫描且其列表中包含端口 445，则仅针对端口 445 开放的主机，否则针对每个已发现的主机。不使用凭据（SMB / NTLM 协商，不登录）：操作系统和内部版本、计算机名、域和时间偏差。使用凭据（NetApi）：角色（工作站、服务器、域控制器）、描述和工作组；已登录用户和补丁级别（远程注册表）需要主机上的管理员权限。将使用运行 NETworkManager 的用户，或打开该选项卡时所用配置文件 / 组的 Windows 凭据。每个在端口 445 上响应的主机都会收到使用这些凭据的登录（如果通过其 IP 地址访问，则使用 NTLM）- 请仅扫描你信任的网络。</value>
+    <value>通过 SMB（TCP 端口 445）读取每个可达主机的 Windows 主机信息：如果启用了端口扫描且其列表中包含端口 445，则仅针对端口 445 开放的主机，否则针对每个已发现的主机。不使用凭据（SMB / NTLM 协商，不登录）：操作系统和内部版本、计算机名、域和时间偏差。使用凭据（NetApi）：角色（工作站、服务器、域控制器）、描述和工作组；已登录用户和补丁级别（远程注册表）需要主机上的管理员权限。将使用运行 RedeMestre 的用户，或打开该选项卡时所用配置文件 / 组的 Windows 凭据。每个在端口 445 上响应的主机都会收到使用这些凭据的登录（如果通过其 IP 地址访问，则使用 NTLM）- 请仅扫描你信任的网络。</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
     <value>“{0}”的 Windows 凭据（{1}）</value>
@@ -4954,7 +4954,7 @@ Cloudflare 可能会记录您的 IP 地址和网络信息。有关详细信息�
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>用于此选项卡的 Windows 主机信息的 Windows 凭据（也用于重复扫描和“重新扫描”），替代配置文件 / 组的凭据。这些凭据不会保存，关闭选项卡时将被丢弃。如果没有凭据，则使用运行 NETworkManager 的用户。</value>
+    <value>用于此选项卡的 Windows 主机信息的 Windows 凭据（也用于重复扫描和“重新扫描”），替代配置文件 / 组的凭据。这些凭据不会保存，关闭选项卡时将被丢弃。如果没有凭据，则使用运行 RedeMestre 的用户。</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>扫描身份</value>
@@ -4982,7 +4982,7 @@ Cloudflare 可能会记录您的 IP 地址和网络信息。有关详细信息�
     <value>最大登录失败次数</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>使用配置文件 / 组 / 选项卡的 Windows 凭据在凭据所属域之外的主机上（例如在受信任的域中）登录失败的次数，达到后这些凭据将被拒绝且不再用于其他主机。在凭据所属域内的主机上登录失败，或使用不含域的凭据登录失败，会立即拒绝这些凭据。失败次数按帐户对所有选项卡统计，直到关闭 NETworkManager。域控制器可能会将一次失败的登录计为两次（先 Kerberos，再 NTLM）：请将此值保持在你所在域的帐户锁定阈值的一半以下。</value>
+    <value>使用配置文件 / 组 / 选项卡的 Windows 凭据在凭据所属域之外的主机上（例如在受信任的域中）登录失败的次数，达到后这些凭据将被拒绝且不再用于其他主机。在凭据所属域内的主机上登录失败，或使用不含域的凭据登录失败，会立即拒绝这些凭据。失败次数按帐户对所有选项卡统计，直到关闭 RedeMestre。域控制器可能会将一次失败的登录计为两次（先 Kerberos，再 NTLM）：请将此值保持在你所在域的帐户锁定阈值的一半以下。</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>测试版</value>
@@ -5472,7 +5472,7 @@ URL：http://ip-api.com/</value>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
     <value>从 Windows 11 24H2 开始，需要允许访问 Wi-Fi 适配器。
 
-请打开“Windows 设置 &gt; 隐私和安全性 &gt; 位置”，并为桌面应用 / NETworkManager 启用访问权限。几秒钟后小组件就会显示连接，无需重启。</value>
+请打开“Windows 设置 &gt; 隐私和安全性 &gt; 位置”，并为桌面应用 / RedeMestre 启用访问权限。几秒钟后小组件就会显示连接，无需重启。</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
     <value>将添加 {0} 个主机。每个主机都会被持续 Ping，并有自己的图表，这需要大量资源。
@@ -5754,7 +5754,7 @@ URL：http://ip-api.com/</value>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>这些设置来自版本 {0}。早于 {1} 的版本的设置无法升级。
 
-要保留这些设置，请选择“否”，先启动一次 NETworkManager {1}，然后再启动此版本。
+要保留这些设置，请选择“否”，先启动一次 RedeMestre {1}，然后再启动此版本。
 
 是否重置设置？将保留一份备份。否则应用程序将关闭。</value>
   </data>

@@ -1798,7 +1798,7 @@ Der Wert 0 deaktiviert diese Funktion.
     <value>Überprüfen der öffentlichen IP-Adresse</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>Vielen Dank, dass du NETworkManager verwendest!
+    <value>Vielen Dank, dass du RedeMestre verwendest!
 
 Wenn dir das Tool gefällt, kannst du die Entwicklung unterstützen – durch einen Stern auf GitHub, eine Spende oder indem du es mit anderen teilst. Deine Unterstützung hilft dabei, das Projekt am Leben zu halten und weiterzuentwickeln.</value>
   </data>
@@ -2817,7 +2817,7 @@ Aktivieren Sie die Verschlüsselung der Profildatei in Einstellungen&gt;Profile,
 
 Es werden nur die PowerShell-Konsolen geändert, die in den PowerShell-Einstellungen konfiguriert sind. Sowohl Windows PowerShell als auch PWSH (PowerShell 7 und höher) werden unterstützt.
 
-Klicken Sie in der oberen rechten Ecke auf den Button Hilfe/Dokumentation (links neben dem Minimieren-Button) oder navigieren Sie zu https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance für weitere Details. Hier sind die Werte dokumentiert, die angepasst werden.
+Klicken Sie in der oberen rechten Ecke auf den Button Hilfe/Dokumentation (links neben dem Minimieren-Button) oder navigieren Sie zu https://borntoberoot.net/RedeMestre/Documentation/Settings/Appearance für weitere Details. Hier sind die Werte dokumentiert, die angepasst werden.
 
 Wenn die Option wieder deaktiviert wird, werden die Werte nicht mehr verändert. Die ursprünglichen Werte werden jedoch NICHT wiederhergestellt.</value>
   </data>
@@ -3315,7 +3315,7 @@ URL: https://edns.ip-api.com/</value>
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Einige Funktionen nutzen Drittanbieter-Dienste. Sie können sie unten deaktivieren. NETworkManager sammelt keine Daten, es wird nichts an die Entwickler gesendet.</value>
+    <value>Einige Funktionen nutzen Drittanbieter-Dienste. Sie können sie unten deaktivieren. RedeMestre sammelt keine Daten, es wird nichts an die Entwickler gesendet.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>Prüfe DNS-Resolver...</value>
@@ -3488,7 +3488,7 @@ URL: http://ip-api.com/</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>Ab Windows 11 24H2 müssen Sie den Zugriff auf den WLAN-Adapter erlauben.
 
-Öffnen Sie Windows-Einstellungen &gt; Datenschutz &amp; Sicherheit &gt; Standort, aktivieren Sie den Zugriff für Desktop-Apps / NETworkManager und starten Sie die Anwendung anschließend neu.</value>
+Öffnen Sie Windows-Einstellungen &gt; Datenschutz &amp; Sicherheit &gt; Standort, aktivieren Sie den Zugriff für Desktop-Apps / RedeMestre und starten Sie die Anwendung anschließend neu.</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>Mit Drag &amp; Drop können Sie die Anwendungen neu anordnen.
@@ -3903,10 +3903,10 @@ Der Standardspeicherort "{1}" enthält bereits Profildateien, diese werden verwe
     <value>Firewall-Regeln</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>Alle aktiven Windows-Firewall-Regeln anzeigen (z. B. integrierte Windows-Regeln, von anderen Anwendungen erstellte Regeln oder Regeln aus Gruppenrichtlinien) statt nur der von NETworkManager verwalteten Regeln. Nicht von NETworkManager verwaltete Regeln können aktiviert, deaktiviert, gelöscht oder kopiert, aber nicht bearbeitet werden. Regeln aus einer Richtlinie (z. B. Gruppenrichtlinie oder MDM) können nur kopiert werden.</value>
+    <value>Alle aktiven Windows-Firewall-Regeln anzeigen (z. B. integrierte Windows-Regeln, von anderen Anwendungen erstellte Regeln oder Regeln aus Gruppenrichtlinien) statt nur der von RedeMestre verwalteten Regeln. Nicht von RedeMestre verwaltete Regeln können aktiviert, deaktiviert, gelöscht oder kopiert, aber nicht bearbeitet werden. Regeln aus einer Richtlinie (z. B. Gruppenrichtlinie oder MDM) können nur kopiert werden.</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>Diese Regel verwendet Werte, die von NETworkManager nicht unterstützt werden (z. B. Port-Schlüsselwörter wie RPC, eine Kombination von Schnittstellentypen, ein Protokoll wie IGMP oder das Programm System). Bearbeiten oder Kopieren der Regel wird (noch) nicht unterstützt, da diese Werte verloren gehen würden und die neue Regel für mehr Datenverkehr gelten könnte (z. B. für alle Ports).</value>
+    <value>Diese Regel verwendet Werte, die von RedeMestre nicht unterstützt werden (z. B. Port-Schlüsselwörter wie RPC, eine Kombination von Schnittstellentypen, ein Protokoll wie IGMP oder das Programm System). Bearbeiten oder Kopieren der Regel wird (noch) nicht unterstützt, da diese Werte verloren gehen würden und die neue Regel für mehr Datenverkehr gelten könnte (z. B. für alle Ports).</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>Durch Gruppenrichtlinie verwaltet. Die Regel kann lokal nicht geändert, aber kopiert werden.</value>
@@ -3945,7 +3945,7 @@ Der Standardspeicherort "{1}" enthält bereits Profildateien, diese werden verwe
     <value>App-Paket</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>Die Regel „{0}“ verwendet die folgenden Eigenschaften, die von NETworkManager nicht unterstützt und nicht kopiert werden:
+    <value>Die Regel „{0}“ verwendet die folgenden Eigenschaften, die von RedeMestre nicht unterstützt und nicht kopiert werden:
 
 {1}
 
@@ -3955,10 +3955,10 @@ Die neue Regel kann für mehr Datenverkehr gelten als die ursprüngliche Regel (
     <value>Alle Regeln anzeigen</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>Von NETworkManager verwaltet.</value>
+    <value>Von RedeMestre verwaltet.</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Nicht von NETworkManager verwaltet (z. B. eine integrierte Windows-Regel oder eine von einer anderen Anwendung erstellte Regel). Die Regel kann aktiviert, deaktiviert, gelöscht oder kopiert werden, Bearbeiten wird aber (noch) nicht unterstützt.</value>
+    <value>Nicht von RedeMestre verwaltet (z. B. eine integrierte Windows-Regel oder eine von einer anderen Anwendung erstellte Regel). Die Regel kann aktiviert, deaktiviert, gelöscht oder kopiert werden, Bearbeiten wird aber (noch) nicht unterstützt.</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>Regeln aktivieren ({0})</value>
@@ -3967,12 +3967,12 @@ Die neue Regel kann für mehr Datenverkehr gelten als die ursprüngliche Regel (
     <value>Regeln deaktivieren ({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>Die folgenden Regeln werden nicht von NETworkManager verwaltet (z. B. integrierte Windows-Regeln oder von anderen Anwendungen erstellte Regeln). Das Ändern dieser Regeln kann die Netzwerkfunktionen von Windows oder anderen Anwendungen beeinträchtigen:
+    <value>Die folgenden Regeln werden nicht von RedeMestre verwaltet (z. B. integrierte Windows-Regeln oder von anderen Anwendungen erstellte Regeln). Das Ändern dieser Regeln kann die Netzwerkfunktionen von Windows oder anderen Anwendungen beeinträchtigen:
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Das Bearbeiten von Regeln, die nicht von NETworkManager verwaltet werden, wird (noch) nicht unterstützt, da sie Eigenschaften verwenden können, die im Dialog nicht angezeigt werden können (z. B. Regelgruppe, Dienst oder ICMP-Typen). Verwenden Sie „Kopieren als...“, um eine verwaltete Kopie der Regel zu erstellen.</value>
+    <value>Das Bearbeiten von Regeln, die nicht von RedeMestre verwaltet werden, wird (noch) nicht unterstützt, da sie Eigenschaften verwenden können, die im Dialog nicht angezeigt werden können (z. B. Regelgruppe, Dienst oder ICMP-Typen). Verwenden Sie „Kopieren als...“, um eine verwaltete Kopie der Regel zu erstellen.</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows Firewall Einstellungen</value>
@@ -4895,7 +4895,7 @@ Scan starten?</value>
     <value>Windows-Hostinformationen lesen</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>Liest die Windows-Hostinformationen aller erreichbaren Hosts über SMB (TCP-Port 445): mit dem Port-Scan und Port 445 in dessen Liste nur bei Hosts mit offenem Port 445, sonst bei jedem gefundenen Host. Ohne Anmeldeinformationen (SMB-/NTLM-Aushandlung, keine Anmeldung): Betriebssystem und Build, Computername, Domäne und die Zeitabweichung. Mit Anmeldeinformationen (NetApi): Rolle (Arbeitsstation, Server, Domänencontroller), Beschreibung und Arbeitsgruppe; angemeldete Benutzer und der Patchstand (Remoteregistrierung) erfordern Administratorrechte auf dem Host. Es wird der Benutzer verwendet, der NETworkManager ausführt, oder die Windows-Anmeldeinformationen des Profils / der Gruppe, mit dem / der der Tab geöffnet wurde. Jeder Host, der auf Port 445 antwortet, erhält eine Anmeldung mit diesen Anmeldeinformationen (NTLM, wenn er über seine IP-Adresse abgefragt wird) - scannen Sie nur Netzwerke, denen Sie vertrauen.</value>
+    <value>Liest die Windows-Hostinformationen aller erreichbaren Hosts über SMB (TCP-Port 445): mit dem Port-Scan und Port 445 in dessen Liste nur bei Hosts mit offenem Port 445, sonst bei jedem gefundenen Host. Ohne Anmeldeinformationen (SMB-/NTLM-Aushandlung, keine Anmeldung): Betriebssystem und Build, Computername, Domäne und die Zeitabweichung. Mit Anmeldeinformationen (NetApi): Rolle (Arbeitsstation, Server, Domänencontroller), Beschreibung und Arbeitsgruppe; angemeldete Benutzer und der Patchstand (Remoteregistrierung) erfordern Administratorrechte auf dem Host. Es wird der Benutzer verwendet, der RedeMestre ausführt, oder die Windows-Anmeldeinformationen des Profils / der Gruppe, mit dem / der der Tab geöffnet wurde. Jeder Host, der auf Port 445 antwortet, erhält eine Anmeldung mit diesen Anmeldeinformationen (NTLM, wenn er über seine IP-Adresse abgefragt wird) - scannen Sie nur Netzwerke, denen Sie vertrauen.</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
     <value>Windows-Anmeldeinformationen von "{0}" ({1})</value>
@@ -4954,7 +4954,7 @@ Scan starten?</value>
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>Windows-Anmeldeinformationen für die Windows-Hostinformationen dieses Tabs (auch für wiederholte Scans und Erneut scannen), die die des Profils / der Gruppe ersetzen. Sie werden nicht gespeichert und beim Schließen des Tabs verworfen. Ohne Anmeldeinformationen wird der Benutzer verwendet, der NETworkManager ausführt.</value>
+    <value>Windows-Anmeldeinformationen für die Windows-Hostinformationen dieses Tabs (auch für wiederholte Scans und Erneut scannen), die die des Profils / der Gruppe ersetzen. Sie werden nicht gespeichert und beim Schließen des Tabs verworfen. Ohne Anmeldeinformationen wird der Benutzer verwendet, der RedeMestre ausführt.</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>Scannen als</value>
@@ -4982,7 +4982,7 @@ Scan starten?</value>
     <value>Max. Anmeldefehler</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>Anmeldefehler mit den Windows-Anmeldeinformationen eines Profils / einer Gruppe / eines Tabs auf Hosts außerhalb der Domäne der Anmeldeinformationen (z. B. in einer vertrauenswürdigen Domäne), bevor sie abgelehnt und für die anderen Hosts nicht verwendet werden. Ein Anmeldefehler auf einem Host in der Domäne der Anmeldeinformationen oder mit Anmeldeinformationen ohne Domäne lehnt sie sofort ab. Die Fehler werden pro Konto für alle Tabs gezählt, bis NETworkManager geschlossen wird. Ein Domänencontroller kann eine fehlgeschlagene Anmeldung doppelt zählen (Kerberos, dann NTLM): Halten Sie diesen Wert unter der Hälfte des Schwellenwerts für die Kontosperrung Ihrer Domäne.</value>
+    <value>Anmeldefehler mit den Windows-Anmeldeinformationen eines Profils / einer Gruppe / eines Tabs auf Hosts außerhalb der Domäne der Anmeldeinformationen (z. B. in einer vertrauenswürdigen Domäne), bevor sie abgelehnt und für die anderen Hosts nicht verwendet werden. Ein Anmeldefehler auf einem Host in der Domäne der Anmeldeinformationen oder mit Anmeldeinformationen ohne Domäne lehnt sie sofort ab. Die Fehler werden pro Konto für alle Tabs gezählt, bis RedeMestre geschlossen wird. Ein Domänencontroller kann eine fehlgeschlagene Anmeldung doppelt zählen (Kerberos, dann NTLM): Halten Sie diesen Wert unter der Hälfte des Schwellenwerts für die Kontosperrung Ihrer Domäne.</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>Beta</value>
@@ -5472,7 +5472,7 @@ Eigene Zeile: über dem Geschwindigkeitstest</value>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
     <value>Ab Windows 11 24H2 müssen Sie den Zugriff auf den WLAN-Adapter erlauben.
 
-Öffnen Sie Windows-Einstellungen &gt; Datenschutz und Sicherheit &gt; Standort und aktivieren Sie den Zugriff für Desktop-Apps / NETworkManager. Das Widget zeigt die Verbindung einige Sekunden später an, ein Neustart ist nicht nötig.</value>
+Öffnen Sie Windows-Einstellungen &gt; Datenschutz und Sicherheit &gt; Standort und aktivieren Sie den Zugriff für Desktop-Apps / RedeMestre. Das Widget zeigt die Verbindung einige Sekunden später an, ein Neustart ist nicht nötig.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
     <value>{0} Hosts werden hinzugefügt. Jeder Host wird kontinuierlich gepingt und hat ein eigenes Diagramm, das benötigt viele Ressourcen.
@@ -5754,7 +5754,7 @@ Möchten Sie alle Hosts schließen?</value>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>Die Einstellungen stammen aus Version {0}. Einstellungen von Versionen älter als {1} können nicht aktualisiert werden.
 
-Um sie zu behalten, wählen Sie Nein, starten Sie NETworkManager {1} einmal und danach wieder diese Version.
+Um sie zu behalten, wählen Sie Nein, starten Sie RedeMestre {1} einmal und danach wieder diese Version.
 
 Einstellungen zurücksetzen? Ein Backup wird aufbewahrt. Andernfalls wird die Anwendung geschlossen.</value>
   </data>

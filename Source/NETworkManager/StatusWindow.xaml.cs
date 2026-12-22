@@ -22,7 +22,7 @@ public partial class StatusWindow : INotifyPropertyChanged
         InitializeComponent();
         DataContext = this;
 
-        Title = $"NETworkManager {AssemblyManager.Current.Version} - {Localization.Resources.Strings.NetworkStatus}";
+        Title = $"RedeMestre {AssemblyManager.Current.Version} - {Localization.Resources.Strings.NetworkStatus}";
 
         _mainWindow = mainWindow;
 

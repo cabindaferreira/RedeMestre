@@ -8,5 +8,5 @@ public static class HttpClientHelper
     /// <summary>
     ///     User agent of all HTTP requests (web services, RDAP, speed test, web page title, HTTP checks).
     /// </summary>
-    public const string UserAgent = "NETworkManager";
+    public const string UserAgent = "RedeMestre";
 }

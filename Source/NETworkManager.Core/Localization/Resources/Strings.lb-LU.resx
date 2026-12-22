@@ -1798,7 +1798,7 @@ De Wäert 0 deaktivéiert dës Funktioun.
     <value>Ëffentlech IP-Adress iwwerpréiwen</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>Merci, datt Dir NETworkManager benotzt!
+    <value>Merci, datt Dir RedeMestre benotzt!
 
 Wann en Iech gefält, kënnt Dir d'Entwécklung ënnerstëtzen – mat engem Stär op GitHub, enger Spende oder andeems Dir en mat aneren deelt. Är Ënnerstëtzung hëlleft, d'Projekt um Liewen ze halen a weiderzentwéckelen.</value>
   </data>
@@ -2817,7 +2817,7 @@ Aktivéiert d'Verschlësselung vun der Profildatei an Astellungen&gt;Profil fir 
 
 Et ginn nëmmen d'PowerShell-Konsole geännert, déi an den PowerShell-Astellunge konfiguréiert sinn. Souwuel Windows PowerShell wéi och PWSH (PowerShell 7 an héijer) ginn ënnerstëtzt.
 
-Klickt riets uewen op de Hëllef-/Dokumentatiounsknapp (lénks niewent dem Miniméiere-Knapp) oder navigéiert op https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance fir méi Detailer. Hei sinn d'Wäerter dokumentéiert, déi ugepasst ginn.
+Klickt riets uewen op de Hëllef-/Dokumentatiounsknapp (lénks niewent dem Miniméiere-Knapp) oder navigéiert op https://borntoberoot.net/RedeMestre/Documentation/Settings/Appearance fir méi Detailer. Hei sinn d'Wäerter dokumentéiert, déi ugepasst ginn.
 
 Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. Déi ursprénglech Wäerter ginn awer NET erëmhiergestallt.</value>
   </data>
@@ -3315,7 +3315,7 @@ URL: https://edns.ip-api.com/</value>
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>E puer Funktioune benotzen Déngschter vun Drëttubidder. Dir kënnt se hei ënnen deaktivéieren. NETworkManager sammelt keng Daten, et gëtt näischt un d'Entwéckler geschéckt.</value>
+    <value>E puer Funktioune benotzen Déngschter vun Drëttubidder. Dir kënnt se hei ënnen deaktivéieren. RedeMestre sammelt keng Daten, et gëtt näischt un d'Entwéckler geschéckt.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>DNS-Resolver gëtt gepréift...</value>
@@ -3488,7 +3488,7 @@ URL: http://ip-api.com/</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>Ab Windows 11 24H2 musst Dir den Zougang op de WLAN-Adapter erlaben.
 
-Maacht Windows-Astellungen &gt; Dateschutz &amp; Sécherheet &gt; Standuert op, aktivéiert den Zougang fir Desktop-Apps / NETworkManager a start d'Applikatioun duerno nei.</value>
+Maacht Windows-Astellungen &gt; Dateschutz &amp; Sécherheet &gt; Standuert op, aktivéiert den Zougang fir Desktop-Apps / RedeMestre a start d'Applikatioun duerno nei.</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>Mat Drag &amp; Drop kënnt Dir d'Applikatioune nei uerdnen.
@@ -3903,10 +3903,10 @@ De Standard-Späicherplaz "{1}" enthält schonn Profildateien, dës gi benotzt. 
     <value>Firewall-Reegelen</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>All aktiv Windows-Firewall-Reegelen uweisen (z. B. agebaute Windows-Reegelen, Reegelen, déi vun anere Applikatiounen oder iwwer Gruppenrichtlinne erstallt goufen) amplaz nëmmen déi Reegelen, déi vum NETworkManager verwalt ginn. Reegelen, déi net vum NETworkManager verwalt ginn, kënnen aktivéiert, deaktivéiert, geläscht oder kopéiert, awer net beaarbecht ginn. Reegelen aus enger Richtlinn (z. B. Gruppenrichtlinn oder MDM) kënnen nëmme kopéiert ginn.</value>
+    <value>All aktiv Windows-Firewall-Reegelen uweisen (z. B. agebaute Windows-Reegelen, Reegelen, déi vun anere Applikatiounen oder iwwer Gruppenrichtlinne erstallt goufen) amplaz nëmmen déi Reegelen, déi vum RedeMestre verwalt ginn. Reegelen, déi net vum RedeMestre verwalt ginn, kënnen aktivéiert, deaktivéiert, geläscht oder kopéiert, awer net beaarbecht ginn. Reegelen aus enger Richtlinn (z. B. Gruppenrichtlinn oder MDM) kënnen nëmme kopéiert ginn.</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>Dës Reegel benotzt Wäerter, déi vum NETworkManager net ënnerstëtzt ginn (z. B. Port-Schlësselwierder wéi RPC, eng Kombinatioun vu Schnëttstellentypen, e Protokoll wéi IGMP oder d'Programm System). D'Beaarbechten oder Kopéiere vun der Reegel gëtt (nach) net ënnerstëtzt, well dës Wäerter verluer géife goen an déi nei Reegel fir méi Datentrafic gëlle kéint (z. B. fir all Ports).</value>
+    <value>Dës Reegel benotzt Wäerter, déi vum RedeMestre net ënnerstëtzt ginn (z. B. Port-Schlësselwierder wéi RPC, eng Kombinatioun vu Schnëttstellentypen, e Protokoll wéi IGMP oder d'Programm System). D'Beaarbechten oder Kopéiere vun der Reegel gëtt (nach) net ënnerstëtzt, well dës Wäerter verluer géife goen an déi nei Reegel fir méi Datentrafic gëlle kéint (z. B. fir all Ports).</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>Iwwer Gruppenrichtlinn verwalt. D'Reegel kann lokal net geännert, awer kopéiert ginn.</value>
@@ -3945,7 +3945,7 @@ De Standard-Späicherplaz "{1}" enthält schonn Profildateien, dës gi benotzt. 
     <value>App-Paket</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>D'Reegel "{0}" benotzt déi folgend Eegeschaften, déi vum NETworkManager net ënnerstëtzt an net kopéiert ginn:
+    <value>D'Reegel "{0}" benotzt déi folgend Eegeschaften, déi vum RedeMestre net ënnerstëtzt an net kopéiert ginn:
 
 {1}
 
@@ -3955,10 +3955,10 @@ Déi nei Reegel kann fir méi Datentrafic gëllen wéi déi ursprénglech Reegel
     <value>All Reegelen uweisen</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>Vum NETworkManager verwalt.</value>
+    <value>Vum RedeMestre verwalt.</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Net vum NETworkManager verwalt (z. B. eng agebaute Windows-Reegel oder eng Reegel, déi vun enger anerer Applikatioun erstallt gouf). D'Reegel kann aktivéiert, deaktivéiert, geläscht oder kopéiert ginn, d'Beaarbechte gëtt awer (nach) net ënnerstëtzt.</value>
+    <value>Net vum RedeMestre verwalt (z. B. eng agebaute Windows-Reegel oder eng Reegel, déi vun enger anerer Applikatioun erstallt gouf). D'Reegel kann aktivéiert, deaktivéiert, geläscht oder kopéiert ginn, d'Beaarbechte gëtt awer (nach) net ënnerstëtzt.</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>Reegelen aktivéieren ({0})</value>
@@ -3967,12 +3967,12 @@ Déi nei Reegel kann fir méi Datentrafic gëllen wéi déi ursprénglech Reegel
     <value>Reegelen deaktivéieren ({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>Déi folgend Reegele ginn net vum NETworkManager verwalt (z. B. agebaute Windows-Reegelen oder Reegelen, déi vun anere Applikatiounen erstallt goufen). Wann Dir se ännert, kann dat d'Netzwierkfunktioune vu Windows oder vun anere Applikatiounen beanträchtegen:
+    <value>Déi folgend Reegele ginn net vum RedeMestre verwalt (z. B. agebaute Windows-Reegelen oder Reegelen, déi vun anere Applikatiounen erstallt goufen). Wann Dir se ännert, kann dat d'Netzwierkfunktioune vu Windows oder vun anere Applikatiounen beanträchtegen:
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>D'Beaarbechte vu Reegelen, déi net vum NETworkManager verwalt ginn, gëtt (nach) net ënnerstëtzt, well se Eegeschafte benotze kënnen, déi am Dialog net ugewise kënne ginn (z. B. Reegelgrupp, Déngscht oder ICMP-Typen). Benotzt "Kopéieren als...", fir eng verwalt Kopie vun der Reegel z'erstellen.</value>
+    <value>D'Beaarbechte vu Reegelen, déi net vum RedeMestre verwalt ginn, gëtt (nach) net ënnerstëtzt, well se Eegeschafte benotze kënnen, déi am Dialog net ugewise kënne ginn (z. B. Reegelgrupp, Déngscht oder ICMP-Typen). Benotzt "Kopéieren als...", fir eng verwalt Kopie vun der Reegel z'erstellen.</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows-Firewall-Astellungen</value>
@@ -4895,7 +4895,7 @@ Wëllt Dir de Scan starten?</value>
     <value>Windows-Hostinformatioune liesen</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>D'Windows-Hostinformatioune vun all erreechbaren Host iwwer SMB (TCP-Port 445) liesen: mam Port-Scan an dem Port 445 a senger Lëscht nëmme bei Hosts mat oppenem Port 445, soss bei all fonnten Host. Ouni Umeldungsdaten (SMB-/NTLM-Aushandlung, keng Umeldung): Betribssystem a Build, Computernumm, Domain an d'Zäitofwäichung. Mat Umeldungsdaten (NetApi): Roll (Workstation, Server, Domain-Controller), Beschreiwung an Aarbechtsgrupp; ugemellt Benotzer an de Patchstand (Remote-Registry) brauchen Administratorrechter um Host. Et gëtt de Benotzer benotzt, deen NETworkManager ausféiert, oder d'Windows-Umeldungsdate vum Profil / vun der Grupp, mat deem / där den Tab opgemaach gouf. All Host, deen um Port 445 äntwert, kritt eng Umeldung mat dësen Umeldungsdaten (NTLM, wann en iwwer seng IP-Adress ofgefrot gëtt) - scannt nëmmen Netzwierker, deenen Dir vertraut.</value>
+    <value>D'Windows-Hostinformatioune vun all erreechbaren Host iwwer SMB (TCP-Port 445) liesen: mam Port-Scan an dem Port 445 a senger Lëscht nëmme bei Hosts mat oppenem Port 445, soss bei all fonnten Host. Ouni Umeldungsdaten (SMB-/NTLM-Aushandlung, keng Umeldung): Betribssystem a Build, Computernumm, Domain an d'Zäitofwäichung. Mat Umeldungsdaten (NetApi): Roll (Workstation, Server, Domain-Controller), Beschreiwung an Aarbechtsgrupp; ugemellt Benotzer an de Patchstand (Remote-Registry) brauchen Administratorrechter um Host. Et gëtt de Benotzer benotzt, deen RedeMestre ausféiert, oder d'Windows-Umeldungsdate vum Profil / vun der Grupp, mat deem / där den Tab opgemaach gouf. All Host, deen um Port 445 äntwert, kritt eng Umeldung mat dësen Umeldungsdaten (NTLM, wann en iwwer seng IP-Adress ofgefrot gëtt) - scannt nëmmen Netzwierker, deenen Dir vertraut.</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
     <value>Windows-Umeldungsdate vun "{0}" ({1})</value>
@@ -4954,7 +4954,7 @@ Wëllt Dir de Scan starten?</value>
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>Windows-Umeldungsdate fir d'Windows-Hostinformatioune vun dësem Tab (och fir widderholl Scans an "Nach eng Kéier scannen"), déi déi vum Profil / vun der Grupp ersetzen. Si ginn net gespäichert a ginn verworf, wann den Tab zougemaach gëtt. Ouni Umeldungsdate gëtt de Benotzer benotzt, deen NETworkManager ausféiert.</value>
+    <value>Windows-Umeldungsdate fir d'Windows-Hostinformatioune vun dësem Tab (och fir widderholl Scans an "Nach eng Kéier scannen"), déi déi vum Profil / vun der Grupp ersetzen. Si ginn net gespäichert a ginn verworf, wann den Tab zougemaach gëtt. Ouni Umeldungsdate gëtt de Benotzer benotzt, deen RedeMestre ausféiert.</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>Scannen als</value>
@@ -4982,7 +4982,7 @@ Wëllt Dir de Scan starten?</value>
     <value>Max. Umeldungsfeeler</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>Umeldungsfeeler mat de Windows-Umeldungsdate vun engem Profil / enger Grupp / engem Tab op Hosts ausserhalb vun der Domain vun den Umeldungsdaten (z. B. an enger vertrauenswierdeger Domain), ier se ofgeleent a fir déi aner Hosts net méi benotzt ginn. En Umeldungsfeeler op engem Host an der Domain vun den Umeldungsdaten, oder mat Umeldungsdaten ouni Domain, leent se direkt of. D'Feeler gi pro Konto fir all Tabs gezielt, bis NETworkManager zougemaach gëtt. En Domain-Controller kann eng feelgeschloen Umeldung duebel zielen (Kerberos, dann NTLM): haalt dëse Wäert ënner der Halschent vum Schwellwäert fir d'Kontospär vun Ärer Domain.</value>
+    <value>Umeldungsfeeler mat de Windows-Umeldungsdate vun engem Profil / enger Grupp / engem Tab op Hosts ausserhalb vun der Domain vun den Umeldungsdaten (z. B. an enger vertrauenswierdeger Domain), ier se ofgeleent a fir déi aner Hosts net méi benotzt ginn. En Umeldungsfeeler op engem Host an der Domain vun den Umeldungsdaten, oder mat Umeldungsdaten ouni Domain, leent se direkt of. D'Feeler gi pro Konto fir all Tabs gezielt, bis RedeMestre zougemaach gëtt. En Domain-Controller kann eng feelgeschloen Umeldung duebel zielen (Kerberos, dann NTLM): haalt dëse Wäert ënner der Halschent vum Schwellwäert fir d'Kontospär vun Ärer Domain.</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>Beta</value>
@@ -5472,7 +5472,7 @@ Eege Zeil: iwwer dem Speedtest.</value>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
     <value>Ab Windows 11 24H2 musst Dir den Zougrëff op de WLAN-Adapter erlaben.
 
-Maacht d'Windows-Astellungen &gt; Dateschutz &amp; Sécherheet &gt; Standuert op an aktivéiert den Zougrëff fir Desktop-Apps / NETworkManager. De Widget weist d'Verbindung e puer Sekonnen duerno un, en Neistart ass net néideg.</value>
+Maacht d'Windows-Astellungen &gt; Dateschutz &amp; Sécherheet &gt; Standuert op an aktivéiert den Zougrëff fir Desktop-Apps / RedeMestre. De Widget weist d'Verbindung e puer Sekonnen duerno un, en Neistart ass net néideg.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
     <value>Et ginn {0} Hosts bäigefüügt. All Host gëtt dauernd ugepingt an huet säin eegenen Diagramm, dat brauch vill Ressourcen.
@@ -5754,7 +5754,7 @@ Wëllt Dir all Hosts zoumaachen?</value>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>D'Astellunge sinn aus der Versioun {0}. Astellunge vu Versiounen, déi méi al si wéi {1}, kënnen net aktualiséiert ginn.
 
-Fir se ze behalen, wielt Nee, start NETworkManager {1} eemol an duerno nach eng Kéier dës Versioun.
+Fir se ze behalen, wielt Nee, start RedeMestre {1} eemol an duerno nach eng Kéier dës Versioun.
 
 Astellunge zerécksetzen? E Backup gëtt behalen. Soss gëtt d'Applikatioun zougemaach.</value>
   </data>

@@ -1795,7 +1795,7 @@ Changes to this value will take effect after restarting the application.</value>
     <value>Check public IP address</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>Thank you for using NETworkManager!
+    <value>Thank you for using RedeMestre!
 
 If you enjoy it, please consider supporting its development — whether by leaving a star on GitHub, making a donation, or simply sharing it with others. Your support helps keep the project going and growing.</value>
   </data>
@@ -2814,7 +2814,7 @@ Enable profile file encryption in Settings&gt;Profile to store credentials secur
 
 Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
 
-Click in the upper right corner on the help / documentation button (left of the minimize button) or navigate to https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance for more details. Here are the values documented which will be adjusted.
+Click in the upper right corner on the help / documentation button (left of the minimize button) or navigate to https://borntoberoot.net/RedeMestre/Documentation/Settings/Appearance for more details. Here are the values documented which will be adjusted.
 
 If the option is disabled again, the values are no longer modified. However, the original values are NOT restored.</value>
   </data>
@@ -3312,7 +3312,7 @@ URL: https://edns.ip-api.com/</value>
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Some features use third-party services. You can turn them off below. NETworkManager doesn't collect any data, nothing is sent to the developers.</value>
+    <value>Some features use third-party services. You can turn them off below. RedeMestre doesn't collect any data, nothing is sent to the developers.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>Checking DNS resolver...</value>
@@ -3485,7 +3485,7 @@ URL: http://ip-api.com/</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
 
-Open Windows Settings &gt; Privacy &amp; security &gt; Location, enable access for Desktop Apps / NETworkManager, then restart the application.</value>
+Open Windows Settings &gt; Privacy &amp; security &gt; Location, enable access for Desktop Apps / RedeMestre, then restart the application.</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>Drag and drop the applications to reorder them.
@@ -3900,10 +3900,10 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>Firewall rules</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>Show all active Windows Firewall rules (e.g. Windows built-in rules, rules created by other applications or from Group Policy) instead of only the rules managed by NETworkManager. Rules not managed by NETworkManager can be enabled, disabled, deleted or copied, but not edited. Rules from a policy (e.g. Group Policy or MDM) can only be copied.</value>
+    <value>Show all active Windows Firewall rules (e.g. Windows built-in rules, rules created by other applications or from Group Policy) instead of only the rules managed by RedeMestre. Rules not managed by RedeMestre can be enabled, disabled, deleted or copied, but not edited. Rules from a policy (e.g. Group Policy or MDM) can only be copied.</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>This rule uses values that are not supported by NETworkManager (e.g. port keywords like RPC, a combination of interface types, a protocol like IGMP or the program System). Editing or copying the rule is not supported (yet), because these values would be lost and the new rule could apply to more traffic (e.g. to all ports).</value>
+    <value>This rule uses values that are not supported by RedeMestre (e.g. port keywords like RPC, a combination of interface types, a protocol like IGMP or the program System). Editing or copying the rule is not supported (yet), because these values would be lost and the new rule could apply to more traffic (e.g. to all ports).</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>Managed by Group Policy. The rule can't be changed locally, but it can be copied.</value>
@@ -3942,7 +3942,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>App package</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>The rule "{0}" uses the following properties, which are not supported by NETworkManager and are not copied:
+    <value>The rule "{0}" uses the following properties, which are not supported by RedeMestre and are not copied:
 
 {1}
 
@@ -3952,10 +3952,10 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>Show all rules</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>Managed by NETworkManager.</value>
+    <value>Managed by RedeMestre.</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Not managed by NETworkManager (e.g. a Windows built-in rule or a rule created by another application). The rule can be enabled, disabled, deleted or copied, but editing is not supported (yet).</value>
+    <value>Not managed by RedeMestre (e.g. a Windows built-in rule or a rule created by another application). The rule can be enabled, disabled, deleted or copied, but editing is not supported (yet).</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>Enable rules ({0})</value>
@@ -3964,12 +3964,12 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>Disable rules ({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>The following rules are not managed by NETworkManager (e.g. Windows built-in rules or rules created by other applications). Changing them may affect the network functionality of Windows or other applications:
+    <value>The following rules are not managed by RedeMestre (e.g. Windows built-in rules or rules created by other applications). Changing them may affect the network functionality of Windows or other applications:
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Editing rules that are not managed by NETworkManager is not supported (yet), because they may use properties that can't be shown in the dialog (e.g. rule group, service or ICMP types). Use "Copy as..." to create a managed copy of the rule.</value>
+    <value>Editing rules that are not managed by RedeMestre is not supported (yet), because they may use properties that can't be shown in the dialog (e.g. rule group, service or ICMP types). Use "Copy as..." to create a managed copy of the rule.</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows Firewall settings</value>
@@ -4892,7 +4892,7 @@ Do you want to start the scan?</value>
     <value>Read Windows host information</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>Read the Windows host information of every reachable host over SMB (TCP port 445): with the port scan and port 445 in its list only for hosts with port 445 open, otherwise for every found host. Without credentials (SMB / NTLM negotiation, no logon): operating system and build, computer name, domain and the time offset. With credentials (NetApi): role (workstation, server, domain controller), description and workgroup; logged-on users and the patch level (remote registry) need admin rights on the host. The user running NETworkManager is used, or the Windows credentials of the profile / group the tab was opened with. Every host that answers on port 445 receives a logon with these credentials (NTLM if it is asked by its IP address) - only scan networks you trust.</value>
+    <value>Read the Windows host information of every reachable host over SMB (TCP port 445): with the port scan and port 445 in its list only for hosts with port 445 open, otherwise for every found host. Without credentials (SMB / NTLM negotiation, no logon): operating system and build, computer name, domain and the time offset. With credentials (NetApi): role (workstation, server, domain controller), description and workgroup; logged-on users and the patch level (remote registry) need admin rights on the host. The user running RedeMestre is used, or the Windows credentials of the profile / group the tab was opened with. Every host that answers on port 445 receives a logon with these credentials (NTLM if it is asked by its IP address) - only scan networks you trust.</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
     <value>Windows credentials of "{0}" ({1})</value>
@@ -4951,7 +4951,7 @@ Do you want to start the scan?</value>
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>Windows credentials for the Windows host information of this tab (also for repeated scans and Rescan), replacing the ones of the profile / group. They are not saved and are discarded when the tab is closed. Without credentials, the user running NETworkManager is used.</value>
+    <value>Windows credentials for the Windows host information of this tab (also for repeated scans and Rescan), replacing the ones of the profile / group. They are not saved and are discarded when the tab is closed. Without credentials, the user running RedeMestre is used.</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>Scan as</value>
@@ -4979,7 +4979,7 @@ Do you want to start the scan?</value>
     <value>Max. logon failures</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>Logon failures with the Windows credentials of a profile / group / tab on hosts outside the domain of the credentials (e.g. in a trusted domain) before they are rejected and not used for the other hosts. A logon failure on a host in the domain of the credentials, or with credentials without domain, rejects them right away. The failures are counted per account for all tabs until NETworkManager is closed. A domain controller may count one failed logon twice (Kerberos, then NTLM): keep this value below half of the account lockout threshold of your domain.</value>
+    <value>Logon failures with the Windows credentials of a profile / group / tab on hosts outside the domain of the credentials (e.g. in a trusted domain) before they are rejected and not used for the other hosts. A logon failure on a host in the domain of the credentials, or with credentials without domain, rejects them right away. The failures are counted per account for all tabs until RedeMestre is closed. A domain controller may count one failed logon twice (Kerberos, then NTLM): keep this value below half of the account lockout threshold of your domain.</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>Beta</value>
@@ -5469,7 +5469,7 @@ Own row: above the speed test.</value>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
     <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
 
-Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
+Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / RedeMestre. The widget shows the connection a few seconds later, a restart is not needed.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
     <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
@@ -5751,7 +5751,7 @@ Do you want to close all hosts?</value>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>The settings are from version {0}. Settings of versions older than {1} can't be upgraded.
 
-To keep them, select No, start NETworkManager {1} once and then this version again.
+To keep them, select No, start RedeMestre {1} once and then this version again.
 
 Reset the settings? A backup is kept. Otherwise the application is closed.</value>
   </data>

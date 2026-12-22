@@ -1798,7 +1798,7 @@
     <value>공용 IP 주소 확인</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>NETworkManager를 이용해 주셔서 감사합니다!
+    <value>RedeMestre를 이용해 주셔서 감사합니다!
 
 마음에 드신다면 GitHub에 별을 남기거나 기부를 하거나 단순히 다른 사람들과 공유하는 등 개발을 지원하는 것을 고려해 보세요. 여러분의 지원은 프로젝트가 계속 유지되고 성장할 수 있도록 도와줍니다.</value>
   </data>
@@ -2817,7 +2817,7 @@ URL: https://api.github.com/</value>
 
 PowerShell 설정에 구성된 PowerShell 콘솔만 수정됩니다. Windows PowerShell과 PWSH(PowerShell 7 이상)가 모두 지원됩니다.
 
-자세한 내용은 오른쪽 위의 도움말 / 설명서 단추(최소화 단추 왼쪽)를 클릭하거나 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 로 이동하세요. 여기에 조정되는 값이 설명되어 있습니다.
+자세한 내용은 오른쪽 위의 도움말 / 설명서 단추(최소화 단추 왼쪽)를 클릭하거나 https://borntoberoot.net/RedeMestre/Documentation/Settings/Appearance 로 이동하세요. 여기에 조정되는 값이 설명되어 있습니다.
 
 옵션을 다시 사용하지 않도록 설정하면 값이 더 이상 수정되지 않습니다. 그러나 원래 값은 복원되지 않습니다.</value>
   </data>
@@ -3315,7 +3315,7 @@ URL: https://edns.ip-api.com/</value>
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>일부 기능은 타사 서비스를 사용합니다. 아래에서 해당 기능을 끌 수 있습니다. NETworkManager는 데이터를 수집하지 않으며, 개발자에게 아무것도 전송되지 않습니다.</value>
+    <value>일부 기능은 타사 서비스를 사용합니다. 아래에서 해당 기능을 끌 수 있습니다. RedeMestre는 데이터를 수집하지 않으며, 개발자에게 아무것도 전송되지 않습니다.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>DNS 확인자를 확인하는 중...</value>
@@ -3488,7 +3488,7 @@ URL: http://ip-api.com/</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>Windows 11 24H2부터는 Wi-Fi 어댑터에 대한 액세스를 허용해야 합니다.
 
-Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 앱 / NETworkManager에 대한 액세스를 활성화한 다음 응용 프로그램을 다시 시작하세요.</value>
+Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 앱 / RedeMestre에 대한 액세스를 활성화한 다음 응용 프로그램을 다시 시작하세요.</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>응용 프로그램을 끌어서 놓아 순서를 변경하세요.
@@ -3903,10 +3903,10 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
     <value>방화벽 규칙</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>NETworkManager에서 관리하는 규칙만이 아니라 모든 활성 Windows 방화벽 규칙(예: Windows 기본 제공 규칙, 다른 응용 프로그램에서 만든 규칙 또는 그룹 정책의 규칙)을 표시합니다. NETworkManager에서 관리하지 않는 규칙은 사용, 사용 안 함, 삭제 또는 복사할 수 있지만 편집할 수는 없습니다. 정책(예: 그룹 정책 또는 MDM)의 규칙은 복사만 할 수 있습니다.</value>
+    <value>RedeMestre에서 관리하는 규칙만이 아니라 모든 활성 Windows 방화벽 규칙(예: Windows 기본 제공 규칙, 다른 응용 프로그램에서 만든 규칙 또는 그룹 정책의 규칙)을 표시합니다. RedeMestre에서 관리하지 않는 규칙은 사용, 사용 안 함, 삭제 또는 복사할 수 있지만 편집할 수는 없습니다. 정책(예: 그룹 정책 또는 MDM)의 규칙은 복사만 할 수 있습니다.</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>이 규칙은 NETworkManager에서 지원하지 않는 값(예: RPC 같은 포트 키워드, 인터페이스 유형의 조합, IGMP 같은 프로토콜 또는 System 프로그램)을 사용합니다. 이러한 값이 손실되고 새 규칙이 더 많은 트래픽(예: 모든 포트)에 적용될 수 있으므로 규칙 편집 또는 복사는 (아직) 지원되지 않습니다.</value>
+    <value>이 규칙은 RedeMestre에서 지원하지 않는 값(예: RPC 같은 포트 키워드, 인터페이스 유형의 조합, IGMP 같은 프로토콜 또는 System 프로그램)을 사용합니다. 이러한 값이 손실되고 새 규칙이 더 많은 트래픽(예: 모든 포트)에 적용될 수 있으므로 규칙 편집 또는 복사는 (아직) 지원되지 않습니다.</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>그룹 정책에서 관리합니다. 이 규칙은 로컬에서 변경할 수 없지만 복사할 수 있습니다.</value>
@@ -3945,7 +3945,7 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
     <value>앱 패키지</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>규칙 "{0}"은(는) NETworkManager에서 지원하지 않아 복사되지 않는 다음 속성을 사용합니다:
+    <value>규칙 "{0}"은(는) RedeMestre에서 지원하지 않아 복사되지 않는 다음 속성을 사용합니다:
 
 {1}
 
@@ -3955,10 +3955,10 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
     <value>모든 규칙 표시</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>NETworkManager에서 관리합니다.</value>
+    <value>RedeMestre에서 관리합니다.</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>NETworkManager에서 관리하지 않습니다(예: Windows 기본 제공 규칙 또는 다른 응용 프로그램에서 만든 규칙). 이 규칙은 사용, 사용 안 함, 삭제 또는 복사할 수 있지만 편집은 (아직) 지원되지 않습니다.</value>
+    <value>RedeMestre에서 관리하지 않습니다(예: Windows 기본 제공 규칙 또는 다른 응용 프로그램에서 만든 규칙). 이 규칙은 사용, 사용 안 함, 삭제 또는 복사할 수 있지만 편집은 (아직) 지원되지 않습니다.</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>규칙 사용({0})</value>
@@ -3967,12 +3967,12 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
     <value>규칙 사용 안 함({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>다음 규칙은 NETworkManager에서 관리하지 않습니다(예: Windows 기본 제공 규칙 또는 다른 응용 프로그램에서 만든 규칙). 이 규칙을 변경하면 Windows 또는 다른 응용 프로그램의 네트워크 기능에 영향을 줄 수 있습니다:
+    <value>다음 규칙은 RedeMestre에서 관리하지 않습니다(예: Windows 기본 제공 규칙 또는 다른 응용 프로그램에서 만든 규칙). 이 규칙을 변경하면 Windows 또는 다른 응용 프로그램의 네트워크 기능에 영향을 줄 수 있습니다:
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>NETworkManager에서 관리하지 않는 규칙은 대화 상자에 표시할 수 없는 속성(예: 규칙 그룹, 서비스 또는 ICMP 유형)을 사용할 수 있으므로 편집이 (아직) 지원되지 않습니다. "다른 이름으로 복사..."를 사용하여 관리되는 규칙 복사본을 만드세요.</value>
+    <value>RedeMestre에서 관리하지 않는 규칙은 대화 상자에 표시할 수 없는 속성(예: 규칙 그룹, 서비스 또는 ICMP 유형)을 사용할 수 있으므로 편집이 (아직) 지원되지 않습니다. "다른 이름으로 복사..."를 사용하여 관리되는 규칙 복사본을 만드세요.</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows 방화벽 설정</value>
@@ -4895,7 +4895,7 @@ Cloudflare는 사용자의 IP 주소와 네트워크 정보를 기록할 수 있
     <value>Windows 호스트 정보 읽기</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>도달 가능한 모든 호스트의 Windows 호스트 정보를 SMB(TCP 포트 445)로 읽습니다. 포트 스캔이 사용 설정되어 있고 목록에 포트 445가 있으면 포트 445가 열린 호스트만, 그렇지 않으면 찾은 모든 호스트에서 읽습니다. 자격 증명 없이(SMB / NTLM 협상, 로그온 안 함): 운영 체제 및 빌드, 컴퓨터 이름, 도메인 및 시간 오프셋. 자격 증명 사용(NetApi): 역할(워크스테이션, 서버, 도메인 컨트롤러), 설명 및 작업 그룹. 로그온한 사용자와 패치 수준(원격 레지스트리)은 호스트의 관리자 권한이 필요합니다. NETworkManager를 실행하는 사용자 또는 탭을 연 프로필 / 그룹의 Windows 자격 증명이 사용됩니다. 포트 445에서 응답하는 모든 호스트는 이 자격 증명으로 로그온 요청을 받습니다(IP 주소로 요청하면 NTLM). 신뢰할 수 있는 네트워크만 스캔하세요.</value>
+    <value>도달 가능한 모든 호스트의 Windows 호스트 정보를 SMB(TCP 포트 445)로 읽습니다. 포트 스캔이 사용 설정되어 있고 목록에 포트 445가 있으면 포트 445가 열린 호스트만, 그렇지 않으면 찾은 모든 호스트에서 읽습니다. 자격 증명 없이(SMB / NTLM 협상, 로그온 안 함): 운영 체제 및 빌드, 컴퓨터 이름, 도메인 및 시간 오프셋. 자격 증명 사용(NetApi): 역할(워크스테이션, 서버, 도메인 컨트롤러), 설명 및 작업 그룹. 로그온한 사용자와 패치 수준(원격 레지스트리)은 호스트의 관리자 권한이 필요합니다. RedeMestre를 실행하는 사용자 또는 탭을 연 프로필 / 그룹의 Windows 자격 증명이 사용됩니다. 포트 445에서 응답하는 모든 호스트는 이 자격 증명으로 로그온 요청을 받습니다(IP 주소로 요청하면 NTLM). 신뢰할 수 있는 네트워크만 스캔하세요.</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
     <value>"{0}"의 Windows 자격 증명({1})</value>
@@ -4954,7 +4954,7 @@ Cloudflare는 사용자의 IP 주소와 네트워크 정보를 기록할 수 있
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>이 탭의 Windows 호스트 정보에 사용할 Windows 자격 증명으로(반복 스캔 및 다시 스캔에도 사용), 프로필 / 그룹의 자격 증명을 대체합니다. 저장되지 않으며 탭을 닫으면 삭제됩니다. 자격 증명이 없으면 NETworkManager를 실행하는 사용자가 사용됩니다.</value>
+    <value>이 탭의 Windows 호스트 정보에 사용할 Windows 자격 증명으로(반복 스캔 및 다시 스캔에도 사용), 프로필 / 그룹의 자격 증명을 대체합니다. 저장되지 않으며 탭을 닫으면 삭제됩니다. 자격 증명이 없으면 RedeMestre를 실행하는 사용자가 사용됩니다.</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>다음으로 스캔</value>
@@ -4982,7 +4982,7 @@ Cloudflare는 사용자의 IP 주소와 네트워크 정보를 기록할 수 있
     <value>최대 로그온 실패 횟수</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>자격 증명의 도메인 밖에 있는 호스트(예: 트러스트된 도메인)에서 프로필 / 그룹 / 탭의 Windows 자격 증명으로 로그온에 실패할 수 있는 횟수로, 이 횟수를 넘으면 자격 증명이 거부되어 다른 호스트에 사용되지 않습니다. 자격 증명의 도메인에 있는 호스트에서 로그온에 실패하거나 도메인이 없는 자격 증명으로 실패하면 즉시 거부됩니다. 실패 횟수는 NETworkManager를 닫을 때까지 모든 탭에서 계정별로 집계됩니다. 도메인 컨트롤러는 실패한 로그온 한 번을 두 번(Kerberos, 그다음 NTLM)으로 집계할 수 있으므로 이 값을 도메인의 계정 잠금 임계값의 절반 미만으로 유지하세요.</value>
+    <value>자격 증명의 도메인 밖에 있는 호스트(예: 트러스트된 도메인)에서 프로필 / 그룹 / 탭의 Windows 자격 증명으로 로그온에 실패할 수 있는 횟수로, 이 횟수를 넘으면 자격 증명이 거부되어 다른 호스트에 사용되지 않습니다. 자격 증명의 도메인에 있는 호스트에서 로그온에 실패하거나 도메인이 없는 자격 증명으로 실패하면 즉시 거부됩니다. 실패 횟수는 RedeMestre를 닫을 때까지 모든 탭에서 계정별로 집계됩니다. 도메인 컨트롤러는 실패한 로그온 한 번을 두 번(Kerberos, 그다음 NTLM)으로 집계할 수 있으므로 이 값을 도메인의 계정 잠금 임계값의 절반 미만으로 유지하세요.</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>베타</value>
@@ -5472,7 +5472,7 @@ URL: http://ip-api.com/</value>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
     <value>Windows 11 24H2부터는 Wi-Fi 어댑터에 대한 액세스를 허용해야 합니다.
 
-Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 앱 / NETworkManager의 액세스를 사용하도록 설정하세요. 몇 초 후 위젯에 연결이 표시되며 다시 시작할 필요는 없습니다.</value>
+Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 앱 / RedeMestre의 액세스를 사용하도록 설정하세요. 몇 초 후 위젯에 연결이 표시되며 다시 시작할 필요는 없습니다.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
     <value>호스트 {0}개를 추가합니다. 각 호스트에 계속 핑을 보내고 호스트마다 차트가 있으므로 리소스가 많이 필요합니다.
@@ -5754,7 +5754,7 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>설정은 버전 {0}의 설정입니다. {1}보다 오래된 버전의 설정은 업그레이드할 수 없습니다.
 
-설정을 유지하려면 아니요를 선택하고 NETworkManager {1}을(를) 한 번 시작한 다음 이 버전을 다시 시작하세요.
+설정을 유지하려면 아니요를 선택하고 RedeMestre {1}을(를) 한 번 시작한 다음 이 버전을 다시 시작하세요.
 
 설정을 재설정하시겠습니까? 백업은 유지됩니다. 그렇지 않으면 응용 프로그램이 닫힙니다.</value>
   </data>

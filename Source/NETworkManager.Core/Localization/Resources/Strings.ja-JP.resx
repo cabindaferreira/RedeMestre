@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About" xml:space="preserve">
-    <value>NETworkManager について</value>
+    <value>RedeMestre について</value>
   </data>
   <data name="Accent" xml:space="preserve">
     <value>アクセント</value>
@@ -1798,7 +1798,7 @@
     <value>パブリックIPアドレスの確認</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>NETworkManager をご利用いただきありがとうございます！
+    <value>RedeMestre をご利用いただきありがとうございます！
 
 もし気に入っていただけましたら、GitHub でスターを付けたり、寄付をしたり、あるいは他の人と共有したりして、開発へのご支援をお願いいたします。皆様のご支援は、プロジェクトの継続と成長につながります。</value>
   </data>
@@ -2817,7 +2817,7 @@ ping とパブリック IP アドレスの確認が無効の場合は、Windows 
 
 変更されるのは、PowerShell の設定で構成された PowerShell コンソールのみです。Windows PowerShell および PWSH (PowerShell 7 以降) の両方がサポートされています。
 
-詳細については、右上隅のヘルプ/ドキュメントボタン (最小化ボタンの左側)をクリックするか、https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance にアクセスしてください。そこには、調整される値が記載されています。
+詳細については、右上隅のヘルプ/ドキュメントボタン (最小化ボタンの左側)をクリックするか、https://borntoberoot.net/RedeMestre/Documentation/Settings/Appearance にアクセスしてください。そこには、調整される値が記載されています。
 
 このオプションを再度無効にすると、値は変更されなくなります。ただし、元の値は復元されません。</value>
   </data>
@@ -3315,7 +3315,7 @@ URL: https://edns.ip-api.com/</value>
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>一部の機能はサードパーティ サービスを使用します。これらは下でオフにできます。NETworkManager はデータを一切収集せず、開発者には何も送信されません。</value>
+    <value>一部の機能はサードパーティ サービスを使用します。これらは下でオフにできます。RedeMestre はデータを一切収集せず、開発者には何も送信されません。</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>DNS リゾルバを確認しています...</value>
@@ -3488,7 +3488,7 @@ URL: http://ip-api.com/</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>Windows 11 24H2 以降では、Wi-Fi アダプターへのアクセスを許可する必要があります。
 
-Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「位置情報」を開き、デスクトップ アプリ / NETworkManager へのアクセスを有効にして、アプリケーションを再起動してください。</value>
+Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「位置情報」を開き、デスクトップ アプリ / RedeMestre へのアクセスを有効にして、アプリケーションを再起動してください。</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>アプリケーションをドラッグ アンド ドロップして順序を変更します。
@@ -3903,10 +3903,10 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>ファイアウォールの規則</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>NETworkManager で管理されているルールだけでなく、アクティブな Windows ファイアウォールのルールすべて (Windows 標準のルール、他のアプリケーションによって作成されたルール、グループポリシーによるルールなど) を表示します。NETworkManager で管理されていないルールについては、有効化、無効化、削除、コピーは可能ですが、編集はできません。ポリシー (グループポリシーや MDM など) に基づくルールは、コピーのみ可能です。</value>
+    <value>RedeMestre で管理されているルールだけでなく、アクティブな Windows ファイアウォールのルールすべて (Windows 標準のルール、他のアプリケーションによって作成されたルール、グループポリシーによるルールなど) を表示します。RedeMestre で管理されていないルールについては、有効化、無効化、削除、コピーは可能ですが、編集はできません。ポリシー (グループポリシーや MDM など) に基づくルールは、コピーのみ可能です。</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>このルールには、NETworkManager がサポートしていない値 (RPC のようなポートキーワード、インターフェイスタイプの組み合わせ、IGMP といったプロトコル、あるいは System というプログラムなど) が含まれています。これらの値は編集やコピーの際に失われてしまう可能性があり、その結果、新しいルールが意図せずより広範なトラフィック (例えばすべてのポートなど) に適用されてしまう恐れがあるため、現時点では (まだ) このルールの編集やコピーはサポートされていません。</value>
+    <value>このルールには、RedeMestre がサポートしていない値 (RPC のようなポートキーワード、インターフェイスタイプの組み合わせ、IGMP といったプロトコル、あるいは System というプログラムなど) が含まれています。これらの値は編集やコピーの際に失われてしまう可能性があり、その結果、新しいルールが意図せずより広範なトラフィック (例えばすべてのポートなど) に適用されてしまう恐れがあるため、現時点では (まだ) このルールの編集やコピーはサポートされていません。</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>グループポリシーによって管理されています。このルールをローカルで変更することはできませんが、コピーすることは可能です。</value>
@@ -3945,7 +3945,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>アプリのパッケージ</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>ルール "{0}" では、以下のプロパティが使用されていますが、これらはNETworkManagerではサポートされておらず、コピーされません:
+    <value>ルール "{0}" では、以下のプロパティが使用されていますが、これらはRedeMestreではサポートされておらず、コピーされません:
 
 {1}
 
@@ -3955,10 +3955,10 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>すべてのルールを表示</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>NETworkManagerによって管理されています。</value>
+    <value>RedeMestreによって管理されています。</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>NETworkManager によって管理されていないルール (例: Windows の組み込みルールや、他のアプリケーションによって作成されたルール)。このルールは有効化、無効化、削除、コピーが可能ですが、編集機能は (現時点では) サポートされていません。</value>
+    <value>RedeMestre によって管理されていないルール (例: Windows の組み込みルールや、他のアプリケーションによって作成されたルール)。このルールは有効化、無効化、削除、コピーが可能ですが、編集機能は (現時点では) サポートされていません。</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>ルールを有効化 ({0})</value>
@@ -3967,12 +3967,12 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>ルールを無効化 ({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>以下のルールは、NETworkManager によって管理されていません (例：Windows に組み込まれているルールや、他のアプリケーションによって作成されたルールなど)。これらを変更すると、Windows や他のアプリケーションのネットワーク機能に影響が出る可能性があります :
+    <value>以下のルールは、RedeMestre によって管理されていません (例：Windows に組み込まれているルールや、他のアプリケーションによって作成されたルールなど)。これらを変更すると、Windows や他のアプリケーションのネットワーク機能に影響が出る可能性があります :
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>NETworkManager によって管理されていないルールの編集は、 (現時点では) サポートされていません。これは、ダイアログに表示できないプロパティ (ルールグループ、サービス、ICMP タイプなど) が使用されている可能性があるためです。「[名前を付けてコピー...]」を使用して、管理対象のルールのコピーを作成してください。</value>
+    <value>RedeMestre によって管理されていないルールの編集は、 (現時点では) サポートされていません。これは、ダイアログに表示できないプロパティ (ルールグループ、サービス、ICMP タイプなど) が使用されている可能性があるためです。「[名前を付けてコピー...]」を使用して、管理対象のルールのコピーを作成してください。</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows ファイアウォールの設定</value>
@@ -4895,7 +4895,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>Windows ホスト情報を読み取る</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>到達可能なすべてのホストの Windows ホスト情報を SMB (TCP ポート 445) 経由で読み取ります。ポート スキャンが有効でそのリストにポート 445 が含まれている場合はポート 445 が開いているホストのみ、それ以外の場合は見つかったすべてのホストが対象です。資格情報なし (SMB / NTLM ネゴシエーション、ログオンなし): オペレーティング システムとビルド、コンピューター名、ドメイン、時刻オフセット。資格情報あり (NetApi): 役割 (ワークステーション、サーバー、ドメイン コントローラー)、説明、ワークグループ。ログオン ユーザーとパッチ レベル (リモート レジストリ) には、ホストの管理者権限が必要です。NETworkManager を実行しているユーザー、またはタブを開いたプロファイル / グループの Windows 資格情報が使用されます。ポート 445 で応答するすべてのホストに、これらの資格情報でログオンが行われます (IP アドレスで要求する場合は NTLM)。信頼できるネットワークのみをスキャンしてください。</value>
+    <value>到達可能なすべてのホストの Windows ホスト情報を SMB (TCP ポート 445) 経由で読み取ります。ポート スキャンが有効でそのリストにポート 445 が含まれている場合はポート 445 が開いているホストのみ、それ以外の場合は見つかったすべてのホストが対象です。資格情報なし (SMB / NTLM ネゴシエーション、ログオンなし): オペレーティング システムとビルド、コンピューター名、ドメイン、時刻オフセット。資格情報あり (NetApi): 役割 (ワークステーション、サーバー、ドメイン コントローラー)、説明、ワークグループ。ログオン ユーザーとパッチ レベル (リモート レジストリ) には、ホストの管理者権限が必要です。RedeMestre を実行しているユーザー、またはタブを開いたプロファイル / グループの Windows 資格情報が使用されます。ポート 445 で応答するすべてのホストに、これらの資格情報でログオンが行われます (IP アドレスで要求する場合は NTLM)。信頼できるネットワークのみをスキャンしてください。</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
     <value>"{0}" の Windows 資格情報 ({1})</value>
@@ -4954,7 +4954,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>このタブの Windows ホスト情報に使用する Windows 資格情報です (繰り返しのスキャンと [再スキャン] にも使用されます)。プロファイル / グループの資格情報の代わりに使用されます。保存されず、タブを閉じると破棄されます。資格情報がない場合は、NETworkManager を実行しているユーザーが使用されます。</value>
+    <value>このタブの Windows ホスト情報に使用する Windows 資格情報です (繰り返しのスキャンと [再スキャン] にも使用されます)。プロファイル / グループの資格情報の代わりに使用されます。保存されず、タブを閉じると破棄されます。資格情報がない場合は、RedeMestre を実行しているユーザーが使用されます。</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>次のユーザーとしてスキャン</value>
@@ -4982,7 +4982,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>最大ログオン失敗回数</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>資格情報のドメイン外 (例: 信頼されたドメイン) のホストで、プロファイル / グループ / タブの Windows 資格情報によるログオンが失敗できる回数です。この回数に達すると資格情報は拒否され、他のホストには使用されません。資格情報のドメイン内のホスト、またはドメインなしの資格情報でログオンに失敗した場合は、すぐに拒否されます。失敗回数は NETworkManager を終了するまで、すべてのタブを通じてアカウントごとにカウントされます。ドメイン コントローラーは 1 回のログオン失敗を 2 回とカウントする場合があります (Kerberos、次に NTLM)。この値は、ドメインのアカウント ロックアウトのしきい値の半分未満にしてください。</value>
+    <value>資格情報のドメイン外 (例: 信頼されたドメイン) のホストで、プロファイル / グループ / タブの Windows 資格情報によるログオンが失敗できる回数です。この回数に達すると資格情報は拒否され、他のホストには使用されません。資格情報のドメイン内のホスト、またはドメインなしの資格情報でログオンに失敗した場合は、すぐに拒否されます。失敗回数は RedeMestre を終了するまで、すべてのタブを通じてアカウントごとにカウントされます。ドメイン コントローラーは 1 回のログオン失敗を 2 回とカウントする場合があります (Kerberos、次に NTLM)。この値は、ドメインのアカウント ロックアウトのしきい値の半分未満にしてください。</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>ベータ</value>
@@ -5472,7 +5472,7 @@ URL: http://ip-api.com/</value>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
     <value>Windows 11 24H2 以降では、Wi-Fi アダプターへのアクセスを許可する必要があります。
 
-Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報 を開き、デスクトップアプリ / NETworkManager のアクセスを有効にしてください。ウィジェットは数秒後に接続を表示します。再起動は不要です。</value>
+Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報 を開き、デスクトップアプリ / RedeMestre のアクセスを有効にしてください。ウィジェットは数秒後に接続を表示します。再起動は不要です。</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
     <value>{0} 台のホストが追加されます。各ホストは継続的に ping され、それぞれ独自のグラフを持つため、多くのリソースを必要とします。
@@ -5754,7 +5754,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>設定はバージョン {0} のものです。{1} より古いバージョンの設定はアップグレードできません。
 
-設定を保持するには「いいえ」を選択し、NETworkManager {1} を一度起動してから、このバージョンを再度起動してください。
+設定を保持するには「いいえ」を選択し、RedeMestre {1} を一度起動してから、このバージョンを再度起動してください。
 
 設定をリセットしますか？バックアップは保持されます。それ以外の場合はアプリケーションが閉じられます。</value>
   </data>

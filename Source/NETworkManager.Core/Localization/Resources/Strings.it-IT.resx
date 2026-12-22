@@ -1810,7 +1810,7 @@ Le modifiche a questo valore avranno effetto dopo il riavvio dell'applicazione.<
     <value>Controlla l'indirizzo IP pubblico</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>Grazie per aver usato NetworkManager!
+    <value>Grazie per aver usato RedeMestre!
 
 Se ti piace, per favore considera di supportare il suo sviluppo, lasciando una stella su GitHub, facendo una donazione o semplicemente condividendola con gli altri. 
 Il tuo supporto aiuta il progetto a continuare e a crescere.</value>
@@ -2834,7 +2834,7 @@ Questo limite è impostato dall'amministratore del server o dai criteri di rete.
 
 Verranno modificate solo le console PowerShell configurate nelle impostazioni di PowerShell. Sono supportati sia Windows PowerShell che PWSH (PowerShell 7 e versioni successive).
 
-Per maggiori dettagli fai clic nell'angolo in alto a destra sul pulsante 'Guida/Documentazione' (a sinistra del pulsante 'Riduci a icona') o accedi a https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Ecco i valori documentati che verranno adeguati.
+Per maggiori dettagli fai clic nell'angolo in alto a destra sul pulsante 'Guida/Documentazione' (a sinistra del pulsante 'Riduci a icona') o accedi a https://borntoberoot.net/RedeMestre/Documentation/Settings/Appearance. Ecco i valori documentati che verranno adeguati.
 
 Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificati. Tuttavia, NON verranno ripristinati i valori originali.</value>
   </data>
@@ -3389,7 +3389,7 @@ URL: https://edns.ip-api.com/</value>
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Alcune funzionalità usano servizi di terze parti. Puoi disattivarli qui sotto. NETworkManager non raccoglie alcun dato, nulla viene inviato agli sviluppatori.</value>
+    <value>Alcune funzionalità usano servizi di terze parti. Puoi disattivarli qui sotto. RedeMestre non raccoglie alcun dato, nulla viene inviato agli sviluppatori.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>Verifica risolutore DNS...</value>
@@ -3564,7 +3564,7 @@ Attendi il completamento del processo e riprova.</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>A partire da Windows 11 24H2, dovrai consentire l'accesso all'adattatore Wi-Fi.
 
-Apri 'Impostazioni Windows' -&gt; 'Privacy e sicurezza'-&gt; 'Posizione', abilita l'accesso per le app desktop / NetworkManager, quindi riavvia l'applicazione.</value>
+Apri 'Impostazioni Windows' -&gt; 'Privacy e sicurezza'-&gt; 'Posizione', abilita l'accesso per le app desktop / RedeMestre, quindi riavvia l'applicazione.</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>Trascina e rilascia le applicazioni per riordinarle.
@@ -3986,10 +3986,10 @@ Se il percorso predefinito "{1}" contiene già dei file profilo, verranno usati.
     <value>Regole firewall</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>Visualizza tutte le regole attive di Windows Firewall (ad es. regole integrate di Windows, regole create da altre applicazioni o da criteri di gruppo) anziché solo le regole gestite da NetworkManager. Le regole non gestite da NetworkManager possono essere abilitate, disabilitate, eliminate o copiate, ma non modificate. Le regole di una policy (ad es. criteri di gruppo o MDM) possono essere solo copiate.</value>
+    <value>Visualizza tutte le regole attive di Windows Firewall (ad es. regole integrate di Windows, regole create da altre applicazioni o da criteri di gruppo) anziché solo le regole gestite da RedeMestre. Le regole non gestite da RedeMestre possono essere abilitate, disabilitate, eliminate o copiate, ma non modificate. Le regole di una policy (ad es. criteri di gruppo o MDM) possono essere solo copiate.</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>Questa regola usa valori non supportati da NetworkManager (ad es. parole chiave di porta come RPC, una combinazione di tipi di interfaccia, un protocollo come IGMP o il programma) di sistema. La modifica o la copia della regola non è supportata (ancora), perché questi valori andrebbero persi e la nuova regola potrebbe applicarsi ad un maggiore traffico (ad es. a tutti le porte).</value>
+    <value>Questa regola usa valori non supportati da RedeMestre (ad es. parole chiave di porta come RPC, una combinazione di tipi di interfaccia, un protocollo come IGMP o il programma) di sistema. La modifica o la copia della regola non è supportata (ancora), perché questi valori andrebbero persi e la nuova regola potrebbe applicarsi ad un maggiore traffico (ad es. a tutti le porte).</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>Gestito da criteri di gruppo. La regola non può essere modificata localmente, ma può essere copiata.</value>
@@ -4028,7 +4028,7 @@ Se il percorso predefinito "{1}" contiene già dei file profilo, verranno usati.
     <value>Pacchetto app</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>La regola '{0}' usa le seguenti proprietà, che non sono supportate da NetworkManager e non verranno copiate:
+    <value>La regola '{0}' usa le seguenti proprietà, che non sono supportate da RedeMestre e non verranno copiate:
 
 {1}
 
@@ -4038,10 +4038,10 @@ La nuova regola può applicarsi ad un traffico maggiore rispetto alla regola ori
     <value>Visualizza tutte le regole</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>Gestita da NetworkManager.</value>
+    <value>Gestita da RedeMestre.</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Non gestita da NetworkManager (ad esempio una regola incorporata di Windows o una regola creata da un'altra applicazione). La regola può essere abilitata, disabilitata, eliminata o copiata, ma la modifica non è supportata (ancora).</value>
+    <value>Non gestita da RedeMestre (ad esempio una regola incorporata di Windows o una regola creata da un'altra applicazione). La regola può essere abilitata, disabilitata, eliminata o copiata, ma la modifica non è supportata (ancora).</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>Abilita regole ({0})</value>
@@ -4050,12 +4050,12 @@ La nuova regola può applicarsi ad un traffico maggiore rispetto alla regola ori
     <value>Disabilita regole ({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>Le regole seguenti non sono gestite da NETworkManager (ad esempio regole integrate di Windows o regole create da altre applicazioni). La loro modifica può influire sulla funzionalità di rete di Windows o di altre applicazioni:
+    <value>Le regole seguenti non sono gestite da RedeMestre (ad esempio regole integrate di Windows o regole create da altre applicazioni). La loro modifica può influire sulla funzionalità di rete di Windows o di altre applicazioni:
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Le regole di modifica che non sono gestite da NETworkManager non sono supportate (ancora), poiché potrebbero usare proprietà che non possono essere visualizzate nella finestra di dialogo (ad es. gruppo di regole, tipi di servizi o ICMP). Per creare una copia gestita della regola usa 'Copia come...'.</value>
+    <value>Le regole di modifica che non sono gestite da RedeMestre non sono supportate (ancora), poiché potrebbero usare proprietà che non possono essere visualizzate nella finestra di dialogo (ad es. gruppo di regole, tipi di servizi o ICMP). Per creare una copia gestita della regola usa 'Copia come...'.</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Impostazioni firewall di Windows</value>
@@ -4980,7 +4980,7 @@ Vuoi avviare la scansione?</value>
     <value>Leggi informazioni host Windows</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>Legge le informazioni sull'host Windows di ogni host raggiungibile tramite SMB (porta TCP 445): con la scansione porte e la porta 445 nel suo elenco  solo per gli host con la porta 445 aperta, altrimenti per ogni host trovato. Senza credenziali (negoziazione SMB/NTLM, nessun accesso): sistema operativo e build, nome computer, dominio e offset temporale. Con credenziali (NetApi): ruolo (workstation, server, domain controller), descrizione e gruppo di lavoro; utenti che hanno effettuato l'accesso e il livello di patch (registro remoto) necessitano dei diritti di amministratore nell'host. Viene usato l'utente che esegue NETworkManager o le credenziali Windows del profilo/gruppo con cui è stata aperta la scheda. Ogni host che risponde sulla porta 445 riceve un accesso con queste credenziali (NTLM se richiesto dal suo indirizzo IP): scansiona solo le reti di cui ti fidi.</value>
+    <value>Legge le informazioni sull'host Windows di ogni host raggiungibile tramite SMB (porta TCP 445): con la scansione porte e la porta 445 nel suo elenco  solo per gli host con la porta 445 aperta, altrimenti per ogni host trovato. Senza credenziali (negoziazione SMB/NTLM, nessun accesso): sistema operativo e build, nome computer, dominio e offset temporale. Con credenziali (NetApi): ruolo (workstation, server, domain controller), descrizione e gruppo di lavoro; utenti che hanno effettuato l'accesso e il livello di patch (registro remoto) necessitano dei diritti di amministratore nell'host. Viene usato l'utente che esegue RedeMestre o le credenziali Windows del profilo/gruppo con cui è stata aperta la scheda. Ogni host che risponde sulla porta 445 riceve un accesso con queste credenziali (NTLM se richiesto dal suo indirizzo IP): scansiona solo le reti di cui ti fidi.</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
     <value>Credenziali Windows di '{0}' ({1})</value>
@@ -5039,7 +5039,7 @@ Vuoi avviare la scansione?</value>
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>Credenziali Windows per le informazioni sull'host Windows di questa scheda (anche per scansioni ripetute e riscansioni), sostituendo quelle del profilo/gruppo. Non vengono salvati e vengono eliminati quando la scheda viene chiusa. Senza credenziali, viene usato l'utente che esegue NETworkManager.</value>
+    <value>Credenziali Windows per le informazioni sull'host Windows di questa scheda (anche per scansioni ripetute e riscansioni), sostituendo quelle del profilo/gruppo. Non vengono salvati e vengono eliminati quando la scheda viene chiusa. Senza credenziali, viene usato l'utente che esegue RedeMestre.</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>Scansiona come</value>
@@ -5067,7 +5067,7 @@ Vuoi avviare la scansione?</value>
     <value>Errori di accesso (max)</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>Errori di accesso con le credenziali Windows di un profilo/gruppo/scheda in host esterni al dominio delle credenziali (ad esempio in un dominio attendibile) prima che vengano rifiutati e non usati per gli altri host. Un errore di accesso in un host nel dominio delle credenziali, o con credenziali senza dominio, li rifiuta immediatamente. Gli errori vengono conteggiati per account per tutte le schede fino alla chiusura di NETworkManager. Un controller di dominio può contare due volte un accesso non riuscito (Kerberos, quindi NTLM): mantieni questo valore al di sotto della metà della soglia di blocco dell'account del dominio.</value>
+    <value>Errori di accesso con le credenziali Windows di un profilo/gruppo/scheda in host esterni al dominio delle credenziali (ad esempio in un dominio attendibile) prima che vengano rifiutati e non usati per gli altri host. Un errore di accesso in un host nel dominio delle credenziali, o con credenziali senza dominio, li rifiuta immediatamente. Gli errori vengono conteggiati per account per tutte le schede fino alla chiusura di RedeMestre. Un controller di dominio può contare due volte un accesso non riuscito (Kerberos, quindi NTLM): mantieni questo valore al di sotto della metà della soglia di blocco dell'account del dominio.</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>Beta</value>
@@ -5557,7 +5557,7 @@ Propria riga: sopra il test di velocità.</value>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
     <value>A partire da Windows 11 24H2, dovrai consentire l'accesso alla scheda di rete Wi-Fi.
 
-Apri Impostazioni di Windows &gt; Privacy e sicurezza &gt; Posizione e abilita l'accesso per app desktop/NETworkManager. Il widget visualizza la connessione pochi secondi dopo, non è necessario un riavvio.</value>
+Apri Impostazioni di Windows &gt; Privacy e sicurezza &gt; Posizione e abilita l'accesso per app desktop/RedeMestre. Il widget visualizza la connessione pochi secondi dopo, non è necessario un riavvio.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
     <value>Sono stati aggiunti {0} host. Ogni host riceve un ping continuo e ha il proprio grafico, questo richiede molte risorse.
@@ -5839,7 +5839,7 @@ Vuoi chiudere tutti gli host?</value>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>Le impostazioni provengono dalla versione {0}. Le impostazioni delle versioni precedenti alla {1} non possono essere aggiornate.
 
-Per mantenerle, seleziona 'No', avvia NETworkManager {1} una volta e poi di nuovo questa versione.
+Per mantenerle, seleziona 'No', avvia RedeMestre {1} una volta e poi di nuovo questa versione.
 
 Vuoi ripristinare le impostazioni? Verrà mantenuto un backup. Altrimenti l'applicazione verrà chiusa.</value>
   </data>

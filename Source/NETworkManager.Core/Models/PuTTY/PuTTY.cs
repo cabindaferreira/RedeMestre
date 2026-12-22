@@ -18,7 +18,7 @@ public static class PuTTY
     public const string FileName = "putty.exe";
 
     /// <summary>
-    ///     Default SZ registry keys for PuTTY profile NETworkManager.
+    ///     Default SZ registry keys for PuTTY profile RedeMestre.
     /// </summary>
     private static readonly List<Tuple<string, string>> DefaultProfileRegkeysSzBase =
     [
@@ -46,7 +46,7 @@ public static class PuTTY
     ];
 
     /// <summary>
-    ///     Default DWORD registry keys for PuTTY profile NETworkManager.
+    ///     Default DWORD registry keys for PuTTY profile RedeMestre.
     /// </summary>
     private static readonly List<Tuple<string, int>> DefaultProfileRegkeysDwordBase =
     [
@@ -57,9 +57,9 @@ public static class PuTTY
     ];
 
     /// <summary>
-    ///     Write the default PuTTY profile NETworkManager to the registry, with the colors of the application theme so
+    ///     Write the default PuTTY profile RedeMestre to the registry, with the colors of the application theme so
     ///     the terminal blends into the application (background of the box around it).
-    ///     HKCU\Software\SimonTatham\PuTTY\Sessions\NETworkManager
+    ///     HKCU\Software\SimonTatham\PuTTY\Sessions\RedeMestre
     /// </summary>
     /// <param name="background">Background (Colour2).</param>
     /// <param name="foreground">Text (Colour0).</param>
@@ -67,7 +67,7 @@ public static class PuTTY
     public static void WriteDefaultProfileToRegistry((byte R, byte G, byte B) background,
         (byte R, byte G, byte B) foreground, (byte R, byte G, byte B) boldForeground)
     {
-        var profilePath = @"Software\SimonTatham\PuTTY\Sessions\NETworkManager";
+        var profilePath = @"Software\SimonTatham\PuTTY\Sessions\RedeMestre";
 
         var registryKey = Registry.CurrentUser.OpenSubKey(profilePath, true);
 

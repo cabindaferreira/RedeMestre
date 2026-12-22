@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -262,7 +262,7 @@
     <value>JSON</value>
   </data>
   <data name="ProductName" xml:space="preserve">
-    <value>NETworkManager</value>
+    <value>RedeMestre</value>
   </data>
   <data name="TXT" xml:space="preserve">
     <value>TXT</value>
@@ -313,7 +313,7 @@
     <value>71:b8:f2:6e..., 13:59:a7...</value>
   </data>
   <data name="ExamplePuTTYProfile" xml:space="preserve">
-    <value>NETworkManager</value>
+    <value>RedeMestre</value>
   </data>
   <data name="ExampleFqdn" xml:space="preserve">
     <value>server-01.borntoberoot.net</value>

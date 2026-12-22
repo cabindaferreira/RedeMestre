@@ -35,7 +35,7 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
         InterTabPartition = applicationName.ToString();
 
         Title =
-            $"NETworkManager {AssemblyManager.Current.Version} - {ResourceTranslator.Translate(ResourceIdentifier.ApplicationName, applicationName)}";
+            $"RedeMestre {AssemblyManager.Current.Version} - {ResourceTranslator.Translate(ResourceIdentifier.ApplicationName, applicationName)}";
     }
 
     #endregion

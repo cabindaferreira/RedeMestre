@@ -15,8 +15,8 @@
                                                     LaunchTarget="[ProgramFiles64Folder]RedeMestre\RedeMestre.exe"
                                                     SuppressOptionsUI="yes"/>
             <!-- English is the default, Portuguese if Windows is in Portuguese (Portugal / Brazil) -->
-            <Payload Name="2070\thm.wxl" SourceFile="pt.wxl"/>
-            <Payload Name="1046\thm.wxl" SourceFile="pt.wxl"/>
+            <Payload Id="Portuguese_2070" Name="2070\thm.wxl" SourceFile="pt.wxl"/>
+            <Payload Id="Portuguese_1046" Name="1046\thm.wxl" SourceFile="pt.wxl"/>
         </BootstrapperApplication>
 
         <netfx:DotNetCoreSearch RuntimeType="desktop" Platform="x64" MajorVersion="10" Variable="DotNetDesktop"/>

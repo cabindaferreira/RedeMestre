@@ -34,7 +34,7 @@ public static class ThemeVariants
     public sealed record ThemeVariant(string Name, Color Background, string SourceBaseColorScheme, Color? Frame = null);
 
     /// <summary>
-    ///     Additional themes: dark (Navy - the default of RedeMestre -, Black, Midnight, Steel, Indigo) and dimmed light themes (Mist like the Blue theme
+    ///     Additional themes: dark (Navy, Black, Midnight, Steel, Indigo) and dimmed light themes (Mist like the Blue theme
     ///     of Visual Studio, Soft, Paper) with an own, clearly visible frame.
     /// </summary>
     public static readonly IReadOnlyList<ThemeVariant> Themes =
@@ -146,7 +146,12 @@ public static class ThemeVariants
     ///     Own frame color of an additional theme (e.g. the light blue-gray of Mist), otherwise <see langword="null" />.
     /// </summary>
     public static Color? GetFrame(Theme theme) =>
-        Themes.FirstOrDefault(x => x.Name == theme.BaseColorScheme)?.Frame;
+        theme.BaseColorScheme == ThemeManager.BaseColorLight
+            ? LightFrame
+            : Themes.FirstOrDefault(x => x.Name == theme.BaseColorScheme)?.Frame;
+
+    // Default theme of RedeMestre: a light blue-gray next to the white pages
+    private static readonly Color LightFrame = Color.FromRgb(0xED, 0xF4, 0xF6);
 
     /// <summary>
     ///     <see langword="true" /> if the theme has a dark background (the additional themes are dark, also custom

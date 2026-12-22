@@ -97,6 +97,21 @@
         </Setter>
     </Style>
 
+    <!-- Only the selected page, it is selected in the header of the main window -->
+    <Style x:Key="PagesTabControl" TargetType="{x:Type TabControl}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabControl}">
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="ProfileTabItem" TargetType="{x:Type TabItem}">
         <Setter Property="Visibility" Value="Collapsed" />
     </Style>

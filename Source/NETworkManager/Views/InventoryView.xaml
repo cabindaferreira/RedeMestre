@@ -21,9 +21,12 @@
         <converters:DeviceStatusToStatusLevelConverter x:Key="DeviceStatusToStatusLevelConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
     </UserControl.Resources>
-    <TabControl Style="{StaticResource DefaultTabControl}" SelectedIndex="{Binding SelectedTabIndex}">
+    <TabControl Style="{StaticResource PagesTabControl}" SelectedIndex="{Binding SelectedTabIndex}">
         <TabItem Header="{x:Static localization:Strings.Devices}">
-            <Grid Margin="10">
+            <DockPanel Margin="32,26,32,20">
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static localization:Strings.Devices}" Style="{StaticResource PageTitleTextBlock}" />
+            <TextBlock DockPanel.Dock="Top" Text="{Binding DevicesSummary}" Style="{StaticResource PageSubtitleTextBlock}" Margin="0,2,0,14" />
+            <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="10" />
@@ -311,6 +314,7 @@
                     </StackPanel>
                 </DockPanel>
             </Grid>
+            </DockPanel>
         </TabItem>
         <TabItem Header="{x:Static localization:Strings.DiagnoseTab}">
             <views:NetworkDiagnosisView DataContext="{Binding Diagnosis}" />
@@ -319,7 +323,13 @@
             <views:DeviceConfigurationView DataContext="{Binding Configuration}" />
         </TabItem>
         <TabItem Header="{x:Static localization:Strings.PatchPanels}">
-            <Grid Margin="10">
+            <DockPanel Margin="32,26,32,20">
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static localization:Strings.PatchPanels}" Style="{StaticResource PageTitleTextBlock}" />
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static localization:Strings.ClickPortMessage}" Style="{StaticResource PageSubtitleTextBlock}" Margin="0,2,0,14" />
+            <ScrollViewer DockPanel.Dock="Top" MaxHeight="300" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" Margin="0,0,0,10">
+                <views:PatchPanelView />
+            </ScrollViewer>
+            <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="10" />
@@ -329,7 +339,6 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <DockPanel Grid.Row="0" LastChildFill="False">
-                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource HeaderTextBlock}" VerticalAlignment="Center" Text="{x:Static localization:Strings.PatchPanels}" />
                     <Grid DockPanel.Dock="Right">
                         <TextBox Width="250" Text="{Binding PortSearch, UpdateSourceTrigger=PropertyChanged}" wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplyPortSearchCommand}" Style="{StaticResource SearchTextBox}" />
                     </Grid>
@@ -478,6 +487,7 @@
                     </StackPanel>
                 </DockPanel>
             </Grid>
+            </DockPanel>
         </TabItem>
     </TabControl>
 </UserControl>

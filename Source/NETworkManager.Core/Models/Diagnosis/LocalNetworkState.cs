@@ -41,6 +41,11 @@ public record LocalNetworkState
 
     public int GatewayPings { get; init; }
 
+    /// <summary>
+    ///     The internet and DNS were checked (the automatic check at the start can be disabled).
+    /// </summary>
+    public bool IsInternetChecked { get; init; } = true;
+
     public bool IsInternetReachable { get; init; }
 
     public bool IsDnsWorking { get; init; }

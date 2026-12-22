@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
 using log4net;
 using MahApps.Metro.Controls;
 using NETworkManager.Dialogs;
@@ -58,6 +59,10 @@ public class InventoryViewModel : ViewModelBase
         _portSearchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, PortsView.Refresh);
 
         Service.DevicesUpdated += (_, _) => DevicesView.Refresh();
+        DevicesView.CollectionChanged += (_, _) => OnPropertyChanged(nameof(DevicesSummary));
+        Service.PatchPorts.CollectionChanged += (_, _) => UpdatePatchPanels();
+
+        UpdatePatchPanels();
 
         Range = SettingsManager.Current.Inventory_ScanRange;
         MonitoringEnabled = SettingsManager.Current.Inventory_MonitoringEnabled;
@@ -72,7 +77,7 @@ public class InventoryViewModel : ViewModelBase
 
     public InventoryService Service => InventoryService.Current;
 
-    public NetworkDiagnosisViewModel Diagnosis { get; } = new();
+    public NetworkDiagnosisViewModel Diagnosis => NetworkDiagnosisViewModel.Current;
 
     public DeviceConfigurationViewModel Configuration { get; } = new();
 
@@ -101,6 +106,96 @@ public class InventoryViewModel : ViewModelBase
     }, _ => SelectedDevice != null && SelectedDevices.Count == 1);
 
     public ICollectionView DevicesView { get; }
+
+    public string DevicesSummary => string.Format(Strings.DevicesSummaryMessage, Service.Devices.Count,
+        Service.Devices.Count(x => x.Status == DeviceStatus.Offline), Service.Devices.Count(x => !x.IsAuthorized));
+
+    // Colors of the VLANs on the dark panel, used again if there are more VLANs
+    private static readonly Brush[] VlanBrushes =
+    [
+        .. new[] { 0x16CDFF, 0xFFBD66, 0x5FD598, 0xC9A6FF, 0xFF8A8A, 0xF4E06D }.Select(x =>
+            CreateBrush(Color.FromRgb((byte)(x >> 16), (byte)(x >> 8), (byte)x)))
+    ];
+
+    private static readonly Brush FreePortBrush = CreateBrush(Color.FromRgb(0x3C, 0x55, 0x77));
+
+    private static readonly Brush NoVlanBrush = CreateBrush(Color.FromRgb(0xC3, 0xD3, 0xE0));
+
+    private static SolidColorBrush CreateBrush(Color color)
+    {
+        var brush = new SolidColorBrush(color);
+        brush.Freeze();
+
+        return brush;
+    }
+
+    public IReadOnlyList<PatchPanelViewModel> PatchPanels
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    public IReadOnlyList<VlanLegend> VlanLegends
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    private void UpdatePatchPanels()
+    {
+        VlanLegends =
+        [
+            .. Service.PatchPorts.Select(x => x.VLAN?.Trim()).Where(x => !string.IsNullOrEmpty(x)).Distinct()
+                .OrderBy(x => x.Length).ThenBy(x => x, StringComparer.OrdinalIgnoreCase)
+                .Select((x, i) => new VlanLegend(x, VlanBrushes[i % VlanBrushes.Length]))
+        ];
+
+        PatchPanels =
+        [
+            .. PatchPanelLayout.Create(Service.PatchPorts).Select(panel => new PatchPanelViewModel(panel.Name,
+                [.. panel.Slots.Select(slot => CreateSlot(panel.Name, slot))]))
+        ];
+
+        UpdateSelectedSlot();
+    }
+
+    private PatchSlotViewModel CreateSlot(string panel, PatchPanelSlot slot)
+    {
+        var brush = slot.Info == null
+            ? FreePortBrush
+            : VlanLegends.FirstOrDefault(x => x.Name == slot.Info.VLAN?.Trim())?.Brush ?? NoVlanBrush;
+
+        return new PatchSlotViewModel(panel, slot, brush, slot.Info == null
+            ? new RelayCommand(_ => { _ = ShowPortDialogAsync(null, new PatchPortInfo { Panel = panel, Port = slot.Port }); },
+                _ => !DialogHelper.IsAnyDialogOpen())
+            : new RelayCommand(_ =>
+            {
+                // The port may be hidden by the search
+                PortSearch = string.Empty;
+                ApplyPortSearchCommand.Execute(null);
+                SelectedPort = slot.Info;
+            }));
+    }
+
+    private void UpdateSelectedSlot()
+    {
+        foreach (var slot in PatchPanels.SelectMany(x => x.Slots))
+            slot.IsSelected = slot.Info != null && ReferenceEquals(slot.Info, SelectedPort);
+    }
 
     public ICollectionView PortsView { get; }
 
@@ -231,6 +326,8 @@ public class InventoryViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+
+            UpdateSelectedSlot();
         }
     }
 
@@ -282,6 +379,7 @@ public class InventoryViewModel : ViewModelBase
         foreach (var device in SelectedDevices.Cast<DeviceInfo>())
             device.IsAuthorized = true;
 
+        OnPropertyChanged(nameof(DevicesSummary));
         Service.Save();
     }
 
@@ -348,11 +446,11 @@ public class InventoryViewModel : ViewModelBase
     public ICommand EditPortCommand => new RelayCommand(_ => { _ = ShowPortDialogAsync(SelectedPort); },
         _ => SelectedPort != null && SelectedPorts.Count == 1 && !DialogHelper.IsAnyDialogOpen());
 
-    private Task ShowPortDialogAsync(PatchPortInfo info)
+    private Task ShowPortDialogAsync(PatchPortInfo info, PatchPortInfo template = null)
     {
         var isNew = info == null;
 
-        info ??= new PatchPortInfo { Panel = SelectedPort?.Panel, Switch = SelectedPort?.Switch };
+        info ??= template ?? new PatchPortInfo { Panel = SelectedPort?.Panel, Switch = SelectedPort?.Switch };
 
         var childWindow = new PatchPortChildWindow { Title = isNew ? Strings.AddPort : Strings.EditPort };
 
@@ -367,6 +465,7 @@ public class InventoryViewModel : ViewModelBase
 
             Service.Save();
             PortsView.Refresh();
+            UpdatePatchPanels();
         }, _ => CloseDialog(childWindow), info);
 
         ConfigurationManager.Current.IsChildWindowOpen = true;

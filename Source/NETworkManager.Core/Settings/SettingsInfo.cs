@@ -882,21 +882,6 @@ public class SettingsInfo : INotifyPropertyChanged
 
     #region Others
 
-    // Application view       
-
-    public bool ExpandApplicationView
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     // Run command
 
     public ObservableCollection<string> RunCommand_History

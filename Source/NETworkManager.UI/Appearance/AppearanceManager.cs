@@ -24,9 +24,9 @@ public static class AppearanceManager
     {
         //["MahApps.Brushes.ThemeBackground"] = new SolidColorBrush(Color.FromRgb(248, 248, 255)),
         //["MahApps.Brushes.Control.Background"] = new SolidColorBrush(Color.FromRgb(248, 248, 255)),
-        ["MahApps.Brushes.Gray3"] = new SolidColorBrush(Color.FromRgb(104, 104, 104)),
-        ["MahApps.Brushes.Gray5"] = new SolidColorBrush(Color.FromRgb(138, 138, 138)),
-        ["MahApps.Brushes.Gray8"] = new SolidColorBrush(Color.FromRgb(190, 190, 190)),
+        ["MahApps.Brushes.Gray3"] = new SolidColorBrush(Color.FromRgb(77, 92, 108)),
+        ["MahApps.Brushes.Gray5"] = new SolidColorBrush(Color.FromRgb(120, 136, 150)),
+        ["MahApps.Brushes.Gray8"] = new SolidColorBrush(Color.FromRgb(178, 192, 201)),
     };
 
     /// <summary>
@@ -106,16 +106,15 @@ public static class AppearanceManager
     public const string SurfaceCardBrushKey = "Brushes.Surface.Card";
 
     /// <summary>
-    ///     Resource key of the background of the windows with a frame (FrameWindow: main window, tab window, status
-    ///     window; window, title bar, navigation): the frame color, with
-    ///     <see cref="SettingsInfo.Appearance_AccentGlowIntensity" /> a subtle glow of the accent in the top left corner.
+    ///     Resource key of the background of the header (title bar) of the windows (FrameWindow): dark in every theme,
+    ///     with <see cref="SettingsInfo.Appearance_AccentGlowIntensity" /> a glow of the accent in the top left corner.
     /// </summary>
-    public const string SurfaceWindowBrushKey = "Brushes.Surface.Window";
+    public const string HeaderBrushKey = "Brushes.Header.Background";
 
     /// <summary>
-    ///     Resource key of the background of an inactive window (half of the glow), see <see cref="SurfaceWindowBrushKey" />.
+    ///     Resource key of the header of an inactive window (half of the glow), see <see cref="HeaderBrushKey" />.
     /// </summary>
-    public const string SurfaceWindowInactiveBrushKey = "Brushes.Surface.Window.Inactive";
+    public const string HeaderInactiveBrushKey = "Brushes.Header.Background.Inactive";
 
     /// <summary>
     ///     Background of the consoles (PuTTY, PowerShell): the background of the boxes of the current theme.
@@ -146,7 +145,7 @@ public static class AppearanceManager
 
     private static (byte R, byte G, byte B) ToRgb(Color color) => (color.R, color.G, color.B);
 
-    private static Color _frameColor = Colors.White;
+    private static Color _headerColor = Color.FromRgb(0x0E, 0x1E, 0x36);
     private static Color _accentColor = Colors.Gray;
 
     /// <summary>
@@ -257,7 +256,7 @@ public static class AppearanceManager
     /// </summary>
     public static void Load()
     {
-        // Screenshot mode: the default theme and accent (Navy / Lagoon) for consistent screenshots, without changing the
+        // Screenshot mode: the default theme and accent (Light / Lagoon) for consistent screenshots, without changing the
         // settings
         if (CommandLineManager.Current.Screenshot)
         {
@@ -351,18 +350,16 @@ public static class AppearanceManager
         ? GlobalStaticConfiguration.Appearance_AccentGlowIntensity // Screenshot mode: default, like the theme
         : SettingsManager.Current?.Appearance_AccentGlowIntensity) switch
     {
-        AccentGlowIntensity.Subtle => 0.06,
-        AccentGlowIntensity.Medium => 0.10,
-        AccentGlowIntensity.Strong => 0.15,
+        AccentGlowIntensity.Subtle => 0.15,
+        AccentGlowIntensity.Medium => 0.30,
+        AccentGlowIntensity.Strong => 0.50,
         _ => 0
     };
 
     /// <summary>
-    ///     Sets the background of the main window (<see cref="SurfaceWindowBrushKey" />): the frame color, or with the
-    ///     accent glow (Settings > Appearance) a radial gradient from 6 / 10 / 15 % of the accent (intensity) in the top
-    ///     left corner to the frame color (about 700 x 500 px). Absolute coordinates: the window, the title bar and the navigation (all
-    ///     starting near the top left corner of the window) show one continuous gradient. Called on every theme change
-    ///     and when the setting is changed.
+    ///     Sets the background of the header (<see cref="HeaderBrushKey" />): night blue, or with the accent glow
+    ///     (Settings > Appearance) a radial gradient from the accent (intensity) in the top left corner to the night blue.
+    ///     Called on every theme change and when the setting is changed.
     /// </summary>
     public static void ApplyWindowBrush()
     {
@@ -370,19 +367,19 @@ public static class AppearanceManager
 
         var resources = System.Windows.Application.Current.Resources;
 
-        resources[SurfaceWindowBrushKey] = CreateWindowBrush(amount);
+        resources[HeaderBrushKey] = CreateWindowBrush(amount);
 
         // Inactive window: half of the glow (like the title bar of an inactive window in Windows)
-        resources[SurfaceWindowInactiveBrushKey] = CreateWindowBrush(amount / 2);
+        resources[HeaderInactiveBrushKey] = CreateWindowBrush(amount / 2);
     }
 
     /// <summary>
-    ///     The frame color, with a glow of the accent (amount > 0) in the top left corner.
+    ///     The header color, with a glow of the accent (amount > 0) in the top left corner.
     /// </summary>
     private static Brush CreateWindowBrush(double amount)
     {
         if (amount <= 0)
-            return CreateFrozenBrush(_frameColor, 1);
+            return CreateFrozenBrush(_headerColor, 1);
 
         var gradient = new RadialGradientBrush
         {
@@ -393,8 +390,8 @@ public static class AppearanceManager
             RadiusY = 500
         };
 
-        gradient.GradientStops.Add(new GradientStop(ThemeVariants.Blend(_frameColor, _accentColor, amount), 0));
-        gradient.GradientStops.Add(new GradientStop(_frameColor, 1));
+        gradient.GradientStops.Add(new GradientStop(ThemeVariants.Blend(_headerColor, _accentColor, amount), 0));
+        gradient.GradientStops.Add(new GradientStop(_headerColor, 1));
         gradient.Freeze();
 
         return gradient;
@@ -498,7 +495,8 @@ public static class AppearanceManager
         appResources[AccentVividBrushKey] = CreateFrozenBrush(ThemeVariants.IsDark(theme) ? Vivid(accent) : accent, 1);
         appResources[SurfaceCardBrushKey] = CreateFrozenBrush(foreground, 0.04);
 
-        _frameColor = frame;
+        // A bit darker than the dark themes, so the header stays visible
+        _headerColor = ThemeVariants.IsDark(theme) ? Color.FromRgb(0x08, 0x13, 0x24) : Color.FromRgb(0x0E, 0x1E, 0x36);
         _accentColor = accent;
         ApplyWindowBrush();
 
@@ -584,9 +582,9 @@ public static class AppearanceManager
 
         var appResources = System.Windows.Application.Current.Resources;
 
-        appResources[StatusSuccessBrushKey] = CreateFrozenBrush(isDark ? "#badc58" : "#558b16");
-        appResources[StatusWarningBrushKey] = CreateFrozenBrush(isDark ? "#f1b856" : "#b06d00");
-        appResources[StatusErrorBrushKey] = CreateFrozenBrush(isDark ? "#e5605a" : "#b95353");
+        appResources[StatusSuccessBrushKey] = CreateFrozenBrush(isDark ? "#5fd598" : "#1b7f4d");
+        appResources[StatusWarningBrushKey] = CreateFrozenBrush(isDark ? "#ffbd66" : "#a65300");
+        appResources[StatusErrorBrushKey] = CreateFrozenBrush(isDark ? "#ff8a8a" : "#c02d2d");
     }
 
     // Same hue, as bright as possible

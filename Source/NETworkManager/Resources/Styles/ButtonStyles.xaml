@@ -79,7 +79,7 @@
 
     <Style x:Key="DefaultButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MahApps.Styles.Button.Flat}">
         <Setter Property="MinWidth" Value="100" />
-        <Setter Property="MinHeight" Value="35" />
+        <Setter Property="MinHeight" Value="36" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Background" Value="{DynamicResource Brushes.Button.Background}" />
         <Setter Property="BorderThickness" Value="0" />
@@ -110,6 +110,8 @@
     <!-- Accent: switches to Accent2 / Accent3 (no layers) -->
     <Style x:Key="HighlightedButton" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButton}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="wpfHelpers:ButtonHelper.MouseOverOverlay" Value="Transparent" />
         <Setter Property="wpfHelpers:ButtonHelper.PressedOverlay" Value="Transparent" />
         <Style.Triggers>
@@ -118,6 +120,10 @@
             </Trigger>
             <Trigger Property="Button.IsPressed" Value="True">
                 <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent3}" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="White" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -157,54 +163,30 @@
         </Setter>
     </Style>
 
-    <!-- Settings entry at the bottom of the navigation: rounded pill on mouse over (fades in), like the application
-         list -->
-    <Style x:Key="SettingsButton" TargetType="{x:Type Button}">
-        <Setter Property="Background" Value="Transparent" />
+    <!-- Page in the header of the main window: line in the accent below the current page (MainPageInfo) -->
+    <Style x:Key="HeaderPageButton" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="#C3D3E0" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Grid Background="{TemplateBinding Background}">
-                        <Border x:Name="Pill" Margin="4,2" Opacity="0"
-                                Background="{DynamicResource Brushes.Control.MouseOver}"
-                                CornerRadius="{StaticResource CornerRadius.Control}" />
-                        <Border x:Name="PressedPill" Margin="4,2" Opacity="0"
-                                Background="{DynamicResource Brushes.Control.PressedOverlay}"
-                                CornerRadius="{StaticResource CornerRadius.Control}" />
-                        <ContentPresenter VerticalAlignment="Center" />
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid Background="Transparent">
+                        <ContentPresenter Margin="13,0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Rectangle x:Name="Line" Height="4" VerticalAlignment="Bottom" Fill="#16CDFF" Visibility="Collapsed" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.1" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.ExitActions>
+                            <Setter Property="Foreground" Value="White" />
                         </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="PressedPill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.06" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="PressedPill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.1" />
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.ExitActions>
+                        <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter TargetName="Line" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

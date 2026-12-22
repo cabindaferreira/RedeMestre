@@ -19,9 +19,10 @@
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
     </UserControl.Resources>
-    <DockPanel Margin="10">
+    <DockPanel Margin="32,26,32,20">
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Text="{x:Static localization:Strings.ConfigureIntroduction}" Style="{StaticResource DefaultTextBlock}" TextWrapping="Wrap" Margin="0,0,0,10"
+            <TextBlock Text="{x:Static localization:Strings.ConfigureTab}" Style="{StaticResource PageTitleTextBlock}" Margin="0,0,0,4" />
+            <TextBlock Text="{x:Static localization:Strings.ConfigureIntroduction}" Style="{StaticResource PageSubtitleTextBlock}" Margin="0,0,0,16"
                        Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
             <StackPanel IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}"
                         Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">

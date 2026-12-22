@@ -1,0 +1,78 @@
+<UserControl x:Class="NETworkManager.Views.ToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
+             xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
+             xmlns:navigation="clr-namespace:NETworkManager.Navigation"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:views="clr-namespace:NETworkManager.Views"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:ToolsViewModel}">
+    <UserControl.Resources>
+        <converters:ApplicationNameToIconBrushConverter x:Key="ApplicationNameToIconBrushConverter" />
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="32,26,32,24">
+            <TextBlock Text="{x:Static localization:Strings.Tools}" Style="{StaticResource PageTitleTextBlock}" />
+            <TextBlock Text="{x:Static localization:Strings.ToolsMessage}" Style="{StaticResource PageSubtitleTextBlock}" />
+            <TextBox x:Name="TextBoxSearchTool" Width="380" HorizontalAlignment="Left" Margin="0,8,0,20"
+                     Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                     wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding OpenFirstToolCommand}"
+                     mah:TextBoxHelper.Watermark="{x:Static localization:Strings.SearchToolDots}"
+                     Style="{StaticResource SearchTextBox}" />
+            <TextBlock Text="{x:Static localization:Strings.NoToolFoundMessage}">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource InfoTextBlock}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Groups.Count}" Value="0">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <ItemsControl ItemsSource="{Binding Groups}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type viewModels:ToolGroup}">
+                        <Border BorderBrush="{DynamicResource Brushes.Surface.Border}" BorderThickness="0,1,0,0" Padding="0,14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource HeaderTextBlock}" TextWrapping="Wrap" Margin="0,11,16,0" />
+                                <ItemsControl Grid.Column="1" ItemsSource="{Binding Tools}" Focusable="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type navigation:ToolInfo}">
+                                            <Button Width="246" MinHeight="44" Style="{StaticResource ImageButton}"
+                                                    AutomationProperties.Name="{Binding Title}"
+                                                    Command="{Binding DataContext.OpenToolCommand, RelativeSource={RelativeSource AncestorType={x:Type views:ToolsView}}}"
+                                                    CommandParameter="{Binding Name}">
+                                                <DockPanel Margin="10,0">
+                                                    <Rectangle Width="20" Height="20" Margin="0,0,12,0" Fill="{DynamicResource MahApps.Brushes.Accent}"
+                                                               OpacityMask="{Binding Name, Converter={StaticResource ApplicationNameToIconBrushConverter}}" />
+                                                    <TextBlock Text="{Binding Title}" Style="{StaticResource CenterTextBlock}" FontSize="15" TextTrimming="CharacterEllipsis" />
+                                                </DockPanel>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

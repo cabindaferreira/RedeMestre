@@ -90,13 +90,21 @@ Start-Sleep 2
 Captura "equipamentos-3-adicionar"
 Clicar $p "Cancelar"
 Start-Sleep 1
-(Elemento $p "Patch panels" ([System.Windows.Automation.ControlType]::TabItem)).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+Clicar $p "Patch panels"
 Start-Sleep 2
+# Porta livre: abre o registo ja com o painel e a porta
+Clicar $p "7: Livre"
+Start-Sleep 2
+Captura "equipamentos-4-porta-livre"
+Clicar $p "Cancelar"
+Start-Sleep 1
+Clicar $p "10: Sala 2"
+Start-Sleep 1
 Captura "equipamentos-4-patch"
 
 # 5. Diagnostico deste computador
 function Separador($p, $nome) {
-    (Elemento $p $nome ([System.Windows.Automation.ControlType]::TabItem)).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Clicar $p $nome
     Start-Sleep 1
 }
 function Campo($p, $propriedade, $valor, $texto) {
@@ -144,6 +152,32 @@ $botoes = (Janela $p).FindAll([System.Windows.Automation.TreeScope]::Descendants
 $botoes | Where-Object { $_.Current.IsEnabled -and $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button } | Select-Object -Last 1 | ForEach-Object { $_.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
 Start-Sleep 6
 Captura "configurar-5-feito"
+
+# 7. Todas as ferramentas abrem e voltam a pagina das ferramentas
+Separador $p "Ferramentas"
+Captura "ferramentas"
+$botao = [System.Windows.Automation.ControlType]::Button
+$condicao = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $botao)
+$fora = "In$([char]0xED)cio", "Equipamentos", "Diagnosticar", "Configurar", "Patch panels", "Ferramentas"
+$ferramentas = @((Janela $p).FindAll([System.Windows.Automation.TreeScope]::Descendants, $condicao) | Where-Object { $_.Current.BoundingRectangle.Width -gt 200 -and $_.Current.Name -and $fora -notcontains $_.Current.Name } | ForEach-Object { $_.Current.Name })
+Write-Host "Ferramentas: $($ferramentas -join ', ')"
+if ($ferramentas.Count -ne 28) { throw "Esperava 28 ferramentas, encontrei $($ferramentas.Count)" }
+foreach ($f in $ferramentas) {
+    Clicar $p $f
+    Start-Sleep 2
+    $null = Elemento $p $f ([System.Windows.Automation.ControlType]::Text)
+    Captura "ferramenta-$([array]::IndexOf($ferramentas, $f) + 1)"
+    Clicar $p "Todas as ferramentas"
+    Start-Sleep 1
+}
+# Definicoes e regresso pela barra de cima
+Clicar $p "Configura$([char]0xE7)$([char]0xF5)es"
+Start-Sleep 3
+Captura "definicoes"
+Separador $p "In$([char]0xED)cio"
+Start-Sleep 12
+Captura "inicio"
+$null = Elemento $p "Encontrar o problema" $botao
 Fechar $p
 if (-not (Get-ChildItem "$dados\DeviceBackups\*.txt" | Select-String "hostname SW-ENSAIO")) { throw "Sem copia da configuracao" }
 $enviado = Get-Content "$Saida\cisco.log"

@@ -26,6 +26,58 @@ public class NetworkDiagnosisViewModel : ViewModelBase
 
     private LocalNetworkState _state;
 
+    /// <summary>
+    /// Shared by the home page and the page of the diagnosis.
+    /// </summary>
+    public static NetworkDiagnosisViewModel Current { get; } = new();
+
+    /// <summary>
+    /// Way to the internet with the state of each step.
+    /// </summary>
+    public IReadOnlyList<ConnectionStepViewModel> Path
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = CreatePath(null);
+
+    private static IReadOnlyList<ConnectionStepViewModel> CreatePath(LocalNetworkState state)
+    {
+        return [.. ConnectionPath.Create(state).Select(x => new ConnectionStepViewModel(x))];
+    }
+
+    /// <summary>
+    /// Time of the last completed check, null before the first one.
+    /// </summary>
+    public DateTime? LastCheck
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Automatic check (e.g. at the start). The internet is only checked if the user allows it.
+    /// </summary>
+    public Task CheckAsync()
+    {
+        return IsRunning
+            ? Task.CompletedTask
+            : DiagnoseAsync(SettingsManager.Current.Dashboard_PingPublicIPAddress);
+    }
+
     public bool IsRunning
     {
         get;
@@ -120,7 +172,7 @@ public class NetworkDiagnosisViewModel : ViewModelBase
         StatusMessage = message;
     }
 
-    private async Task DiagnoseAsync()
+    private async Task DiagnoseAsync(bool checkInternet = true)
     {
         IsRunning = true;
         Findings = [];
@@ -128,7 +180,7 @@ public class NetworkDiagnosisViewModel : ViewModelBase
 
         try
         {
-            await DiagnoseCoreAsync();
+            await DiagnoseCoreAsync(checkInternet);
         }
         catch (Exception ex)
         {
@@ -141,17 +193,22 @@ public class NetworkDiagnosisViewModel : ViewModelBase
         }
     }
 
-    private async Task DiagnoseCoreAsync()
+    private async Task DiagnoseCoreAsync(bool checkInternet = true)
     {
         var conflicts = LocalDiagnosis.FindDeviceConflicts(InventoryService.Current.Devices, DateTime.Now);
 
-        _state = await Task.Run(() => LocalDiagnosis.MeasureAsync(conflicts, CancellationToken.None));
+        _state = await Task.Run(() => LocalDiagnosis.MeasureAsync(conflicts, CancellationToken.None,
+            checkInternet));
+
+        Path = CreatePath(_state);
 
         Findings = [.. LocalDiagnosis.Analyze(_state).Select(x => new FindingViewModel(
             ResourceTranslator.Translate(ResourceIdentifier.LocalProblem, x.Problem), x.Subject,
             ResourceTranslator.Translate(ResourceIdentifier.LocalProblemHelp, x.Problem),
             x.Fix is { } fix ? ResourceTranslator.Translate(ResourceIdentifier.LocalFix, fix) : null,
             x.Fix is { } fixId ? CreateFixCommand(fixId) : null))];
+
+        LastCheck = DateTime.Now;
 
         if (Findings.Count == 0)
             SetStatus(Strings.NoProblemsFound, StatusLevel.Success);

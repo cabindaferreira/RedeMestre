@@ -73,14 +73,25 @@ public static class LocalDiagnosis
         if (state.GatewayAnswers == 0 && state.GatewayMACAddresses.Count == 0 && !state.IsInternetReachable)
             return new LocalFinding(LocalProblem.GatewayNotReachable, state.Gateway, LocalFix.RestartAdapter);
 
-        if (state.GatewayAnswers > 0 && state.GatewayAnswers * 10 <= state.GatewayPings * 8)
+        if (IsUnstable(state))
             return new LocalFinding(LocalProblem.UnstableConnection,
                 $"{(state.GatewayPings - state.GatewayAnswers) * 100 / state.GatewayPings}%");
+
+        if (!state.IsInternetChecked)
+            return null;
 
         if (!state.IsInternetReachable)
             return new LocalFinding(LocalProblem.NoInternet, state.Gateway);
 
         return state.IsDnsWorking ? null : new LocalFinding(LocalProblem.DnsNotWorking, null, LocalFix.FlushDns);
+    }
+
+    /// <summary>
+    ///     The gateway answers, but at least every fifth ping is lost.
+    /// </summary>
+    public static bool IsUnstable(LocalNetworkState state)
+    {
+        return state.GatewayAnswers > 0 && state.GatewayAnswers * 10 <= state.GatewayPings * 8;
     }
 
     /// <summary>
@@ -99,7 +110,7 @@ public static class LocalDiagnosis
     }
 
     public static async Task<LocalNetworkState> MeasureAsync(IReadOnlyList<string> deviceConflicts,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, bool checkInternet = true)
     {
         var adapter = SelectAdapter(SystemNetworkInterface.GetAllNetworkInterfaces());
 
@@ -111,6 +122,7 @@ public static class LocalDiagnosis
             HasAdapter = true,
             AdapterName = adapter.Name,
             IsConnected = adapter.OperationalStatus == OperationalStatus.Up,
+            IsInternetChecked = checkInternet,
             DeviceConflicts = deviceConflicts
         };
 
@@ -133,8 +145,8 @@ public static class LocalDiagnosis
             Gateway = gateway?.ToString()
         };
 
-        var internet = IsInternetReachableAsync(cancellationToken);
-        var dns = IsDnsWorkingAsync(cancellationToken);
+        var internet = checkInternet ? IsInternetReachableAsync(cancellationToken) : Task.FromResult(false);
+        var dns = checkInternet ? IsDnsWorkingAsync(cancellationToken) : Task.FromResult(false);
 
         if (gateway != null)
         {

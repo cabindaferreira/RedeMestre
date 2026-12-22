@@ -30,6 +30,27 @@ public static class ApplicationManager
     }
 
     /// <summary>
+    ///     Group of the application on the tools page.
+    /// </summary>
+    public static ApplicationGroup GetGroup(ApplicationName name)
+    {
+        return name switch
+        {
+            ApplicationName.None or ApplicationName.Dashboard or ApplicationName.Inventory => ApplicationGroup.None,
+            ApplicationName.NetworkInterface or ApplicationName.Connections or ApplicationName.Listeners
+                or ApplicationName.NeighborTable or ApplicationName.Firewall
+                or ApplicationName.HostsFileEditor => ApplicationGroup.ThisComputer,
+            ApplicationName.RemoteDesktop or ApplicationName.PuTTY or ApplicationName.PowerShell
+                or ApplicationName.TigerVNC or ApplicationName.WebConsole
+                or ApplicationName.WakeOnLAN => ApplicationGroup.RemoteAccess,
+            ApplicationName.SubnetCalculator or ApplicationName.BitCalculator or ApplicationName.Lookup
+                or ApplicationName.Whois or ApplicationName.RDAP
+                or ApplicationName.IPGeolocation => ApplicationGroup.LookUpAndCalculate,
+            _ => ApplicationGroup.FindAndTest
+        };
+    }
+
+    /// <summary>
     ///     Gets the host to open in an application (e.g. the hostname of an IP Scanner result or the target of the run
     ///     command): for an application that resolves it via Windows (Remote Desktop, PuTTY, TigerVNC, PowerShell)
     ///     without the trailing dot (see <see cref="DNSClientHelper.SanitizeHostname" />). The other applications resolve

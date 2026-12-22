@@ -2280,13 +2280,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Tabela de vizinhança</value>
   </data>
   <data name="ApplicationName_Connections" xml:space="preserve">
-    <value>Conexões</value>
+    <value>Ligações</value>
   </data>
   <data name="ApplicationName_Dashboard" xml:space="preserve">
-    <value>Painel de Controle</value>
+    <value>Início</value>
   </data>
   <data name="ApplicationName_LLDPCDPCapture" xml:space="preserve">
-    <value>LLDP / CDP Capture</value>
+    <value>Captura LLDP / CDP</value>
   </data>
   <data name="ApplicationName_DNSLookup" xml:space="preserve">
     <value>Pesquisa de DNS</value>
@@ -2298,22 +2298,22 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Scanner de IP</value>
   </data>
   <data name="ApplicationName_Listeners" xml:space="preserve">
-    <value>Escutas</value>
+    <value>Portas à escuta</value>
   </data>
   <data name="ApplicationName_Lookup" xml:space="preserve">
-    <value>Pesquisa</value>
+    <value>Pesquisa de MAC e portas</value>
   </data>
   <data name="ApplicationName_NetworkInterface" xml:space="preserve">
-    <value>Interface de Rede</value>
+    <value>Interface de rede</value>
   </data>
   <data name="ApplicationName_Ping" xml:space="preserve">
     <value>Ping</value>
   </data>
   <data name="ApplicationName_PingMonitor" xml:space="preserve">
-    <value>Monitor de Ping</value>
+    <value>Monitor de ping</value>
   </data>
   <data name="ApplicationName_PortScanner" xml:space="preserve">
-    <value>Scanner de Portas</value>
+    <value>Scanner de portas</value>
   </data>
   <data name="ApplicationName_PowerShell" xml:space="preserve">
     <value>PowerShell</value>
@@ -2322,13 +2322,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>PuTTY</value>
   </data>
   <data name="ApplicationName_RemoteDesktop" xml:space="preserve">
-    <value>Área de Trabalho Remota</value>
+    <value>Área de trabalho remota</value>
   </data>
   <data name="ApplicationName_SNMP" xml:space="preserve">
     <value>SNMP</value>
   </data>
   <data name="ApplicationName_SubnetCalculator" xml:space="preserve">
-    <value>Calculadora de Sub-rede</value>
+    <value>Calculadora de sub-rede</value>
   </data>
   <data name="ApplicationName_TigerVNC" xml:space="preserve">
     <value>TigerVNC</value>
@@ -2340,7 +2340,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Wake on LAN</value>
   </data>
   <data name="ApplicationName_WebConsole" xml:space="preserve">
-    <value>Console Web</value>
+    <value>Consola web</value>
   </data>
   <data name="ApplicationName_Whois" xml:space="preserve">
     <value>Whois</value>
@@ -2897,7 +2897,7 @@ Se a opção for desabilitada novamente, os valores não serão mais modificados
     <value>Um caminho válido para TigerVNC deve terminar com "vncviewer-*.exe" ou "vncviewer64-*.exe"!</value>
   </data>
   <data name="ApplicationName_SNTPLookup" xml:space="preserve">
-    <value>Pesquisa de SNTP</value>
+    <value>Hora da rede (SNTP)</value>
   </data>
   <data name="Library_nulastudioNetBeauty_Description" xml:space="preserve">
     <value>Mova os componentes e dependências de tempo de execução de um aplicativo .NET Framework/.NET Core para uma subpasta e torne-o atraente.</value>
@@ -3525,7 +3525,7 @@ Clique direito para mais opções.</value>
     <value>Doar</value>
   </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
-    <value>Editor de arquivo hosts</value>
+    <value>Ficheiro hosts</value>
   </data>
   <data name="HostsFileEditor" xml:space="preserve">
     <value>Editor de arquivo hosts</value>
@@ -4851,7 +4851,7 @@ Do you want to start the scan?</value>
     <value>Answered</value>
   </data>
   <data name="NoAnswer" xml:space="preserve">
-    <value>No answer</value>
+    <value>Não responde</value>
   </data>
   <data name="ReadWebPages" xml:space="preserve">
     <value>Read web pages</value>
@@ -5120,7 +5120,7 @@ Do you want to start the scan?</value>
     <value>ISC License</value>
   </data>
   <data name="ApplicationName_MDNSDiscovery" xml:space="preserve">
-    <value>mDNS Discovery</value>
+    <value>Descoberta mDNS</value>
   </data>
   <data name="MDNSDiscovery_Browse" xml:space="preserve">
     <value>Browse</value>
@@ -6385,5 +6385,98 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   </data>
   <data name="Accent_Lagoon" xml:space="preserve">
     <value>Lagoa</value>
+  </data>
+  <data name="AllTools" xml:space="preserve">
+    <value>Todas as ferramentas</value>
+  </data>
+  <data name="Alerts" xml:space="preserve">
+    <value>Avisos</value>
+  </data>
+  <data name="ApplicationGroup_FindAndTest" xml:space="preserve">
+    <value>Procurar e testar</value>
+  </data>
+  <data name="ApplicationGroup_ThisComputer" xml:space="preserve">
+    <value>Este computador</value>
+  </data>
+  <data name="ApplicationGroup_RemoteAccess" xml:space="preserve">
+    <value>Entrar noutro equipamento</value>
+  </data>
+  <data name="ApplicationGroup_LookUpAndCalculate" xml:space="preserve">
+    <value>Consultar e calcular</value>
+  </data>
+  <data name="Cable" xml:space="preserve">
+    <value>Cabo</value>
+  </data>
+  <data name="ClickPortMessage" xml:space="preserve">
+    <value>Carregue numa porta para ver onde ela vai dar. Numa porta livre pode registar a ligação.</value>
+  </data>
+  <data name="ConfigureDevice" xml:space="preserve">
+    <value>Configurar um equipamento</value>
+  </data>
+  <data name="ConnectionDetails" xml:space="preserve">
+    <value>Detalhes da ligação</value>
+  </data>
+  <data name="DeviceIsOffline" xml:space="preserve">
+    <value>{0} está desligado</value>
+  </data>
+  <data name="DevicesSummaryMessage" xml:space="preserve">
+    <value>Total: {0}   Desligados: {1}   Novos: {2}</value>
+  </data>
+  <data name="FreePort" xml:space="preserve">
+    <value>Livre</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Início</value>
+  </data>
+  <data name="HomeChecking" xml:space="preserve">
+    <value>A verificar a sua rede...</value>
+  </data>
+  <data name="HomeConnected" xml:space="preserve">
+    <value>A sua rede está ligada</value>
+  </data>
+  <data name="HomeConnectedWithAlerts" xml:space="preserve">
+    <value>A sua rede está ligada, avisos: {0}</value>
+  </data>
+  <data name="HomeInterrupted" xml:space="preserve">
+    <value>A sua rede tem um problema</value>
+  </data>
+  <data name="LastCheckAt" xml:space="preserve">
+    <value>Verificada às {0}</value>
+  </data>
+  <data name="Library_Figtree_Description" xml:space="preserve">
+    <value>Tipo de letra do programa.</value>
+  </data>
+  <data name="License_SILOpenFontLicense" xml:space="preserve">
+    <value>SIL Open Font License 1.1</value>
+  </data>
+  <data name="NoAlertsMessage" xml:space="preserve">
+    <value>Está tudo bem, não há avisos.</value>
+  </data>
+  <data name="NoToolFoundMessage" xml:space="preserve">
+    <value>Nenhuma ferramenta com esse nome.</value>
+  </data>
+  <data name="NotChecked" xml:space="preserve">
+    <value>Por verificar</value>
+  </data>
+  <data name="OpenTool" xml:space="preserve">
+    <value>Abrir uma ferramenta</value>
+  </data>
+  <data name="Responds" xml:space="preserve">
+    <value>Responde</value>
+  </data>
+  <data name="SearchToolDots" xml:space="preserve">
+    <value>Procurar uma ferramenta...</value>
+  </data>
+  <data name="ShowDevices" xml:space="preserve">
+    <value>Ver os equipamentos</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Ferramentas</value>
+  </data>
+  <data name="ToolsMessage" xml:space="preserve">
+    <value>Arrumadas pelo que quer fazer.</value>
+  </data>
+  <data name="WhatDoYouWantToDo" xml:space="preserve">
+    <value>O que quer fazer?</value>
   </data>
 </root>

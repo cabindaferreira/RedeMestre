@@ -170,79 +170,35 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     private readonly bool _isLoading;
     private bool _isProfileFilesLoading;
     private bool _isProfileFileUpdating;
-    private bool _isApplicationViewLoading;
 
     private bool _isInTray;
     private bool _isClosing;
 
-    public bool ApplicationViewIsExpanded
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
+    /// <summary>
+    ///     Pages in the header.
+    /// </summary>
+    public IReadOnlyList<MainPageInfo> Pages { get; } =
+    [
+        new(MainPage.Home, Strings.Home),
+        new(MainPage.Devices, Strings.Devices),
+        new(MainPage.Diagnose, Strings.DiagnoseTab),
+        new(MainPage.Configure, Strings.ConfigureTab),
+        new(MainPage.PatchPanels, Strings.PatchPanels),
+        new(MainPage.Tools, Strings.Tools)
+    ];
 
-            if (!_isLoading)
-                SettingsManager.Current.ExpandApplicationView = value;
+    /// <summary>
+    ///     Shown application, or the last one while the page with all tools (<see cref="_isToolsPageOpen" />) or the
+    ///     settings are shown. The home page is the dashboard and the devices are the inventory.
+    /// </summary>
+    private ApplicationInfo _selectedApplication;
 
-            if (!value)
-                ClearSearchOnApplicationListMinimize();
+    private bool _isToolsPageOpen;
 
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool TextBoxApplicationSearchIsFocused
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            if (!value)
-                ClearSearchOnApplicationListMinimize();
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool ApplicationViewIsOpen
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            if (!value)
-                ClearSearchOnApplicationListMinimize();
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool ApplicationViewIsMouseOver
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            if (!value)
-                ClearSearchOnApplicationListMinimize();
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public ICollectionView Applications
+    /// <summary>
+    ///     A tool of the tools page is shown (with a bar above it to get back).
+    /// </summary>
+    public bool IsToolOpen
     {
         get;
         private set
@@ -255,81 +211,34 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         }
     }
 
-    public ApplicationInfo SelectedApplication
+    public string ToolTitle
     {
         get;
-        set
+        private set
         {
-            // Do not change the application view if the application view is loading
-            if (_isApplicationViewLoading)
+            if (value == field)
                 return;
-
-            // Should only be null if we try to re-set the selected application via search
-            if (value == null && !_applicationViewIsEmpty)
-                return;
-
-            // Don't update the application view if the application is the same
-            if (Equals(value, field))
-                return;
-
-            if (value != null && !_applicationViewIsEmpty)
-            {
-                // Hide the old application view
-                if (field != null)
-                    OnApplicationViewHide(field.Name);
-
-                // Show the new application view
-                OnApplicationViewVisible(value.Name);
-
-                // Store the last selected application name
-                ConfigurationManager.Current.CurrentApplication = value.Name;
-            }
 
             field = value;
             OnPropertyChanged();
         }
     }
 
-    private ApplicationInfo _previousSelectedApplication;
-
-    private bool _applicationViewIsEmpty;
-
-    public string ApplicationSearch
+    /// <summary>
+    ///     Tools of the same group as the open tool.
+    /// </summary>
+    public IReadOnlyList<ToolInfo> GroupTools
     {
         get;
-        set
+        private set
         {
-            if (value == field)
+            if (Equals(value, field))
                 return;
 
             field = value;
-
-            // Store the current selected application name
-            if (SelectedApplication != null)
-                _previousSelectedApplication = SelectedApplication;
-
-            // Refresh (apply filter)
-            Applications.Refresh();
-
-            if (Applications.IsEmpty)
-            {
-                _applicationViewIsEmpty = true;
-            }
-            else if (_applicationViewIsEmpty) // Not empty anymore
-            {
-                SelectedApplication = null;
-
-                // Try to select the last selected application, otherwise select the first one
-                SelectedApplication = Applications.Cast<ApplicationInfo>()
-                                          .FirstOrDefault(x => x.Name == _previousSelectedApplication.Name) ??
-                                      Applications.Cast<ApplicationInfo>().FirstOrDefault();
-
-                _applicationViewIsEmpty = false;
-            }
-
             OnPropertyChanged();
         }
-    } = string.Empty;
+    } = [];
 
     private SettingsView _settingsView;
 
@@ -499,6 +408,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
 
         NavigationManager.ApplicationRequested += NavigationManager_ApplicationRequested;
+        NavigationManager.PageRequested += NavigationManager_PageRequested;
         NavigationManager.SettingsRequested += NavigationManager_SettingsRequested;
 
         _isLoading = false;
@@ -523,8 +433,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         Width = MinWidth = MaxWidth = screenshotWidth;
         Height = MinHeight = MaxHeight = screenshotHeight;
 
-        SetResourceReference(BackgroundProperty, AppearanceManager.SurfaceWindowBrushKey);
-        SetResourceReference(NonActiveWindowTitleBrushProperty, AppearanceManager.SurfaceWindowBrushKey);
+        SetResourceReference(NonActiveWindowTitleBrushProperty, AppearanceManager.HeaderBrushKey);
 
         Log.Info($"Screenshot mode: {Width} x {Height}");
     }
@@ -635,8 +544,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     private void Load()
     {
-        // Load application list, filter, sort, etc.
-        LoadApplicationList();
+        // Show the first page
+        ShowStartApplication();
 
         // Load the profiles
         LoadProfiles();
@@ -724,53 +633,156 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     #region Application
 
-    private void LoadApplicationList()
+    /// <summary>
+    ///     Shows the application from the command line, or the default one (home page).
+    /// </summary>
+    private void ShowStartApplication()
     {
-        _isApplicationViewLoading = true;
-
-        Applications = new CollectionViewSource
-        {
-            Source = SettingsManager.Current.General_ApplicationList
-        }.View;
-
-        Applications.Filter = o =>
-        {
-            if (o is not ApplicationInfo info)
-                return false;
-
-            if (string.IsNullOrEmpty(ApplicationSearch))
-                return info.IsVisible;
-
-            var regex = new Regex(@" |-");
-
-            var search = regex.Replace(ApplicationSearch, "");
-
-            // Search by TranslatedName and Name
-            return info.IsVisible && (
-                regex.Replace(ResourceTranslator.Translate(ResourceIdentifier.ApplicationName, info.Name), "")
-                    .IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1 || regex
-                    .Replace(info.Name.ToString(), "").Contains(search, StringComparison.OrdinalIgnoreCase)
-            );
-        };
-
-        SettingsManager.Current.General_ApplicationList.CollectionChanged += (_, _) => Applications.Refresh();
-
-        _isApplicationViewLoading = false;
-
-        // Select the application
-        // Set application via command line, or select the default one, fallback to the first visible one
-        var applicationList = Applications.Cast<ApplicationInfo>().ToArray();
-
-        // (a hidden application from the command line isn't in the list)
-        SelectedApplication = applicationList.FirstOrDefault(x => x.Name == CommandLineManager.Current.Application) ??
-                              applicationList.FirstOrDefault(x => x.IsDefault) ??
-                              applicationList.FirstOrDefault(x => x.IsVisible);
-
-        // Expand application view
-        ApplicationViewIsExpanded = SettingsManager.Current.ExpandApplicationView;
+        ShowApplication(FindApplication(CommandLineManager.Current.Application) ??
+                        SettingsManager.Current.General_ApplicationList.FirstOrDefault(x =>
+                            x.IsDefault && (x.IsVisible || IsPage(x.Name))) ??
+                        FindApplication(ApplicationName.Dashboard));
     }
 
-    private DashboardView _dashboardView;
+    /// <summary>
+    ///     Application of the settings, <see langword="null" /> if the tool is hidden. The pages of the header are
+    ///     always shown.
+    /// </summary>
+    private static ApplicationInfo FindApplication(ApplicationName name)
+    {
+        return SettingsManager.Current.General_ApplicationList.FirstOrDefault(x =>
+            x.Name == name && (x.IsVisible || IsPage(name)));
+    }
+
+    private static bool IsPage(ApplicationName name)
+    {
+        return name is ApplicationName.Dashboard or ApplicationName.Inventory;
+    }
+
+    private void ShowApplication(ApplicationInfo application)
+    {
+        if (application == null)
+            return;
+
+        if (!LeaveContent(!_isToolsPageOpen && _selectedApplication?.Name == application.Name))
+            return;
+
+        _isToolsPageOpen = false;
+        _selectedApplication = application;
+
+        ShowContent();
+
+        ConfigurationManager.Current.CurrentApplication = application.Name;
+    }
+
+    private void ShowToolsPage()
+    {
+        if (!LeaveContent(_isToolsPageOpen))
+            return;
+
+        _isToolsPageOpen = true;
+
+        ShowContent();
+    }
+
+    /// <summary>
+    ///     Hides the settings or the shown page before another one is shown.
+    /// </summary>
+    /// <returns><see langword="false" /> if the new page is already shown.</returns>
+    private bool LeaveContent(bool isSame)
+    {
+        // The page was hidden when the settings were opened
+        if (SettingsViewIsOpen)
+        {
+            HideSettings();
+            return true;
+        }
+
+        if (isSame)
+            return false;
+
+        HideContent();
+        return true;
+    }
+
+    private void HideContent()
+    {
+        if (!_isToolsPageOpen && _selectedApplication != null)
+            OnApplicationViewHide(_selectedApplication.Name);
+    }
+
+    private void ShowContent()
+    {
+        if (_isToolsPageOpen)
+        {
+            _toolsView ??= new ToolsView();
+            _toolsView.OnViewVisible();
+
+            ContentControlApplication.Content = _toolsView;
+        }
+        else
+        {
+            OnApplicationViewVisible(_selectedApplication.Name);
+        }
+
+        UpdateHeader();
+    }
+
+    /// <summary>
+    ///     Marks the current page in the header and updates the bar above an open tool.
+    /// </summary>
+    private void UpdateHeader()
+    {
+        var name = _selectedApplication.Name;
+
+        IsToolOpen = !_isToolsPageOpen && !IsPage(name);
+
+        var page = _isToolsPageOpen || IsToolOpen ? MainPage.Tools :
+            name == ApplicationName.Inventory ? _inventoryView.Page : MainPage.Home;
+
+        foreach (var info in Pages)
+            info.IsCurrent = !SettingsViewIsOpen && info.Page == page;
+
+        if (!IsToolOpen)
+            return;
+
+        ToolTitle = ResourceTranslator.Translate(ResourceIdentifier.ApplicationName, name);
+        GroupTools = [.. ToolsViewModel.GetTools(ApplicationManager.GetGroup(name), name)];
+    }
+
+    private void ShowPage(MainPage page)
+    {
+        switch (page)
+        {
+            case MainPage.Home:
+                ShowApplication(FindApplication(ApplicationName.Dashboard));
+                break;
+            case MainPage.Tools:
+                ShowToolsPage();
+                break;
+            default:
+                ShowApplication(FindApplication(ApplicationName.Inventory));
+
+                if (_inventoryView != null)
+                    _inventoryView.Page = page;
+                break;
+        }
+    }
+
+    public ICommand ShowPageCommand => new RelayCommand(x => ShowPage((MainPage)x));
+
+    public ICommand ShowToolsPageCommand => new RelayCommand(_ => ShowToolsPage());
+
+    public ICommand OpenToolCommand => new RelayCommand(x => ShowApplication(FindApplication((ApplicationName)x)));
+
+    private void NavigationManager_PageRequested(object sender, MainPage page)
+    {
+        ShowWindow();
+        ShowPage(page);
+    }
+
+    private ToolsView _toolsView;
+    private HomeView _homeView;
     private NetworkInterfaceView _networkInterfaceView;
     private WiFiView _wiFiView;
     private IPScannerHostView _ipScannerHostView;
@@ -811,12 +823,12 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         switch (name)
         {
             case ApplicationName.Dashboard:
-                if (_dashboardView == null)
-                    _dashboardView = new DashboardView();
+                if (_homeView == null)
+                    _homeView = new HomeView();
                 else
-                    _dashboardView.OnViewVisible();
+                    _homeView.OnViewVisible();
 
-                ContentControlApplication.Content = _dashboardView;
+                ContentControlApplication.Content = _homeView;
                 break;
             case ApplicationName.NetworkInterface:
                 if (_networkInterfaceView == null)
@@ -1044,7 +1056,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 break;
             case ApplicationName.Inventory:
                 if (_inventoryView == null)
+                {
                     _inventoryView = new InventoryView();
+                    _inventoryView.PageChanged += (_, _) => UpdateHeader();
+                }
                 else
                     _inventoryView.OnViewVisible();
 
@@ -1061,7 +1076,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         switch (name)
         {
             case ApplicationName.Dashboard:
-                _dashboardView?.OnViewHide();
+                _homeView?.OnViewHide();
                 break;
             case ApplicationName.NetworkInterface:
                 _networkInterfaceView?.OnViewHide();
@@ -1156,44 +1171,13 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         }
     }
 
-    private void ClearSearchOnApplicationListMinimize()
-    {
-        if (ApplicationViewIsExpanded)
-            return;
-
-        if (ApplicationViewIsOpen && TextBoxApplicationSearchIsFocused)
-            return;
-
-        if (ApplicationViewIsOpen && ApplicationViewIsMouseOver)
-            return;
-
-        ApplicationSearch = string.Empty;
-
-        // Scroll into view. The selection doesn't change here, so ListViewApplication_OnSelectionChanged doesn't scroll.
-        ListViewApplication.ScrollIntoView(SelectedApplication);
-    }
-
-    /// <summary>
-    ///     Scrolls the selected application into view, also if it was selected from somewhere else (e.g. the dashboard,
-    ///     another application or the run command).
-    /// </summary>
-    private void ListViewApplication_OnSelectionChanged(object sender,
-        System.Windows.Controls.SelectionChangedEventArgs e)
-    {
-        if (ListViewApplication.SelectedItem != null)
-            ListViewApplication.ScrollIntoView(ListViewApplication.SelectedItem);
-    }
-
     private async void NavigationManager_ApplicationRequested(object sender, ApplicationRequest request)
     {
         // Requested from another window (e.g. the status window): show the main window, also for the error message below
         ShowWindow();
 
-        // Clear the search, otherwise the application may be filtered out
-        ApplicationSearch = string.Empty;
-
         // Try to find the application (hidden applications can't be opened)
-        var application = Applications.Cast<ApplicationInfo>().FirstOrDefault(x => x.Name == request.Application);
+        var application = FindApplication(request.Application);
 
         // Show error message if the application was not found
         if (application == null)
@@ -1205,11 +1189,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             return;
         }
 
-        if (SettingsViewIsOpen)
-            CloseSettings();
-
         // Change application view
-        SelectedApplication = application;
+        ShowApplication(application);
 
         // Only open the application, unless the request shows a part of it (e.g. the port lookup)
         if (string.IsNullOrEmpty(request.Target) && request.Profile == null &&
@@ -1217,25 +1198,11 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             return;
 
         // Create a new tab / perform the action in the application (only if it is shown)
-        if (SelectedApplication?.Name == request.Application &&
+        if (_selectedApplication?.Name == request.Application &&
             ContentControlApplication.Content is IApplicationRequestHandler handler)
             handler.Open(request);
         else
             Log.Warn($"Application {request.Application} cannot handle a request with a target or profile.");
-    }
-
-    /// <summary>
-    ///     Disable copy, cut, paste because we cannot handle it properly in the TextBoxApplicationSearch.
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private void TextBoxApplicationSearch_OnPreviewExecuted(object sender, ExecutedRoutedEventArgs e)
-    {
-        // Disable copy, cut, paste
-        if (e.Command == ApplicationCommands.Copy ||
-            e.Command == ApplicationCommands.Cut ||
-            e.Command == ApplicationCommands.Paste)
-            e.Handled = true;
     }
 
     #endregion
@@ -1295,7 +1262,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     private void OpenSettings()
     {
-        OnApplicationViewHide(SelectedApplication.Name);
+        if (SettingsViewIsOpen)
+            return;
+
+        HideContent();
 
         if (_settingsView == null)
         {
@@ -1307,25 +1277,29 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             _settingsView.OnViewVisible();
         }
 
-        _settingsView.ChangeSettingsView(SelectedApplication.Name);
+        _settingsView.ChangeSettingsView(_selectedApplication.Name);
 
         // Show the view (this will hide other content)
         SettingsViewIsOpen = true;
+
+        UpdateHeader();
     }
 
     private void NavigationManager_SettingsRequested(object sender, EventArgs e)
     {
-        // The settings are already open (e.g. run command "settings"), keep the current page.
-        if (SettingsViewIsOpen)
-            return;
-
-        // Clear the search, otherwise no application may be selected (the settings page depends on it)
-        ApplicationSearch = string.Empty;
-
+        // Keeps the current page if the settings are already open (e.g. run command "settings")
         OpenSettings();
     }
 
     private void CloseSettings()
+    {
+        HideSettings();
+
+        // Refresh the application view
+        ShowContent();
+    }
+
+    private void HideSettings()
     {
         SettingsViewIsOpen = false;
 
@@ -1339,9 +1313,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
             _hotKeysChanged = false;
         }
-
-        // Refresh the application view
-        OnApplicationViewVisible(SelectedApplication.Name);
     }
 
     #endregion
@@ -1698,13 +1669,13 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             // Restored from minimized: the dashboard may be outdated (e.g. a network change while minimized). Maximize /
             // restore down: the window was shown all the time, the widgets are not checked again
             if (wasMinimized)
-                _dashboardView?.OnMainWindowShown();
+                _homeView?.OnMainWindowShown();
 
             return;
         }
 
         // Minimized: no live values in the background (latency)
-        _dashboardView?.OnMainWindowHidden();
+        _homeView?.OnMainWindowHidden();
 
         if (SettingsManager.Current.Window_MinimizeToTrayInsteadOfTaskbar)
             HideWindowToTray();
@@ -1747,15 +1718,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     {
         DocumentationManager.OpenDocumentation(SettingsViewIsOpen
             ? _settingsView.GetDocumentationIdentifier()
-            : DocumentationManager.GetIdentifierByApplicationName(SelectedApplication.Name));
-    }
-
-    public ICommand OpenApplicationListCommand => new RelayCommand(_ => OpenApplicationListAction());
-
-    private void OpenApplicationListAction()
-    {
-        ApplicationViewIsOpen = true;
-        TextBoxApplicationSearch.Focus();
+            : DocumentationManager.GetIdentifierByApplicationName(_selectedApplication.Name));
     }
 
     public ICommand UnlockProfileCommand => new RelayCommand(_ => UnlockProfileAction());
@@ -1814,7 +1777,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     public void RestartApplication(bool asAdmin = false)
     {
         ExternalProcessStarter.RunProcess(AssemblyManager.Current.FilePath,
-            $"{CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterRestartPid)}{Environment.ProcessId} {CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterApplication)}{SelectedApplication.Name}{GetScreenshotParameter()}",
+            $"{CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterRestartPid)}{Environment.ProcessId} {CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterApplication)}{_selectedApplication.Name}{GetScreenshotParameter()}",
             asAdmin);
 
         CloseApplication();
@@ -1829,48 +1792,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             return string.Empty;
 
         return $" {CommandLineManager.ParameterScreenshot}";
-    }
-
-    public ICommand ApplicationListMouseEnterCommand => new RelayCommand(_ => ApplicationListMouseEnterAction());
-
-    private void ApplicationListMouseEnterAction()
-    {
-        ApplicationViewIsMouseOver = true;
-    }
-
-    public ICommand ApplicationListMouseLeaveCommand => new RelayCommand(_ => ApplicationListMouseLeaveAction());
-
-    private void ApplicationListMouseLeaveAction()
-    {
-        // Don't minimize the list, if the user has accidentally moved the mouse while searching
-        if (!TextBoxApplicationSearchIsFocused)
-            ApplicationViewIsOpen = false;
-
-        ApplicationViewIsMouseOver = false;
-    }
-
-    public ICommand TextBoxSearchGotFocusCommand => new RelayCommand(_ => TextBoxSearchGotFocusAction());
-
-    private void TextBoxSearchGotFocusAction()
-    {
-        TextBoxApplicationSearchIsFocused = true;
-    }
-
-    public ICommand TextBoxSearchLostFocusCommand => new RelayCommand(_ => TextBoxSearchLostFocusAction());
-
-    private void TextBoxSearchLostFocusAction()
-    {
-        if (!ApplicationViewIsMouseOver)
-            ApplicationViewIsOpen = false;
-
-        TextBoxApplicationSearchIsFocused = false;
-    }
-
-    public ICommand ClearSearchCommand => new RelayCommand(_ => ClearSearchAction());
-
-    private void ClearSearchAction()
-    {
-        ApplicationSearch = string.Empty;
     }
 
     #endregion
@@ -1899,7 +1820,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         Hide();
 
         // No live values in the background (latency)
-        _dashboardView?.OnMainWindowHidden();
+        _homeView?.OnMainWindowHidden();
     }
 
     private void ShowWindowFromTray()
@@ -1911,7 +1832,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         // The dashboard may be outdated (e.g. a network change while in the tray). Still minimized (minimized to the
         // tray): checked when it is restored (StateChanged), not while it is minimized
         if (WindowState != WindowState.Minimized)
-            _dashboardView?.OnMainWindowShown();
+            _homeView?.OnMainWindowShown();
 
         _notifyIcon.Visible = SettingsManager.Current.TrayIcon_AlwaysShowIcon;
     }
@@ -2019,7 +1940,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         }
 
         // Check the network connection on the dashboard again
-        _dashboardView?.OnNetworkChanged(!_isInTray && WindowState != WindowState.Minimized);
+        _homeView?.OnNetworkChanged(!_isInTray && WindowState != WindowState.Minimized);
 
         // Show status window on network change
         if (SettingsManager.Current.Status_ShowWindowOnNetworkChange)
@@ -2048,22 +1969,22 @@ public sealed partial class MainWindow : INotifyPropertyChanged
            - Application is not set
            - Settings are opened
            - Profile file DropDown is opened
-           - Application search TextBox is opened
+           - All tools are shown
            - Profile filter (tags) popup is opened
            - Dialog over an embedded window is opened (FixAirspace)
         */
-        if (SelectedApplication == null ||
+        if (_selectedApplication == null ||
             // MainWindow
             SettingsViewIsOpen ||
             IsProfileFileDropDownOpened ||
-            TextBoxApplicationSearchIsFocused ||
+            _isToolsPageOpen ||
             // Global dialogs
             ConfigurationManager.Current.IsProfileFilterPopupOpen ||
             ConfigurationManager.Current.FixAirspace)
             return;
 
         // Switch by name
-        switch (SelectedApplication.Name)
+        switch (_selectedApplication.Name)
         {
             case ApplicationName.PowerShell:
                 _powerShellHostView?.FocusEmbeddedWindow();

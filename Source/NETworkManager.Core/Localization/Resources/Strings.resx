@@ -6386,4 +6386,97 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="Accent_Lagoon" xml:space="preserve">
     <value>Lagoon</value>
   </data>
+  <data name="AllTools" xml:space="preserve">
+    <value>All tools</value>
+  </data>
+  <data name="Alerts" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
+  <data name="ApplicationGroup_FindAndTest" xml:space="preserve">
+    <value>Find and test</value>
+  </data>
+  <data name="ApplicationGroup_ThisComputer" xml:space="preserve">
+    <value>This computer</value>
+  </data>
+  <data name="ApplicationGroup_RemoteAccess" xml:space="preserve">
+    <value>Open another device</value>
+  </data>
+  <data name="ApplicationGroup_LookUpAndCalculate" xml:space="preserve">
+    <value>Look up and calculate</value>
+  </data>
+  <data name="Cable" xml:space="preserve">
+    <value>Cable</value>
+  </data>
+  <data name="ClickPortMessage" xml:space="preserve">
+    <value>Click a port to see where it goes. A free port can be documented.</value>
+  </data>
+  <data name="ConfigureDevice" xml:space="preserve">
+    <value>Configure a device</value>
+  </data>
+  <data name="ConnectionDetails" xml:space="preserve">
+    <value>Details of the connection</value>
+  </data>
+  <data name="DeviceIsOffline" xml:space="preserve">
+    <value>{0} is offline</value>
+  </data>
+  <data name="DevicesSummaryMessage" xml:space="preserve">
+    <value>Total: {0}   Offline: {1}   New: {2}</value>
+  </data>
+  <data name="FreePort" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="HomeChecking" xml:space="preserve">
+    <value>Checking your network...</value>
+  </data>
+  <data name="HomeConnected" xml:space="preserve">
+    <value>Your network is connected</value>
+  </data>
+  <data name="HomeConnectedWithAlerts" xml:space="preserve">
+    <value>Your network is connected, alerts: {0}</value>
+  </data>
+  <data name="HomeInterrupted" xml:space="preserve">
+    <value>Your network has a problem</value>
+  </data>
+  <data name="LastCheckAt" xml:space="preserve">
+    <value>Checked at {0}</value>
+  </data>
+  <data name="Library_Figtree_Description" xml:space="preserve">
+    <value>Font of the user interface.</value>
+  </data>
+  <data name="License_SILOpenFontLicense" xml:space="preserve">
+    <value>SIL Open Font License 1.1</value>
+  </data>
+  <data name="NoAlertsMessage" xml:space="preserve">
+    <value>Everything is fine, there are no alerts.</value>
+  </data>
+  <data name="NoToolFoundMessage" xml:space="preserve">
+    <value>No tool with this name.</value>
+  </data>
+  <data name="NotChecked" xml:space="preserve">
+    <value>Not checked</value>
+  </data>
+  <data name="OpenTool" xml:space="preserve">
+    <value>Open a tool</value>
+  </data>
+  <data name="Responds" xml:space="preserve">
+    <value>Responds</value>
+  </data>
+  <data name="SearchToolDots" xml:space="preserve">
+    <value>Search a tool...</value>
+  </data>
+  <data name="ShowDevices" xml:space="preserve">
+    <value>Show the devices</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="ToolsMessage" xml:space="preserve">
+    <value>Sorted by what you want to do.</value>
+  </data>
+  <data name="WhatDoYouWantToDo" xml:space="preserve">
+    <value>What do you want to do?</value>
+  </data>
 </root>

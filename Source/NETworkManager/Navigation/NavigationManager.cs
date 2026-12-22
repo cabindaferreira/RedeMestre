@@ -14,6 +14,11 @@ public static class NavigationManager
     public static event EventHandler<ApplicationRequest> ApplicationRequested;
 
     /// <summary>
+    ///     Occurs when a page of the header should be opened, see <see cref="OpenPage" />.
+    /// </summary>
+    public static event EventHandler<MainPage> PageRequested;
+
+    /// <summary>
     ///     Occurs when the settings should be opened, see <see cref="OpenSettings" />.
     /// </summary>
     public static event EventHandler SettingsRequested;
@@ -44,6 +49,14 @@ public static class NavigationManager
     public static void Open(ApplicationName application, string target)
     {
         Open(new ApplicationRequest(application) { Target = target });
+    }
+
+    /// <summary>
+    ///     Opens a page of the header (e.g. from the home page).
+    /// </summary>
+    public static void OpenPage(MainPage page)
+    {
+        PageRequested?.Invoke(null, page);
     }
 
     /// <summary>

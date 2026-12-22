@@ -49,6 +49,7 @@ function Achar($nome, $tipo) {
     throw "Nao encontrei '$nome'"
 }
 function Abrir($nome, $tipo) { (Achar $nome $tipo).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep 2 }
+function Pagina($nome) { (Achar $nome $ct::Button).GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2 }
 function Carregar($nome) {
     $e = $ae::FromHandle($h).FindFirst("Descendants", (New-Object System.Windows.Automation.PropertyCondition($ae::NameProperty, $nome)))
     while ($e.Current.ControlType -ne $ct::Button) { $e = [System.Windows.Automation.TreeWalker]::RawViewWalker.GetParent($e) }
@@ -66,12 +67,17 @@ function Foto($nome) {
     $i.Save("$Saida\foto-$nome.png")
 }
 Foto "equipamentos"
-Abrir "Diagnosticar" $ct::TabItem
+Pagina "In$([char]0xED)cio"; Start-Sleep 12
+Foto "inicio"
+Pagina "Ferramentas"
+Foto "ferramentas"
+Pagina "Diagnosticar"
 Carregar "Encontrar o problema"; Start-Sleep 20
 Foto "diagnosticar"
-Abrir "Patch panels" $ct::TabItem
+Pagina "Patch panels"
+Pagina "3: Sala 1 - tomada 3"
 Foto "patch-panels"
-Abrir "Configurar" $ct::TabItem
+Pagina "Configurar"
 Campo "TextBoxHost" "127.0.0.1"; Campo "TextBoxPort" "2222"; Campo "TextBoxUsername" "admin"; Campo "PasswordBoxPassword" "Ensaio#2026"
 Carregar "Conectar"
 try { $null = Achar "Criar uma VLAN" $ct::ListItem } catch { Foto "erro"; throw }

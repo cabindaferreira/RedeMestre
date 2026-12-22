@@ -952,6 +952,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Alerts.
+        /// </summary>
+        public static string Alerts {
+            get {
+                return ResourceManager.GetString("Alerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Alert when offline.
         /// </summary>
         public static string AlertWhenOffline {
@@ -1011,6 +1020,15 @@ namespace NETworkManager.Localization.Resources {
         public static string AllSettingsCanBeChangedLaterInTheSettings {
             get {
                 return ResourceManager.GetString("AllSettingsCanBeChangedLaterInTheSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All tools.
+        /// </summary>
+        public static string AllTools {
+            get {
+                return ResourceManager.GetString("AllTools", resourceCulture);
             }
         }
         
@@ -1110,6 +1128,42 @@ namespace NETworkManager.Localization.Resources {
         public static string Appearance {
             get {
                 return ResourceManager.GetString("Appearance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find and test.
+        /// </summary>
+        public static string ApplicationGroup_FindAndTest {
+            get {
+                return ResourceManager.GetString("ApplicationGroup_FindAndTest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Look up and calculate.
+        /// </summary>
+        public static string ApplicationGroup_LookUpAndCalculate {
+            get {
+                return ResourceManager.GetString("ApplicationGroup_LookUpAndCalculate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open another device.
+        /// </summary>
+        public static string ApplicationGroup_RemoteAccess {
+            get {
+                return ResourceManager.GetString("ApplicationGroup_RemoteAccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This computer.
+        /// </summary>
+        public static string ApplicationGroup_ThisComputer {
+            get {
+                return ResourceManager.GetString("ApplicationGroup_ThisComputer", resourceCulture);
             }
         }
         
@@ -1906,6 +1960,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cable.
+        /// </summary>
+        public static string Cable {
+            get {
+                return ResourceManager.GetString("Cable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Calculate.
         /// </summary>
         public static string Calculate {
@@ -2283,6 +2346,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Click a port to see where it goes. A free port can be documented..
+        /// </summary>
+        public static string ClickPortMessage {
+            get {
+                return ResourceManager.GetString("ClickPortMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Client.
         /// </summary>
         public static string Client {
@@ -2488,6 +2560,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Configure {
             get {
                 return ResourceManager.GetString("Configure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configure a device.
+        /// </summary>
+        public static string ConfigureDevice {
+            get {
+                return ResourceManager.GetString("ConfigureDevice", resourceCulture);
             }
         }
         
@@ -2839,6 +2920,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ConnectionCheckReason_PublicIPAddressRequestFailed {
             get {
                 return ResourceManager.GetString("ConnectionCheckReason_PublicIPAddressRequestFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Details of the connection.
+        /// </summary>
+        public static string ConnectionDetails {
+            get {
+                return ResourceManager.GetString("ConnectionDetails", resourceCulture);
             }
         }
         
@@ -3982,6 +4072,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} is offline.
+        /// </summary>
+        public static string DeviceIsOffline {
+            get {
+                return ResourceManager.GetString("DeviceIsOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The DHCP server found addresses already in use.
         /// </summary>
         public static string DeviceProblem_DhcpConflicts {
@@ -4239,6 +4338,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Devices {
             get {
                 return ResourceManager.GetString("Devices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total: {0}   Offline: {1}   New: {2}.
+        /// </summary>
+        public static string DevicesSummaryMessage {
+            get {
+                return ResourceManager.GetString("DevicesSummaryMessage", resourceCulture);
             }
         }
         
@@ -6932,6 +7040,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Free.
+        /// </summary>
+        public static string FreePort {
+            get {
+                return ResourceManager.GetString("FreePort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Frequency.
         /// </summary>
         public static string Frequency {
@@ -7942,6 +8059,51 @@ namespace NETworkManager.Localization.Resources {
         public static string HistoryInHours {
             get {
                 return ResourceManager.GetString("HistoryInHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Home.
+        /// </summary>
+        public static string Home {
+            get {
+                return ResourceManager.GetString("Home", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking your network....
+        /// </summary>
+        public static string HomeChecking {
+            get {
+                return ResourceManager.GetString("HomeChecking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your network is connected.
+        /// </summary>
+        public static string HomeConnected {
+            get {
+                return ResourceManager.GetString("HomeConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your network is connected, alerts: {0}.
+        /// </summary>
+        public static string HomeConnectedWithAlerts {
+            get {
+                return ResourceManager.GetString("HomeConnectedWithAlerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your network has a problem.
+        /// </summary>
+        public static string HomeInterrupted {
+            get {
+                return ResourceManager.GetString("HomeInterrupted", resourceCulture);
             }
         }
         
@@ -9027,6 +9189,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Checked at {0}.
+        /// </summary>
+        public static string LastCheckAt {
+            get {
+                return ResourceManager.GetString("LastCheckAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last checked.
         /// </summary>
         public static string LastChecked {
@@ -9204,6 +9375,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Library_Dragablz_Description {
             get {
                 return ResourceManager.GetString("Library_Dragablz_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font of the user interface..
+        /// </summary>
+        public static string Library_Figtree_Description {
+            get {
+                return ResourceManager.GetString("Library_Figtree_Description", resourceCulture);
             }
         }
         
@@ -9411,6 +9591,15 @@ namespace NETworkManager.Localization.Resources {
         public static string License_MITLicense {
             get {
                 return ResourceManager.GetString("License_MITLicense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SIL Open Font License 1.1.
+        /// </summary>
+        public static string License_SILOpenFontLicense {
+            get {
+                return ResourceManager.GetString("License_SILOpenFontLicense", resourceCulture);
             }
         }
         
@@ -11125,6 +11314,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Everything is fine, there are no alerts..
+        /// </summary>
+        public static string NoAlertsMessage {
+            get {
+                return ResourceManager.GetString("NoAlertsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No answer.
         /// </summary>
         public static string NoAnswer {
@@ -11279,6 +11477,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not checked.
+        /// </summary>
+        public static string NotChecked {
+            get {
+                return ResourceManager.GetString("NotChecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Not connected to a WiFi network.
         /// </summary>
         public static string NotConnectedToAWiFiNetwork {
@@ -11356,6 +11563,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NotificationSuccessThreshold {
             get {
                 return ResourceManager.GetString("NotificationSuccessThreshold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No tool with this name..
+        /// </summary>
+        public static string NoToolFoundMessage {
+            get {
+                return ResourceManager.GetString("NoToolFoundMessage", resourceCulture);
             }
         }
         
@@ -11680,6 +11896,15 @@ namespace NETworkManager.Localization.Resources {
         public static string OpenTheDocumentation {
             get {
                 return ResourceManager.GetString("OpenTheDocumentation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open a tool.
+        /// </summary>
+        public static string OpenTool {
+            get {
+                return ResourceManager.GetString("OpenTool", resourceCulture);
             }
         }
         
@@ -14540,6 +14765,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Responds.
+        /// </summary>
+        public static string Responds {
+            get {
+                return ResourceManager.GetString("Responds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Responses.
         /// </summary>
         public static string Responses {
@@ -15407,6 +15641,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Search a tool....
+        /// </summary>
+        public static string SearchToolDots {
+            get {
+                return ResourceManager.GetString("SearchToolDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Secondary DNS server.
         /// </summary>
         public static string SecondaryDNSServer {
@@ -15901,6 +16144,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowDesktop {
             get {
                 return ResourceManager.GetString("ShowDesktop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show the devices.
+        /// </summary>
+        public static string ShowDevices {
+            get {
+                return ResourceManager.GetString("ShowDevices", resourceCulture);
             }
         }
         
@@ -17337,6 +17589,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Tools.
+        /// </summary>
+        public static string Tools {
+            get {
+                return ResourceManager.GetString("Tools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sorted by what you want to do..
+        /// </summary>
+        public static string ToolsMessage {
+            get {
+                return ResourceManager.GetString("ToolsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Total bytes received.
         /// </summary>
         public static string TotalBytesReceived {
@@ -18021,6 +18291,15 @@ namespace NETworkManager.Localization.Resources {
         public static string WelcomePrivacyMessage {
             get {
                 return ResourceManager.GetString("WelcomePrivacyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What do you want to do?.
+        /// </summary>
+        public static string WhatDoYouWantToDo {
+            get {
+                return ResourceManager.GetString("WhatDoYouWantToDo", resourceCulture);
             }
         }
         

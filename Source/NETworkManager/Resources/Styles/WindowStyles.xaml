@@ -17,17 +17,14 @@
 
     <!--
         Window with the tinted frame and the content in boxes (main window, window of dragged-out tabs, status window):
-        frame color with the accent glow (Brushes.Surface.Window, see AppearanceManager.ApplyWindowBrush), half of the
-        glow while the window is inactive.
+        frame color, dark header in every theme with the accent glow (Brushes.Header.Background, see
+        AppearanceManager.ApplyWindowBrush), half of the glow while the window is inactive.
     -->
     <Style x:Key="FrameWindow" TargetType="{x:Type mah:MetroWindow}" BasedOn="{StaticResource DefaultWindow}">
-        <Setter Property="Background" Value="{DynamicResource Brushes.Surface.Window}" />
-        <Setter Property="WindowTitleBrush" Value="{DynamicResource Brushes.Surface.Window}" />
-        <Setter Property="NonActiveWindowTitleBrush" Value="{DynamicResource Brushes.Surface.Window.Inactive}" />
-        <Style.Triggers>
-            <Trigger Property="IsActive" Value="False">
-                <Setter Property="Background" Value="{DynamicResource Brushes.Surface.Window.Inactive}" />
-            </Trigger>
-        </Style.Triggers>
+        <Setter Property="Background" Value="{DynamicResource Brushes.Surface.Frame}" />
+        <Setter Property="WindowTitleBrush" Value="{DynamicResource Brushes.Header.Background}" />
+        <Setter Property="NonActiveWindowTitleBrush" Value="{DynamicResource Brushes.Header.Background.Inactive}" />
+        <Setter Property="TitleForeground" Value="#E8F1F6" />
+        <Setter Property="OverrideDefaultWindowCommandsBrush" Value="#E8F1F6" />
     </Style>
 </ResourceDictionary>

@@ -988,6 +988,11 @@ public static class SettingsManager
                 Current.Appearance_Accent = GlobalStaticConfiguration.Appearance_Accent;
             }
         }
+
+        // New look: the light theme replaces the previous default once, it can be changed back in the settings
+        if (Current is { Appearance_Theme: "Navy", Appearance_Accent: "Lagoon" } &&
+            Version.TryParse(Current.Version, out var fromVersion) && fromVersion < new Version(2026, 12, 22, 2))
+            Current.Appearance_Theme = GlobalStaticConfiguration.Appearance_Theme;
     }
     #endregion
 }

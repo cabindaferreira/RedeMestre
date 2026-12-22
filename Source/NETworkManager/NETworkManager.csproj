@@ -85,6 +85,8 @@
     <ItemGroup>
         <Resource Include="RedeMestre.ico" />
         <Resource Include="SplashScreen.png" />
+        <Resource Include="Resources\Fonts\*.ttf" />
+        <Resource Include="..\..\Images\RedeMestre_128x128.png" Link="Resources\Logo.png" />
         <!-- Flags of the languages (LocalizationManager): in the application, a Resource is only compiled into an
              assembly with UseWPF (not in NETworkManager.Core) -->
         <None Remove="Resources\Flags\*.png" />

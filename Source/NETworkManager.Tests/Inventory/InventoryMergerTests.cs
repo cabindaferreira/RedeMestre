@@ -152,7 +152,7 @@ public class InventoryMergerTests
     [Fact]
     public void Report_EncodesNames()
     {
-        var html = InventoryReport.CreateHtml([new DeviceInfo { Name = "<script>alert(1)</script>" }], [], Now);
+        var html = InventoryReport.CreateHtml([], [new PatchPortInfo { Panel = "<script>alert(1)</script>" }], Now);
 
         Assert.DoesNotContain("<script>", html);
         Assert.Contains("&lt;script&gt;", html);

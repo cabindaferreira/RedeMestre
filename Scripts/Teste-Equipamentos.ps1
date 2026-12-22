@@ -25,8 +25,11 @@ function Elemento($p, $nome, $tipo) {
     }
     throw "Nao encontrei '$nome'"
 }
-function Clicar($p, $nome) {
-    (Elemento $p $nome ([System.Windows.Automation.ControlType]::Button)).GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+function Clicar($p, $nome, $tipo = [System.Windows.Automation.ControlType]::Button) {
+    $e = Elemento $p $nome $tipo
+    # Botao com icone: o nome esta no texto dentro do botao
+    while ($e.Current.ControlType -ne [System.Windows.Automation.ControlType]::Button) { $e = [System.Windows.Automation.TreeWalker]::RawViewWalker.GetParent($e) }
+    $e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
 }
 function Captura($nome) {
     $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
@@ -80,7 +83,7 @@ if (($d | Where-Object IPAddress -eq "203.0.113.9").Status -ne "Offline") { thro
 if (($d | Where-Object IPAddress -eq "192.168.1.1").Status -ne "Online") { throw "192.168.1.1 nao fazia parte da analise" }
 
 # 4. Dialogo e patch panels
-Clicar $p "Adicionar equipamento..."
+Clicar $p "Adicionar equipamento..." ([System.Windows.Automation.ControlType]::Text)
 Start-Sleep 2
 Captura "equipamentos-3-adicionar"
 Clicar $p "Cancelar"

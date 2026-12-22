@@ -113,7 +113,13 @@ jobs:
           $setup = "$PWD\saida\RedeMestre_Setup_x64.exe"
           $exe = "$env:ProgramFiles\RedeMestre\RedeMestre.exe"
           $net = "$env:ProgramFiles\dotnet\shared\Microsoft.WindowsDesktop.App"
-          Get-ChildItem $net -Filter "10.*" | Remove-Item -Recurse -Force
+          # Desinstalar mesmo: so apagar as pastas deixa o .NET registado e o instalador da Microsoft nao as repoe
+          Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{*}", "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{*}" |
+            Where-Object { $_.WindowsInstaller -eq 1 -and $_.DisplayName -match '^Microsoft (Windows Desktop Runtime|\.NET Runtime|\.NET Host FX Resolver) - 10\..*x64' } | ForEach-Object {
+              $r = Start-Process msiexec -ArgumentList "/x", $_.PSChildName, "/qn", "/norestart", "IGNOREDEPENDENCIES=ALL" -Wait -PassThru
+              "Retirado: $($_.DisplayName), codigo $($r.ExitCode)"
+            }
+          Get-ChildItem "$env:ProgramFiles\dotnet\shared\Microsoft.NETCore.App", $net, "$env:ProgramFiles\dotnet\host\fxr" -Filter "10.*" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
           Start-Process $setup -ArgumentList "-lang", "2070"
           Start-Sleep 12
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing

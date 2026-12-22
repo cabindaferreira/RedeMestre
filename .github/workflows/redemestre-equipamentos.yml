@@ -1,0 +1,48 @@
+name: RedeMestre equipamentos reais
+on:
+  workflow_dispatch:
+  push:
+    branches: [redemestre]
+    paths:
+      - Source/NETworkManager.Core/Models/DeviceConfig/**
+      - Tests/Environments/DeviceConfig/**
+      - .github/workflows/redemestre-equipamentos.yml
+permissions:
+  contents: read
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        alvo: [linux, "7.16.2", "6.49.17"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build -c Release Tests/Environments/DeviceConfig
+      - name: Linux
+        if: matrix.alvo == 'linux'
+        env:
+          DEVICE_PASSWORD: ensaio-local-1
+        run: |
+          sudo useradd -m -s /bin/bash ensaio
+          echo "ensaio:$DEVICE_PASSWORD" | sudo chpasswd
+          echo "ensaio ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/ensaio
+          echo "PasswordAuthentication yes" | sudo tee /etc/ssh/sshd_config.d/01-ensaio.conf
+          sudo mkdir -p /run/sshd
+          sudo /usr/sbin/sshd -p 2222
+          dotnet run -c Release --no-build --project Tests/Environments/DeviceConfig -- 127.0.0.1 2222 ensaio Linux
+      - name: MikroTik RouterOS
+        if: matrix.alvo != 'linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 sshpass
+          curl -fsSLO "https://download.mikrotik.com/routeros/${{ matrix.alvo }}/chr-${{ matrix.alvo }}.img.zip"
+          unzip -o chr-*.zip
+          sudo qemu-system-x86_64 -enable-kvm -m 256 -display none -daemonize \
+            -drive file=chr-${{ matrix.alvo }}.img,format=raw,if=virtio \
+            -nic user,model=virtio,hostfwd=tcp:127.0.0.1:2222-:22 -nic user,model=virtio
+          for i in $(seq 60); do sshpass -p '' ssh -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 admin@127.0.0.1 '/system resource print' && break; sleep 3; done
+          dotnet run -c Release --no-build --project Tests/Environments/DeviceConfig -- 127.0.0.1 2222 admin MikroTik

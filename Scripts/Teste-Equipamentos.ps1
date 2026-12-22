@@ -101,7 +101,8 @@ function Separador($p, $nome) {
 }
 function Campo($p, $propriedade, $valor, $texto) {
     $c = New-Object System.Windows.Automation.PropertyCondition($propriedade, $valor)
-    $e = (Janela $p).FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c)
+    # A etiqueta tem o mesmo nome do campo
+    $e = (Janela $p).FindAll([System.Windows.Automation.TreeScope]::Descendants, $c) | Where-Object { $_.Current.ControlType -ne [System.Windows.Automation.ControlType]::Text } | Select-Object -First 1
     if (-not $e) { throw "Nao encontrei o campo '$valor'" }
     if ($e.Current.ClassName -eq "NumericUpDown") {
         $e = $e.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))

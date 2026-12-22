@@ -94,7 +94,7 @@
                 </icons:StatusMessageText.Style>
             </icons:StatusMessageText>
         </StackPanel>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
             <views:FindingsView />
         </ScrollViewer>
     </DockPanel>

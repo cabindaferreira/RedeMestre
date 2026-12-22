@@ -116,9 +116,10 @@
                         <TextBlock Text="{x:Static localization:Strings.SaveConfigurationCopy}" Style="{StaticResource ButtonWithImageTextBlock}" />
                     </StackPanel>
                 </Button>
-                <TextBlock Text="{Binding DeviceVersion}" Style="{StaticResource CenterTextBlock}" />
                 </StackPanel>
             </WrapPanel>
+            <TextBlock Text="{Binding DeviceVersion}" TextTrimming="CharacterEllipsis" Style="{StaticResource DefaultTextBlock}" Margin="0,10,0,0"
+                       Visibility="{Binding IsConnected, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
             <mah:MetroProgressBar IsIndeterminate="True" Style="{StaticResource DefaultMetroProgressBar}" Margin="0,10,0,0"
                                   Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
             <icons:StatusMessageText Text="{Binding StatusMessage}" Level="{Binding StatusMessageLevel}" Margin="0,10,0,0">
@@ -156,7 +157,7 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <StackPanel Margin="0,0,10,0">
                     <views:FindingsView />
                     <StackPanel IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}">

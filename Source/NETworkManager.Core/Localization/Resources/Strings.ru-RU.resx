@@ -1797,11 +1797,6 @@
   <data name="CheckPublicIPAddress" xml:space="preserve">
     <value>Проверять публичный IP-адрес</value>
   </data>
-  <data name="WelcomeMessage" xml:space="preserve">
-    <value>Спасибо, что используете RedeMestre!
-
-Если он вам нравится, поддержите его развитие: поставьте звезду на GitHub, сделайте пожертвование или просто расскажите о нем другим. Ваша поддержка помогает проекту жить и развиваться.</value>
-  </data>
   <data name="HelpMessage_CheckForUpdatesAtStartup" xml:space="preserve">
     <value>При запуске приложения в фоновом режиме проверяется, доступна ли на GitHub новая версия приложения.
 

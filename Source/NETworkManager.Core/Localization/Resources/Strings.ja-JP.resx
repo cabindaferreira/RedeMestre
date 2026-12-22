@@ -1797,11 +1797,6 @@
   <data name="CheckPublicIPAddress" xml:space="preserve">
     <value>パブリックIPアドレスの確認</value>
   </data>
-  <data name="WelcomeMessage" xml:space="preserve">
-    <value>RedeMestre をご利用いただきありがとうございます！
-
-もし気に入っていただけましたら、GitHub でスターを付けたり、寄付をしたり、あるいは他の人と共有したりして、開発へのご支援をお願いいたします。皆様のご支援は、プロジェクトの継続と成長につながります。</value>
-  </data>
   <data name="HelpMessage_CheckForUpdatesAtStartup" xml:space="preserve">
     <value>プログラムを起動すると、バックグラウンドで GitHub 上に新しいバージョンがあるかどうかがチェックされます。
 

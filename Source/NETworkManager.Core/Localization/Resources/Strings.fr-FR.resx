@@ -1797,11 +1797,6 @@ Les modifications de cette valeur prendront effet après le redémarrage de l'ap
   <data name="CheckPublicIPAddress" xml:space="preserve">
     <value>Vérifier l'adresse IP publique</value>
   </data>
-  <data name="WelcomeMessage" xml:space="preserve">
-    <value>Merci d'utiliser RedeMestre !
-
-Si vous appréciez cet outil, pensez à soutenir son développement, que ce soit en lui attribuant une étoile sur GitHub, en faisant un don ou simplement en le partageant avec d'autres. Votre soutien contribue à la poursuite et au développement du projet.</value>
-  </data>
   <data name="HelpMessage_CheckForUpdatesAtStartup" xml:space="preserve">
     <value>Lors du démarrage du programme, il vérifie en arrière-plan si une nouvelle version du programme est disponible sur GitHub.
 

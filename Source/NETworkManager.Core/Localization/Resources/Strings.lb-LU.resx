@@ -1797,11 +1797,6 @@ De Wäert 0 deaktivéiert dës Funktioun.
   <data name="CheckPublicIPAddress" xml:space="preserve">
     <value>Ëffentlech IP-Adress iwwerpréiwen</value>
   </data>
-  <data name="WelcomeMessage" xml:space="preserve">
-    <value>Merci, datt Dir RedeMestre benotzt!
-
-Wann en Iech gefält, kënnt Dir d'Entwécklung ënnerstëtzen – mat engem Stär op GitHub, enger Spende oder andeems Dir en mat aneren deelt. Är Ënnerstëtzung hëlleft, d'Projekt um Liewen ze halen a weiderzentwéckelen.</value>
-  </data>
   <data name="HelpMessage_CheckForUpdatesAtStartup" xml:space="preserve">
     <value>Beim Programmstart gëtt am Hannergrond gepréift, ob eng nei Programmversioun op GitHub verfügbar ass.
 

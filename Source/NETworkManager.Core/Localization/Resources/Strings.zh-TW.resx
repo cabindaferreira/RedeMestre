@@ -1797,11 +1797,6 @@
   <data name="CheckPublicIPAddress" xml:space="preserve">
     <value>檢查公用 IP 位址</value>
   </data>
-  <data name="WelcomeMessage" xml:space="preserve">
-    <value>感謝您使用 RedeMestre！
-
-如果您喜歡這個專案，請考慮支持它的開發——無論是於 GitHub 上留下星標、捐款，或僅僅將它分享給他人。您的支援能幫助專案持續運行並不斷成長。</value>
-  </data>
   <data name="HelpMessage_CheckForUpdatesAtStartup" xml:space="preserve">
     <value>啟動程式時，背景會檢查 GitHub 上是否有新版本可供下載。
 

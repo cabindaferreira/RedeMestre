@@ -379,7 +379,13 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         windowPlacementSettings.Reload();
 
         if (windowPlacementSettings.Placement == null)
+        {
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+            // Small screens (e.g. notebooks with a display scaling)
+            Width = Math.Max(MinWidth, Math.Min(Width, SystemParameters.WorkArea.Width));
+            Height = Math.Max(MinHeight, Math.Min(Height, SystemParameters.WorkArea.Height));
+        }
 
         WindowPlacementSettings = windowPlacementSettings;
 

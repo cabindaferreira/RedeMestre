@@ -44,6 +44,8 @@ function Fechar($p) {
 
 trap { Captura "erro"; break }
 
+Set-DisplayResolution -Width 1600 -Height 900 -Force
+
 # 1. Primeiro arranque: cria as definicoes
 $p = Start-Process $Exe -PassThru
 Clicar $p "Continue"

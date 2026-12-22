@@ -109,17 +109,17 @@
 
     <!-- Accent: switches to Accent2 / Accent3 (no layers) -->
     <Style x:Key="HighlightedButton" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButton}">
-        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}" />
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.AccentBase}" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="wpfHelpers:ButtonHelper.MouseOverOverlay" Value="Transparent" />
         <Setter Property="wpfHelpers:ButtonHelper.PressedOverlay" Value="Transparent" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent2}" />
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}" />
             </Trigger>
             <Trigger Property="Button.IsPressed" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent3}" />
+                <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent2}" />
                 <Setter Property="Foreground" Value="White" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">

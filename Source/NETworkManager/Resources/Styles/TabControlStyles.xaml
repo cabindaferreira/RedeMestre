@@ -99,13 +99,27 @@
 
     <!-- Only the selected page, it is selected in the header of the main window -->
     <Style x:Key="PagesTabControl" TargetType="{x:Type TabControl}">
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <!-- The TabControl uses the alignment of the item for the page -->
+                <Style TargetType="{x:Type TabItem}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                    <Setter Property="Focusable" Value="False" />
+                </Style>
+            </Setter.Value>
+        </Setter>
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TabControl}">
                     <Border Background="{TemplateBinding Background}">
-                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
+                        <Grid>
+                            <!-- Without the items, the content isn't available for screen readers (UI Automation) -->
+                            <TabPanel IsItemsHost="True" Height="0" VerticalAlignment="Top" Opacity="0" IsHitTestVisible="False" />
+                            <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
+                        </Grid>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

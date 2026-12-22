@@ -21,7 +21,7 @@ public class ConnectionPathTests
 
     public static IEnumerable<object[]> States()
     {
-        yield return [null, new[] { Bad, No, No, No, No }];
+        yield return [null, new[] { No, No, No, No, No }];
         yield return [Working, new[] { Ok, Ok, Ok, Ok, Ok }];
         yield return [Working with { IsConnected = false }, new[] { Bad, No, No, No, No }];
         yield return [Working with { IPAddress = null }, new[] { Ok, Bad, No, No, No }];

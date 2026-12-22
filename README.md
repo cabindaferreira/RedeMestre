@@ -6,6 +6,32 @@
 
 Scanner de IP e de portas, ping contínuo, traceroute, DNS, WiFi, SNMP, firewall, LLDP/CDP e ligações remotas (RDP, SSH, PowerShell, VNC), com perfis por cliente que podem ser cifrados.
 
+## Equipamentos
+
+Inventário da rede, com aviso de equipamentos novos e desligados.
+
+![Lista de equipamentos com estado, endereço, fornecedor e localização](Images/Fotos/equipamentos.png)
+
+## Diagnosticar
+
+Encontra o problema de rede do computador, explica como o resolver e tem reparações de um clique. Funciona sem internet.
+
+![Diagnóstico com um conflito de endereço IP e os botões de reparação](Images/Fotos/diagnosticar.png)
+
+## Configurar
+
+Liga-se ao router ou switch por SSH ou cabo de consola e faz as tarefas comuns sem escrever comandos: VLANs, DHCP, rotas, portas, cópia da configuração.
+
+![Tarefas e problemas encontrados num switch Cisco](Images/Fotos/configurar.png)
+
+## Patch panels
+
+Que tomada está ligada a que porta do switch.
+
+![Tabela de portas do patch panel](Images/Fotos/patch-panels.png)
+
+As fotos usam dados de exemplo e um switch simulado.
+
 ## Requisitos
 
 Windows 10 22H2 ou posterior, Windows 11 ou Windows Server, com o .NET 10 Desktop Runtime (x64).

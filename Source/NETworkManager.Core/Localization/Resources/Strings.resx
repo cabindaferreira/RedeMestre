@@ -5966,4 +5966,418 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="NewDevice" xml:space="preserve">
     <value>New device</value>
   </data>
+  <data name="DeviceTaskId_SetHostname" xml:space="preserve">
+    <value>Set the name</value>
+  </data>
+  <data name="DeviceTaskId_SecureAccess" xml:space="preserve">
+    <value>Create administrator and activate SSH</value>
+  </data>
+  <data name="DeviceTaskId_SetInterfaceAddress" xml:space="preserve">
+    <value>Set the IP address of an interface</value>
+  </data>
+  <data name="DeviceTaskId_DefaultGateway" xml:space="preserve">
+    <value>Set the default gateway</value>
+  </data>
+  <data name="DeviceTaskId_StaticRoute" xml:space="preserve">
+    <value>Add a route to another network</value>
+  </data>
+  <data name="DeviceTaskId_DhcpServer" xml:space="preserve">
+    <value>Assign IP addresses automatically (DHCP)</value>
+  </data>
+  <data name="DeviceTaskId_DnsServers" xml:space="preserve">
+    <value>Set the DNS servers</value>
+  </data>
+  <data name="DeviceTaskId_TimeServer" xml:space="preserve">
+    <value>Set date and time automatically</value>
+  </data>
+  <data name="DeviceTaskId_Wifi" xml:space="preserve">
+    <value>Set name and password of the Wi-Fi</value>
+  </data>
+  <data name="DeviceTaskId_CreateVlan" xml:space="preserve">
+    <value>Create a VLAN</value>
+  </data>
+  <data name="DeviceTaskId_AccessPort" xml:space="preserve">
+    <value>Port for a computer, printer or phone (VLAN)</value>
+  </data>
+  <data name="DeviceTaskId_TrunkPort" xml:space="preserve">
+    <value>Port to another switch or access point (trunk)</value>
+  </data>
+  <data name="DeviceTaskId_EnablePort" xml:space="preserve">
+    <value>Switch on a port</value>
+  </data>
+  <data name="DeviceTaskId_DisablePort" xml:space="preserve">
+    <value>Switch off a port</value>
+  </data>
+  <data name="DeviceTaskId_RestartPort" xml:space="preserve">
+    <value>Restart a port / unlock a blocked port</value>
+  </data>
+  <data name="DeviceTaskId_ClearArpCache" xml:space="preserve">
+    <value>Clear the ARP cache</value>
+  </data>
+  <data name="DeviceTaskId_ClearMacTable" xml:space="preserve">
+    <value>Clear the MAC address table</value>
+  </data>
+  <data name="DeviceTaskId_ClearDnsCache" xml:space="preserve">
+    <value>Clear the DNS cache</value>
+  </data>
+  <data name="DeviceTaskId_ClearDhcpConflicts" xml:space="preserve">
+    <value>Clear the DHCP conflicts</value>
+  </data>
+  <data name="DeviceTaskId_FreeDiskSpace" xml:space="preserve">
+    <value>Free disk space (old logs and packages)</value>
+  </data>
+  <data name="DeviceTaskId_RestartFailedServices" xml:space="preserve">
+    <value>Restart stopped services</value>
+  </data>
+  <data name="DeviceTaskId_RestartDevice" xml:space="preserve">
+    <value>Restart the device</value>
+  </data>
+  <data name="DeviceTaskParameter_Hostname" xml:space="preserve">
+    <value>Name (letters, digits, -)</value>
+  </data>
+  <data name="DeviceTaskParameter_Interface" xml:space="preserve">
+    <value>Port / interface</value>
+  </data>
+  <data name="DeviceTaskParameter_VlanId" xml:space="preserve">
+    <value>VLAN number (1-4094)</value>
+  </data>
+  <data name="DeviceTaskParameter_VlanName" xml:space="preserve">
+    <value>VLAN name</value>
+  </data>
+  <data name="DeviceTaskParameter_VlanList" xml:space="preserve">
+    <value>VLANs (e.g. 10,20,30-35)</value>
+  </data>
+  <data name="DeviceTaskParameter_IPAddress" xml:space="preserve">
+    <value>IP address</value>
+  </data>
+  <data name="DeviceTaskParameter_SubnetMask" xml:space="preserve">
+    <value>Subnet mask</value>
+  </data>
+  <data name="DeviceTaskParameter_Network" xml:space="preserve">
+    <value>Network (e.g. 192.168.20.0)</value>
+  </data>
+  <data name="DeviceTaskParameter_Gateway" xml:space="preserve">
+    <value>Gateway (IP address of the router)</value>
+  </data>
+  <data name="DeviceTaskParameter_RangeStart" xml:space="preserve">
+    <value>First address to assign</value>
+  </data>
+  <data name="DeviceTaskParameter_RangeEnd" xml:space="preserve">
+    <value>Last address to assign</value>
+  </data>
+  <data name="DeviceTaskParameter_DnsServer" xml:space="preserve">
+    <value>DNS server</value>
+  </data>
+  <data name="DeviceTaskParameter_SecondDnsServer" xml:space="preserve">
+    <value>Second DNS server (optional)</value>
+  </data>
+  <data name="DeviceTaskParameter_TimeServer" xml:space="preserve">
+    <value>Time server</value>
+  </data>
+  <data name="DeviceTaskParameter_Ssid" xml:space="preserve">
+    <value>Wi-Fi name</value>
+  </data>
+  <data name="DeviceTaskParameter_WifiPassword" xml:space="preserve">
+    <value>Wi-Fi password (8 characters or more)</value>
+  </data>
+  <data name="DeviceTaskParameter_Username" xml:space="preserve">
+    <value>New username</value>
+  </data>
+  <data name="DeviceTaskParameter_Password" xml:space="preserve">
+    <value>New password (8 characters or more)</value>
+  </data>
+  <data name="DeviceProblem_PortErrorDisabled" xml:space="preserve">
+    <value>Port blocked by the switch</value>
+  </data>
+  <data name="DeviceProblemHelp_PortErrorDisabled" xml:space="preserve">
+    <value>The switch switched the port off to protect the network, usually because of a loop or a device that is not allowed. Check what is connected, then unlock the port.</value>
+  </data>
+  <data name="DeviceProblem_PortErrors" xml:space="preserve">
+    <value>Damaged cable or connector</value>
+  </data>
+  <data name="DeviceProblemHelp_PortErrors" xml:space="preserve">
+    <value>Data arrives damaged at this port. Replace the cable or crimp the connectors again. If it continues, try another port.</value>
+  </data>
+  <data name="DeviceProblem_HalfDuplex" xml:space="preserve">
+    <value>Slow connection (half duplex)</value>
+  </data>
+  <data name="DeviceProblemHelp_HalfDuplex" xml:space="preserve">
+    <value>The port cannot send and receive at the same time. Set speed and duplex to automatic on both sides, or replace the cable.</value>
+  </data>
+  <data name="DeviceProblem_DuplexMismatch" xml:space="preserve">
+    <value>Both sides of the connection are set differently</value>
+  </data>
+  <data name="DeviceProblemHelp_DuplexMismatch" xml:space="preserve">
+    <value>One side uses full duplex and the other half duplex, this makes the connection very slow. Set both sides to automatic.</value>
+  </data>
+  <data name="DeviceProblem_NativeVlanMismatch" xml:space="preserve">
+    <value>Different VLAN on both sides of the trunk</value>
+  </data>
+  <data name="DeviceProblemHelp_NativeVlanMismatch" xml:space="preserve">
+    <value>The native VLAN of this port is not the one of the other switch. Set the same native VLAN on both switches.</value>
+  </data>
+  <data name="DeviceProblem_DuplicateIPAddress" xml:space="preserve">
+    <value>IP address conflict</value>
+  </data>
+  <data name="DeviceProblemHelp_DuplicateIPAddress" xml:space="preserve">
+    <value>Two devices use the same IP address. Give one of them another address, then clear the ARP cache.</value>
+  </data>
+  <data name="DeviceProblem_NetworkLoop" xml:space="preserve">
+    <value>Loop in the network</value>
+  </data>
+  <data name="DeviceProblemHelp_NetworkLoop" xml:space="preserve">
+    <value>The same data circulates between these ports. Look for a cable that connects two ports of the same network (or both ends in the same switch) and unplug it.</value>
+  </data>
+  <data name="DeviceProblem_DhcpConflicts" xml:space="preserve">
+    <value>The DHCP server found addresses already in use</value>
+  </data>
+  <data name="DeviceProblemHelp_DhcpConflicts" xml:space="preserve">
+    <value>Somebody uses fixed addresses from the DHCP range. Move them outside of the range, then clear the conflicts.</value>
+  </data>
+  <data name="DeviceProblem_NoDefaultGateway" xml:space="preserve">
+    <value>No way to the internet configured</value>
+  </data>
+  <data name="DeviceProblemHelp_NoDefaultGateway" xml:space="preserve">
+    <value>The device does not know the router for other networks. Set the default gateway.</value>
+  </data>
+  <data name="DeviceProblem_HighCpu" xml:space="preserve">
+    <value>Processor overloaded</value>
+  </data>
+  <data name="DeviceProblemHelp_HighCpu" xml:space="preserve">
+    <value>Often caused by a loop, an attack or too much traffic. Solve the other problems of the list first, then check again.</value>
+  </data>
+  <data name="DeviceProblem_LowMemory" xml:space="preserve">
+    <value>Memory almost full</value>
+  </data>
+  <data name="DeviceProblemHelp_LowMemory" xml:space="preserve">
+    <value>The device can become slow or stop. A restart frees memory. If it happens often, reduce the services or add memory.</value>
+  </data>
+  <data name="DeviceProblem_DiskFull" xml:space="preserve">
+    <value>Disk almost full</value>
+  </data>
+  <data name="DeviceProblemHelp_DiskFull" xml:space="preserve">
+    <value>Services stop when the disk is full. Delete old files.</value>
+  </data>
+  <data name="DeviceProblem_ServiceFailed" xml:space="preserve">
+    <value>Service stopped with an error</value>
+  </data>
+  <data name="DeviceProblemHelp_ServiceFailed" xml:space="preserve">
+    <value>Restart the service. If it stops again, look at its log.</value>
+  </data>
+  <data name="DeviceProblem_LoginAttempts" xml:space="preserve">
+    <value>Somebody tries to guess the password</value>
+  </data>
+  <data name="DeviceProblemHelp_LoginAttempts" xml:space="preserve">
+    <value>Many logins failed. Use a strong password and allow the administration only from your own network.</value>
+  </data>
+  <data name="LocalProblem_NoAdapter" xml:space="preserve">
+    <value>No network adapter found</value>
+  </data>
+  <data name="LocalProblemHelp_NoAdapter" xml:space="preserve">
+    <value>The adapter is disabled, defective or its driver is missing. Check it in the Device Manager of Windows.</value>
+  </data>
+  <data name="LocalProblem_CableDisconnected" xml:space="preserve">
+    <value>Cable not connected or Wi-Fi off</value>
+  </data>
+  <data name="LocalProblemHelp_CableDisconnected" xml:space="preserve">
+    <value>Check the cable on both ends and that the port of the switch is lit. On Wi-Fi, connect to the network again.</value>
+  </data>
+  <data name="LocalProblem_DuplicateIPAddress" xml:space="preserve">
+    <value>Another device uses the IP address of this computer</value>
+  </data>
+  <data name="LocalProblemHelp_DuplicateIPAddress" xml:space="preserve">
+    <value>Request a new address. With a fixed address, choose one that nobody uses.</value>
+  </data>
+  <data name="LocalProblem_NoAddressFromDhcp" xml:space="preserve">
+    <value>This computer got no IP address</value>
+  </data>
+  <data name="LocalProblemHelp_NoAddressFromDhcp" xml:space="preserve">
+    <value>The router (DHCP) did not answer. Request the address again. If other computers have the same problem, restart the router.</value>
+  </data>
+  <data name="LocalProblem_NoGateway" xml:space="preserve">
+    <value>No gateway configured</value>
+  </data>
+  <data name="LocalProblemHelp_NoGateway" xml:space="preserve">
+    <value>This computer reaches the local network only. With a fixed address, enter the address of the router as gateway.</value>
+  </data>
+  <data name="LocalProblem_GatewayConflict" xml:space="preserve">
+    <value>Two devices use the address of the router</value>
+  </data>
+  <data name="LocalProblemHelp_GatewayConflict" xml:space="preserve">
+    <value>This interrupts the internet for everybody. Find the wrong device by its MAC address in the list of devices, change its address and clear the ARP cache.</value>
+  </data>
+  <data name="LocalProblem_GatewayNotReachable" xml:space="preserve">
+    <value>The router does not answer</value>
+  </data>
+  <data name="LocalProblemHelp_GatewayNotReachable" xml:space="preserve">
+    <value>Check that the router is switched on and its cable to the switch. If other computers work, restart the network adapter of this one.</value>
+  </data>
+  <data name="LocalProblem_UnstableConnection" xml:space="preserve">
+    <value>Unstable connection to the router (lost packets)</value>
+  </data>
+  <data name="LocalProblemHelp_UnstableConnection" xml:space="preserve">
+    <value>On Wi-Fi, go closer to the access point. On cable, replace the cable and look for a loop in the network.</value>
+  </data>
+  <data name="LocalProblem_NoInternet" xml:space="preserve">
+    <value>The network works, but the router has no internet</value>
+  </data>
+  <data name="LocalProblemHelp_NoInternet" xml:space="preserve">
+    <value>The problem is between the router and the provider. Restart the router, check the line and the balance, then call the provider.</value>
+  </data>
+  <data name="LocalProblem_DnsNotWorking" xml:space="preserve">
+    <value>Internet works, but names are not found (DNS)</value>
+  </data>
+  <data name="LocalProblemHelp_DnsNotWorking" xml:space="preserve">
+    <value>Clear the DNS cache. If it continues, use another DNS server, e.g. 1.1.1.1 or 8.8.8.8.</value>
+  </data>
+  <data name="LocalProblem_DeviceIPAddressConflict" xml:space="preserve">
+    <value>Two devices of the inventory use the same IP address</value>
+  </data>
+  <data name="LocalProblemHelp_DeviceIPAddressConflict" xml:space="preserve">
+    <value>Give one of them another address, or let the router assign it (DHCP).</value>
+  </data>
+  <data name="LocalFix_RenewAddress" xml:space="preserve">
+    <value>Request a new IP address</value>
+  </data>
+  <data name="LocalFix_RestartAdapter" xml:space="preserve">
+    <value>Restart the network adapter</value>
+  </data>
+  <data name="LocalFix_FlushDns" xml:space="preserve">
+    <value>Clear the DNS cache</value>
+  </data>
+  <data name="LocalFix_ClearArpCache" xml:space="preserve">
+    <value>Clear the ARP cache</value>
+  </data>
+  <data name="LocalFix_ResetNetwork" xml:space="preserve">
+    <value>Reset the network of Windows</value>
+  </data>
+  <data name="DeviceConfigError_LoginFailed" xml:space="preserve">
+    <value>Wrong username or password.</value>
+  </data>
+  <data name="DeviceConfigError_EnableFailed" xml:space="preserve">
+    <value>Wrong enable password.</value>
+  </data>
+  <data name="DeviceConfigError_HostKeyChanged" xml:space="preserve">
+    <value>The key of the device has changed.</value>
+  </data>
+  <data name="DeviceConfigError_NotSupported" xml:space="preserve">
+    <value>This device is not supported yet.</value>
+  </data>
+  <data name="DeviceConfigError_NoAnswer" xml:space="preserve">
+    <value>The device does not answer.</value>
+  </data>
+  <data name="DeviceConfigError_CommandRejected" xml:space="preserve">
+    <value>The device rejected a command. The following ones were not sent.</value>
+  </data>
+  <data name="DeviceTaskGroup_Setup" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="DeviceTaskGroup_Ports" xml:space="preserve">
+    <value>Ports and VLANs</value>
+  </data>
+  <data name="DeviceTaskGroup_Repair" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="DiagnoseTab" xml:space="preserve">
+    <value>Diagnose</value>
+  </data>
+  <data name="DiagnoseNow" xml:space="preserve">
+    <value>Find the problem</value>
+  </data>
+  <data name="ConfigureTab" xml:space="preserve">
+    <value>Configure</value>
+  </data>
+  <data name="ConfigureDots" xml:space="preserve">
+    <value>Configure...</value>
+  </data>
+  <data name="Solve" xml:space="preserve">
+    <value>Solve</value>
+  </data>
+  <data name="NoProblemsFound" xml:space="preserve">
+    <value>No problem found. The network works.</value>
+  </data>
+  <data name="NoDeviceProblemsFound" xml:space="preserve">
+    <value>No problem found on the device.</value>
+  </data>
+  <data name="ProblemsFoundMessage" xml:space="preserve">
+    <value>Problems found: {0}</value>
+  </data>
+  <data name="DiagnosisIntroduction" xml:space="preserve">
+    <value>Checks cable, IP address, conflicts, router, internet and DNS of this computer, and explains how to solve the problem. Works without internet.</value>
+  </data>
+  <data name="Diagnosing" xml:space="preserve">
+    <value>Checking the network...</value>
+  </data>
+  <data name="QuickRepairs" xml:space="preserve">
+    <value>Quick repairs</value>
+  </data>
+  <data name="RepairDoneMessage" xml:space="preserve">
+    <value>Done: {0}</value>
+  </data>
+  <data name="RestartWindowsMessage" xml:space="preserve">
+    <value>Restart Windows to complete the repair.</value>
+  </data>
+  <data name="ResetNetworkMessage" xml:space="preserve">
+    <value>All network settings of Windows are reset, also fixed IP addresses. Windows must be restarted afterwards.</value>
+  </data>
+  <data name="RepairAdminMessage" xml:space="preserve">
+    <value>Repairs need administrator rights.</value>
+  </data>
+  <data name="ConsoleCable" xml:space="preserve">
+    <value>Console cable</value>
+  </data>
+  <data name="NetworkSsh" xml:space="preserve">
+    <value>Network (SSH)</value>
+  </data>
+  <data name="EnablePassword" xml:space="preserve">
+    <value>Enable password (optional)</value>
+  </data>
+  <data name="ConnectingToDevice" xml:space="preserve">
+    <value>Connecting and recognizing the device...</value>
+  </data>
+  <data name="CommandsToSend" xml:space="preserve">
+    <value>What will be sent to the device</value>
+  </data>
+  <data name="ApplyToDevice" xml:space="preserve">
+    <value>Apply to the device</value>
+  </data>
+  <data name="DiagnoseDevice" xml:space="preserve">
+    <value>Diagnose the device</value>
+  </data>
+  <data name="SaveConfigurationCopy" xml:space="preserve">
+    <value>Save a copy of the configuration</value>
+  </data>
+  <data name="ConfigurationSavedMessage" xml:space="preserve">
+    <value>Copy of the configuration: {0}</value>
+  </data>
+  <data name="TaskDoneMessage" xml:space="preserve">
+    <value>Done and saved on the device: {0}</value>
+  </data>
+  <data name="Applying" xml:space="preserve">
+    <value>Working on the device...</value>
+  </data>
+  <data name="MayInterruptMessage" xml:space="preserve">
+    <value>This can interrupt the connection of the device or of its users for a moment. If the values are wrong, you may only reach it with the console cable.</value>
+  </data>
+  <data name="HostKeyChangedMessage" xml:space="preserve">
+    <value>The key of "{0}" is not the known one. This is normal after a reset or replacement of the device. Otherwise somebody may be reading along. Trust the new key?</value>
+  </data>
+  <data name="TrustNewKey" xml:space="preserve">
+    <value>Trust the new key</value>
+  </data>
+  <data name="ConfigureIntroduction" xml:space="preserve">
+    <value>Connect to a router, switch, access point or server. RedeMestre recognizes the brand and shows what it can do, no commands needed. Supported: Cisco IOS, MikroTik, Huawei, HPE/Aruba switches and Linux.</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>Check this value</value>
+  </data>
+  <data name="Library_SSHNET_Description" xml:space="preserve">
+    <value>SSH library for .NET</value>
+  </data>
+  <data name="Library_BouncyCastle_Description" xml:space="preserve">
+    <value>Cryptography library, used by SSH.NET</value>
+  </data>
+  <data name="Library_SystemIOPorts_Description" xml:space="preserve">
+    <value>Access to serial ports for .NET</value>
+  </data>
 </root>

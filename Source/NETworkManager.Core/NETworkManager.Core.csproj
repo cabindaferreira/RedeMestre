@@ -45,6 +45,9 @@
         <None Remove="Documentation\Licenses\NETworkManager.txt" />
         <None Remove="Documentation\Licenses\Newtonsoft.Json.txt" />
         <None Remove="Documentation\Licenses\Octokit.txt" />
+        <None Remove="Documentation\Licenses\SSH.NET.txt" />
+        <None Remove="Documentation\Licenses\BouncyCastle.txt" />
+        <None Remove="Documentation\Licenses\System.IO.Ports.txt" />
         <None Remove="Documentation\Licenses\PSDiscoveryProtocol.txt" />
         <None Remove="Documentation\Licenses\SharpSnmpLib.txt" />
         <None Remove="Documentation\Licenses\log4net.txt" />
@@ -100,6 +103,15 @@
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
         <Content Include="Documentation\Licenses\Octokit.txt" TargetPath="Licenses\Octokit.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\SSH.NET.txt" TargetPath="Licenses\SSH.NET.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\BouncyCastle.txt" TargetPath="Licenses\BouncyCastle.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\System.IO.Ports.txt" TargetPath="Licenses\System.IO.Ports.txt">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
         <Content Include="Documentation\Licenses\PSDiscoveryProtocol.txt" TargetPath="Licenses\PSDiscoveryProtocol.txt">

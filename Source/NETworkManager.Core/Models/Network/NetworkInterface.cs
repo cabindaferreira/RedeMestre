@@ -669,6 +669,41 @@ public sealed class NetworkInterface
     }
 
     /// <summary>
+    /// Asynchronously disables and enables a network adapter, e.g. if it hangs.
+    /// </summary>
+    /// <param name="adapterName">Name of the network adapter.</param>
+    public static Task RestartAdapterAsync(string adapterName)
+    {
+        var name = PowerShellHelper.EscapeSingleQuotes(adapterName);
+
+        return Task.Run(() => RunCommands([
+            $"& netsh interface set interface name='{name}' admin=disabled",
+            $"& netsh interface set interface name='{name}' admin=enabled"
+        ]));
+    }
+
+    /// <summary>
+    /// Asynchronously resets the network components of Windows (Winsock and TCP/IP). Windows must be restarted afterwards.
+    /// </summary>
+    public static Task ResetNetworkAsync()
+    {
+        return Task.Run(() =>
+        {
+            RunCommands(["& netsh winsock reset"]);
+
+            try
+            {
+                RunCommands(["& netsh interface ip reset"]);
+            }
+            catch (Exception ex)
+            {
+                // Reported by many versions of Windows for a single protected registry key, everything else is reset
+                Log.Warn("TCP/IP was not reset completely.", ex);
+            }
+        });
+    }
+
+    /// <summary>
     /// Asynchronously releases and renews the IP configuration for the specified network adapter using the given mode.
     /// </summary>
     /// <param name="mode">The release and renew operation mode to apply to the network adapter.</param>

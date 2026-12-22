@@ -1,0 +1,231 @@
+<UserControl x:Class="NETworkManager.Views.DeviceConfigurationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:views="clr-namespace:NETworkManager.Views"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:DeviceConfigurationViewModel}">
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
+        <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+    </UserControl.Resources>
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static localization:Strings.ConfigureIntroduction}" Style="{StaticResource DefaultTextBlock}" TextWrapping="Wrap" Margin="0,0,0,10"
+                       Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
+            <StackPanel IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}"
+                        Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <RadioButton Content="{x:Static localization:Strings.NetworkSsh}" Style="{StaticResource DefaultRadioButton}" Margin="0,0,20,0"
+                             IsChecked="{Binding UseConsoleCable, Converter={StaticResource BooleanReverseConverter}, Mode=OneWay}" />
+                <RadioButton Content="{x:Static localization:Strings.ConsoleCable}" Style="{StaticResource DefaultRadioButton}" IsChecked="{Binding UseConsoleCable}" />
+            </StackPanel>
+            <WrapPanel>
+            <StackPanel Margin="0,0,10,10" Visibility="{Binding UseConsoleCable, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                <TextBlock Text="{x:Static localization:Strings.Host}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                <TextBox x:Name="TextBoxHost" Width="200" Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}" mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Address}"
+                         FontFamily="{StaticResource Fonts.Family.Mono}" Style="{StaticResource DefaultTextBox}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,10,10" Visibility="{Binding UseConsoleCable, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                <TextBlock Text="{x:Static localization:Strings.Port}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                <mah:NumericUpDown x:Name="NumericUpDownPort" Width="80" Minimum="1" Maximum="65535" HideUpDownButtons="True" Value="{Binding Port}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,10,10" Visibility="{Binding UseConsoleCable, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <TextBlock Text="{x:Static localization:Strings.SerialLine}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                <ComboBox Width="120" ItemsSource="{Binding SerialPorts}" SelectedItem="{Binding SelectedSerialPort}" Style="{StaticResource DefaultComboBox}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,10,10" Visibility="{Binding UseConsoleCable, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <TextBlock Text="{x:Static localization:Strings.Baud}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                <ComboBox Width="100" ItemsSource="{Binding BaudRates}" SelectedItem="{Binding BaudRate}" Style="{StaticResource DefaultComboBox}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,10,10">
+                <TextBlock Text="{x:Static localization:Strings.Username}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                <TextBox x:Name="TextBoxUsername" Width="140" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DefaultTextBox}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,10,10">
+                <TextBlock Text="{x:Static localization:Strings.Password}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                <PasswordBox x:Name="PasswordBoxPassword" Width="150" Style="{StaticResource DefaultPasswordBox}">
+                    <interactivity:Interaction.Behaviors>
+                        <wpfHelpers:PasswordBoxBindingBehavior Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </interactivity:Interaction.Behaviors>
+                </PasswordBox>
+            </StackPanel>
+            <StackPanel Margin="0,0,10,10">
+                <TextBlock Text="{x:Static localization:Strings.EnablePassword}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                <PasswordBox x:Name="PasswordBoxEnable" Width="150" Style="{StaticResource DefaultPasswordBox}">
+                    <interactivity:Interaction.Behaviors>
+                        <wpfHelpers:PasswordBoxBindingBehavior Password="{Binding EnablePassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </interactivity:Interaction.Behaviors>
+                </PasswordBox>
+            </StackPanel>
+            </WrapPanel>
+            </StackPanel>
+            <WrapPanel>
+                <Button Command="{Binding ConnectCommand}" Margin="0,0,10,0">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource HighlightedButton}">
+                            <Setter Property="Content" Value="{x:Static localization:Strings.Connect}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                    <Setter Property="Content" Value="{x:Static localization:Strings.Cancel}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                    <Setter Property="Content" Value="{x:Static localization:Strings.Disconnect}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <StackPanel Orientation="Horizontal" Visibility="{Binding IsConnected, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <Button Command="{Binding DiagnoseCommand}" Style="{StaticResource ImageWithTextButton}" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Activity}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="{x:Static localization:Strings.DiagnoseDevice}" Style="{StaticResource ButtonWithImageTextBlock}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding BackupCommand}" Style="{StaticResource ImageWithTextButton}" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Save}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="{x:Static localization:Strings.SaveConfigurationCopy}" Style="{StaticResource ButtonWithImageTextBlock}" />
+                    </StackPanel>
+                </Button>
+                <TextBlock Text="{Binding DeviceVersion}" Style="{StaticResource CenterTextBlock}" />
+                </StackPanel>
+            </WrapPanel>
+            <mah:MetroProgressBar IsIndeterminate="True" Style="{StaticResource DefaultMetroProgressBar}" Margin="0,10,0,0"
+                                  Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+            <icons:StatusMessageText Text="{Binding StatusMessage}" Level="{Binding StatusMessageLevel}" Margin="0,10,0,0">
+                <icons:StatusMessageText.Style>
+                    <Style TargetType="{x:Type icons:StatusMessageText}" BasedOn="{StaticResource DefaultStatusMessageText}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusMessage}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </icons:StatusMessageText.Style>
+            </icons:StatusMessageText>
+        </StackPanel>
+        <Grid Margin="0,10,0,0" Visibility="{Binding IsConnected, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" MaxWidth="380" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+            <ListBox ItemsSource="{Binding Tasks}" SelectedItem="{Binding SelectedTask}" IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}"
+                     Style="{StaticResource DefaultListBox}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.HeaderTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource HeaderTextBlock}" Margin="5,10,0,5" />
+                            </DataTemplate>
+                        </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                </ListBox.GroupStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type viewModels:DeviceTaskItem}">
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource DefaultTextBlock}" TextWrapping="Wrap" Margin="5" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel Margin="0,0,10,0">
+                    <views:FindingsView />
+                    <StackPanel IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}">
+                        <StackPanel.Style>
+                            <Style TargetType="{x:Type StackPanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedTask}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding SelectedTask.Name}" Style="{StaticResource HeaderTextBlock}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                        <ItemsControl ItemsSource="{Binding Parameters}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type viewModels:DeviceTaskParameterViewModel}">
+                                    <StackPanel Margin="0,10,0,0">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource DefaultTextBlock}" Margin="0,0,0,5" />
+                                        <ContentControl Content="{Binding}" Focusable="False">
+                                            <ContentControl.Style>
+                                                <Style TargetType="{x:Type ContentControl}">
+                                                    <Setter Property="ContentTemplate">
+                                                        <Setter.Value>
+                                                            <DataTemplate>
+                                                                <TextBox AutomationProperties.Name="{Binding Name}" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Style="{StaticResource DefaultTextBox}" />
+                                                            </DataTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsInterface}" Value="True">
+                                                            <Setter Property="ContentTemplate">
+                                                                <Setter.Value>
+                                                                    <DataTemplate>
+                                                                        <ComboBox AutomationProperties.Name="{Binding Name}" ItemsSource="{Binding Interfaces}" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Style="{StaticResource EditableComboBox}" />
+                                                                    </DataTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsSecret}" Value="True">
+                                                            <Setter Property="ContentTemplate">
+                                                                <Setter.Value>
+                                                                    <DataTemplate>
+                                                                        <PasswordBox Style="{StaticResource DefaultPasswordBox}">
+                    <interactivity:Interaction.Behaviors>
+                        <wpfHelpers:PasswordBoxBindingBehavior Password="{Binding SecureValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </interactivity:Interaction.Behaviors>
+                </PasswordBox>
+                                                                    </DataTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </ContentControl.Style>
+                                        </ContentControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Visibility="{Binding IsValid, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                            <TextBlock Text="{x:Static localization:Strings.CommandsToSend}" Style="{StaticResource DefaultTextBlock}" Margin="0,15,0,5" />
+                            <TextBox Text="{Binding Preview, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Style="{StaticResource ConsoleTextBox}" />
+                        </StackPanel>
+                        <Button Content="{x:Static localization:Strings.ApplyToDevice}" Command="{Binding ApplyCommand}" Style="{StaticResource HighlightedButton}"
+                                HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    </StackPanel>
+                    <TextBox Text="{Binding Output, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Margin="0,10,0,0">
+                        <TextBox.Style>
+                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource ConsoleTextBox}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Output}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

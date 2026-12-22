@@ -91,7 +91,58 @@ Start-Sleep 1
 (Elemento $p "Patch panels" ([System.Windows.Automation.ControlType]::TabItem)).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
 Start-Sleep 2
 Captura "equipamentos-4-patch"
+
+# 5. Diagnostico deste computador
+function Separador($p, $nome) {
+    (Elemento $p $nome ([System.Windows.Automation.ControlType]::TabItem)).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep 1
+}
+function Campo($p, $propriedade, $valor, $texto) {
+    $c = New-Object System.Windows.Automation.PropertyCondition($propriedade, $valor)
+    $e = (Janela $p).FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c)
+    if (-not $e) { throw "Nao encontrei o campo '$valor'" }
+    if ($e.Current.ClassName -eq "NumericUpDown") {
+        $e = $e.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
+    }
+    $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($texto)
+}
+$id = [System.Windows.Automation.AutomationElement]::AutomationIdProperty
+$nomeDe = [System.Windows.Automation.AutomationElement]::NameProperty
+Separador $p "Diagnosticar"
+Clicar $p "Encontrar o problema"
+Start-Sleep 20
+Captura "diagnosticar"
+
+# 6. Configurar um switch Cisco (simulado)
+Separador $p "Configurar"
+Captura "configurar-1"
+Campo $p $id "TextBoxHost" "127.0.0.1"
+Campo $p $id "NumericUpDownPort" "2222"
+Campo $p $id "TextBoxUsername" "admin"
+Campo $p $id "PasswordBoxPassword" "Ensaio#2026"
+Clicar $p "Conectar"
+$null = Elemento $p "Criar uma VLAN" ([System.Windows.Automation.ControlType]::ListItem)
+Clicar $p "Diagnosticar o equipamento" ([System.Windows.Automation.ControlType]::Text)
+Start-Sleep 6
+Captura "configurar-2-diagnostico"
+(Elemento $p "Porta para computador, impressora ou telefone (VLAN)" ([System.Windows.Automation.ControlType]::ListItem)).GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+Start-Sleep 1
+Campo $p $nomeDe "Porta / interface" "GigabitEthernet0/1"
+Campo $p $nomeDe "N$([char]0xFA)mero da VLAN (1-4094)" "20"
+Start-Sleep 1
+Captura "configurar-3-tarefa"
+Clicar $p "Aplicar no equipamento"
+Start-Sleep 2
+Captura "configurar-4-confirmar"
+# Confirmacao: o ultimo botao com o mesmo nome esta na janela de aviso
+$botoes = (Janela $p).FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition($nomeDe, "Aplicar no equipamento")))
+$botoes | Where-Object { $_.Current.IsEnabled -and $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button } | Select-Object -Last 1 | ForEach-Object { $_.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+Start-Sleep 6
+Captura "configurar-5-feito"
 Fechar $p
+if (-not (Get-ChildItem "$dados\DeviceBackups\*.txt" | Select-String "hostname SW-ENSAIO")) { throw "Sem copia da configuracao" }
+$enviado = Get-Content "$Saida\cisco.log"
+if ($enviado -notcontains "switchport access vlan 20" -or $enviado -notcontains "write memory") { throw "O switch nao recebeu a configuracao" }
 
 Copy-Item $log "$Saida\RedeMestre.log"
 $erros = @(Select-String -Path $log -Pattern " (ERROR|FATAL) |BindingExpression|XamlParse")

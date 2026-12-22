@@ -72,6 +72,34 @@ public class InventoryViewModel : ViewModelBase
 
     public InventoryService Service => InventoryService.Current;
 
+    public NetworkDiagnosisViewModel Diagnosis { get; } = new();
+
+    public DeviceConfigurationViewModel Configuration { get; } = new();
+
+    public int SelectedTabIndex
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    private const int ConfigurationTabIndex = 2;
+
+    /// <summary>
+    /// Opens the configuration of the selected device.
+    /// </summary>
+    public ICommand ConfigureDeviceCommand => new RelayCommand(_ =>
+    {
+        Configuration.SetHost(SelectedDevice.IPAddress);
+        SelectedTabIndex = ConfigurationTabIndex;
+    }, _ => SelectedDevice != null && SelectedDevices.Count == 1);
+
     public ICollectionView DevicesView { get; }
 
     public ICollectionView PortsView { get; }

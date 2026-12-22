@@ -1,0 +1,101 @@
+<UserControl x:Class="NETworkManager.Views.NetworkDiagnosisView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:views="clr-namespace:NETworkManager.Views"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:NetworkDiagnosisViewModel}">
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
+        <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+    </UserControl.Resources>
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Bottom">
+            <TextBlock Text="{x:Static localization:Strings.QuickRepairs}" Style="{StaticResource HeaderTextBlock}" Margin="0,10,0,10" />
+            <WrapPanel>
+                <Button Command="{Binding FlushDnsCommand}" Style="{StaticResource ImageWithTextButton}" Margin="0,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Globe}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="{x:Static localization:Strings.LocalFix_FlushDns}" Style="{StaticResource ButtonWithImageTextBlock}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding ClearArpCacheCommand}" Style="{StaticResource ImageWithTextButton}" Margin="0,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Table}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="{x:Static localization:Strings.LocalFix_ClearArpCache}" Style="{StaticResource ButtonWithImageTextBlock}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding RenewAddressCommand}" Style="{StaticResource ImageWithTextButton}" Margin="0,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="{x:Static localization:Strings.LocalFix_RenewAddress}" Style="{StaticResource ButtonWithImageTextBlock}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding RestartAdapterCommand}" Style="{StaticResource ImageWithTextButton}" Margin="0,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EthernetPort}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="{x:Static localization:Strings.LocalFix_RestartAdapter}" Style="{StaticResource ButtonWithImageTextBlock}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding ResetNetworkCommand}" Style="{StaticResource ImageWithTextButton}" Margin="0,0,10,10">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RotateCcw}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="{x:Static localization:Strings.LocalFix_ResetNetwork}" Style="{StaticResource ButtonWithImageTextBlock}" />
+                    </StackPanel>
+                </Button>
+            </WrapPanel>
+            <icons:AdminNotice Text="{x:Static localization:Strings.RepairAdminMessage}" Command="{Binding RestartAsAdminCommand}"
+                               Visibility="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=IsAdmin, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static localization:Strings.DiagnosisIntroduction}" Style="{StaticResource DefaultTextBlock}" TextWrapping="Wrap" />
+            <Button Content="{x:Static localization:Strings.DiagnoseNow}" Command="{Binding DiagnoseCommand}" Style="{StaticResource HighlightedButton}"
+                    HorizontalAlignment="Left" Margin="0,10,0,0" />
+            <mah:MetroProgressBar IsIndeterminate="True" Style="{StaticResource DefaultMetroProgressBar}" Margin="0,10,0,0"
+                                  Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+            <icons:StatusMessageText Text="{Binding StatusMessage}" Level="{Binding StatusMessageLevel}" Margin="0,10,0,0">
+                <icons:StatusMessageText.Style>
+                    <Style TargetType="{x:Type icons:StatusMessageText}" BasedOn="{StaticResource DefaultStatusMessageText}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusMessage}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </icons:StatusMessageText.Style>
+            </icons:StatusMessageText>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <views:FindingsView />
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

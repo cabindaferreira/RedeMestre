@@ -40,6 +40,7 @@ public static class InventoryFile
 
             data.Devices ??= [];
             data.PatchPorts ??= [];
+            data.DeviceKeys ??= [];
 
             return data;
         }

@@ -72,7 +72,8 @@ using (var session = DeviceSession.ConnectSsh(args[0], port, args[2], password, 
     }
 }
 
-CheckError("wrong password", DeviceConfigError.LoginFailed, () => DeviceSession.ConnectSsh(args[0], port, args[2], "errada-123", null, null, default));
+// The default user of RouterOS has no password and accepts every one
+CheckError("wrong password", DeviceConfigError.LoginFailed, () => DeviceSession.ConnectSsh(args[0], port, expected == DevicePlatform.MikroTik ? "gestor" : args[2], "errada-123", null, null, default));
 CheckError("changed key", DeviceConfigError.HostKeyChanged, () => DeviceSession.ConnectSsh(args[0], port, args[2], password, null, "outra", default));
 
 return failed;

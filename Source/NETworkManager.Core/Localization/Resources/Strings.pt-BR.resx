@@ -5966,4 +5966,418 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="NewDevice" xml:space="preserve">
     <value>Equipamento novo</value>
   </data>
+  <data name="DeviceTaskId_SetHostname" xml:space="preserve">
+    <value>Definir o nome</value>
+  </data>
+  <data name="DeviceTaskId_SecureAccess" xml:space="preserve">
+    <value>Criar administrador e activar SSH</value>
+  </data>
+  <data name="DeviceTaskId_SetInterfaceAddress" xml:space="preserve">
+    <value>Definir o endereço IP de uma interface</value>
+  </data>
+  <data name="DeviceTaskId_DefaultGateway" xml:space="preserve">
+    <value>Definir o gateway padrão</value>
+  </data>
+  <data name="DeviceTaskId_StaticRoute" xml:space="preserve">
+    <value>Adicionar rota para outra rede</value>
+  </data>
+  <data name="DeviceTaskId_DhcpServer" xml:space="preserve">
+    <value>Atribuir endereços IP automaticamente (DHCP)</value>
+  </data>
+  <data name="DeviceTaskId_DnsServers" xml:space="preserve">
+    <value>Definir os servidores DNS</value>
+  </data>
+  <data name="DeviceTaskId_TimeServer" xml:space="preserve">
+    <value>Acertar data e hora automaticamente</value>
+  </data>
+  <data name="DeviceTaskId_Wifi" xml:space="preserve">
+    <value>Definir nome e palavra-passe do Wi-Fi</value>
+  </data>
+  <data name="DeviceTaskId_CreateVlan" xml:space="preserve">
+    <value>Criar uma VLAN</value>
+  </data>
+  <data name="DeviceTaskId_AccessPort" xml:space="preserve">
+    <value>Porta para computador, impressora ou telefone (VLAN)</value>
+  </data>
+  <data name="DeviceTaskId_TrunkPort" xml:space="preserve">
+    <value>Porta para outro switch ou ponto de acesso (trunk)</value>
+  </data>
+  <data name="DeviceTaskId_EnablePort" xml:space="preserve">
+    <value>Ligar uma porta</value>
+  </data>
+  <data name="DeviceTaskId_DisablePort" xml:space="preserve">
+    <value>Desligar uma porta</value>
+  </data>
+  <data name="DeviceTaskId_RestartPort" xml:space="preserve">
+    <value>Reiniciar / desbloquear uma porta</value>
+  </data>
+  <data name="DeviceTaskId_ClearArpCache" xml:space="preserve">
+    <value>Limpar a cache ARP</value>
+  </data>
+  <data name="DeviceTaskId_ClearMacTable" xml:space="preserve">
+    <value>Limpar a tabela de endereços MAC</value>
+  </data>
+  <data name="DeviceTaskId_ClearDnsCache" xml:space="preserve">
+    <value>Limpar a cache DNS</value>
+  </data>
+  <data name="DeviceTaskId_ClearDhcpConflicts" xml:space="preserve">
+    <value>Limpar os conflitos de DHCP</value>
+  </data>
+  <data name="DeviceTaskId_FreeDiskSpace" xml:space="preserve">
+    <value>Libertar espaço em disco (registos e pacotes antigos)</value>
+  </data>
+  <data name="DeviceTaskId_RestartFailedServices" xml:space="preserve">
+    <value>Reiniciar serviços parados</value>
+  </data>
+  <data name="DeviceTaskId_RestartDevice" xml:space="preserve">
+    <value>Reiniciar o equipamento</value>
+  </data>
+  <data name="DeviceTaskParameter_Hostname" xml:space="preserve">
+    <value>Nome (letras, números, -)</value>
+  </data>
+  <data name="DeviceTaskParameter_Interface" xml:space="preserve">
+    <value>Porta / interface</value>
+  </data>
+  <data name="DeviceTaskParameter_VlanId" xml:space="preserve">
+    <value>Número da VLAN (1-4094)</value>
+  </data>
+  <data name="DeviceTaskParameter_VlanName" xml:space="preserve">
+    <value>Nome da VLAN</value>
+  </data>
+  <data name="DeviceTaskParameter_VlanList" xml:space="preserve">
+    <value>VLANs (ex.: 10,20,30-35)</value>
+  </data>
+  <data name="DeviceTaskParameter_IPAddress" xml:space="preserve">
+    <value>Endereço IP</value>
+  </data>
+  <data name="DeviceTaskParameter_SubnetMask" xml:space="preserve">
+    <value>Máscara de rede</value>
+  </data>
+  <data name="DeviceTaskParameter_Network" xml:space="preserve">
+    <value>Rede (ex.: 192.168.20.0)</value>
+  </data>
+  <data name="DeviceTaskParameter_Gateway" xml:space="preserve">
+    <value>Gateway (endereço IP do router)</value>
+  </data>
+  <data name="DeviceTaskParameter_RangeStart" xml:space="preserve">
+    <value>Primeiro endereço a atribuir</value>
+  </data>
+  <data name="DeviceTaskParameter_RangeEnd" xml:space="preserve">
+    <value>Último endereço a atribuir</value>
+  </data>
+  <data name="DeviceTaskParameter_DnsServer" xml:space="preserve">
+    <value>Servidor DNS</value>
+  </data>
+  <data name="DeviceTaskParameter_SecondDnsServer" xml:space="preserve">
+    <value>Segundo servidor DNS (opcional)</value>
+  </data>
+  <data name="DeviceTaskParameter_TimeServer" xml:space="preserve">
+    <value>Servidor de hora</value>
+  </data>
+  <data name="DeviceTaskParameter_Ssid" xml:space="preserve">
+    <value>Nome do Wi-Fi</value>
+  </data>
+  <data name="DeviceTaskParameter_WifiPassword" xml:space="preserve">
+    <value>Palavra-passe do Wi-Fi (8 ou mais caracteres)</value>
+  </data>
+  <data name="DeviceTaskParameter_Username" xml:space="preserve">
+    <value>Novo utilizador</value>
+  </data>
+  <data name="DeviceTaskParameter_Password" xml:space="preserve">
+    <value>Nova palavra-passe (8 ou mais caracteres)</value>
+  </data>
+  <data name="DeviceProblem_PortErrorDisabled" xml:space="preserve">
+    <value>Porta bloqueada pelo switch</value>
+  </data>
+  <data name="DeviceProblemHelp_PortErrorDisabled" xml:space="preserve">
+    <value>O switch desligou a porta para proteger a rede, normalmente por causa de um loop ou de um equipamento não permitido. Verifique o que está ligado e depois desbloqueie a porta.</value>
+  </data>
+  <data name="DeviceProblem_PortErrors" xml:space="preserve">
+    <value>Cabo ou ficha com defeito</value>
+  </data>
+  <data name="DeviceProblemHelp_PortErrors" xml:space="preserve">
+    <value>Os dados chegam danificados a esta porta. Troque o cabo ou volte a cravar as fichas. Se continuar, experimente outra porta.</value>
+  </data>
+  <data name="DeviceProblem_HalfDuplex" xml:space="preserve">
+    <value>Ligação lenta (half duplex)</value>
+  </data>
+  <data name="DeviceProblemHelp_HalfDuplex" xml:space="preserve">
+    <value>A porta não consegue enviar e receber ao mesmo tempo. Ponha a velocidade e o duplex em automático nos dois lados, ou troque o cabo.</value>
+  </data>
+  <data name="DeviceProblem_DuplexMismatch" xml:space="preserve">
+    <value>Os dois lados da ligação estão configurados de forma diferente</value>
+  </data>
+  <data name="DeviceProblemHelp_DuplexMismatch" xml:space="preserve">
+    <value>Um lado usa full duplex e o outro half duplex, o que torna a ligação muito lenta. Ponha os dois lados em automático.</value>
+  </data>
+  <data name="DeviceProblem_NativeVlanMismatch" xml:space="preserve">
+    <value>VLAN diferente nos dois lados do trunk</value>
+  </data>
+  <data name="DeviceProblemHelp_NativeVlanMismatch" xml:space="preserve">
+    <value>A VLAN nativa desta porta não é a mesma do outro switch. Defina a mesma VLAN nativa nos dois switches.</value>
+  </data>
+  <data name="DeviceProblem_DuplicateIPAddress" xml:space="preserve">
+    <value>Conflito de endereço IP</value>
+  </data>
+  <data name="DeviceProblemHelp_DuplicateIPAddress" xml:space="preserve">
+    <value>Dois equipamentos usam o mesmo endereço IP. Dê outro endereço a um deles e depois limpe a cache ARP.</value>
+  </data>
+  <data name="DeviceProblem_NetworkLoop" xml:space="preserve">
+    <value>Loop na rede</value>
+  </data>
+  <data name="DeviceProblemHelp_NetworkLoop" xml:space="preserve">
+    <value>Os mesmos dados andam às voltas entre estas portas. Procure um cabo que liga duas portas da mesma rede (ou com as duas pontas no mesmo switch) e retire-o.</value>
+  </data>
+  <data name="DeviceProblem_DhcpConflicts" xml:space="preserve">
+    <value>O servidor DHCP encontrou endereços já em uso</value>
+  </data>
+  <data name="DeviceProblemHelp_DhcpConflicts" xml:space="preserve">
+    <value>Alguém usa endereços fixos dentro do intervalo do DHCP. Mude-os para fora do intervalo e depois limpe os conflitos.</value>
+  </data>
+  <data name="DeviceProblem_NoDefaultGateway" xml:space="preserve">
+    <value>Sem saída para a internet configurada</value>
+  </data>
+  <data name="DeviceProblemHelp_NoDefaultGateway" xml:space="preserve">
+    <value>O equipamento não conhece o router para as outras redes. Defina o gateway padrão.</value>
+  </data>
+  <data name="DeviceProblem_HighCpu" xml:space="preserve">
+    <value>Processador sobrecarregado</value>
+  </data>
+  <data name="DeviceProblemHelp_HighCpu" xml:space="preserve">
+    <value>Muitas vezes é causado por um loop, um ataque ou tráfego a mais. Resolva primeiro os outros problemas da lista e verifique de novo.</value>
+  </data>
+  <data name="DeviceProblem_LowMemory" xml:space="preserve">
+    <value>Memória quase cheia</value>
+  </data>
+  <data name="DeviceProblemHelp_LowMemory" xml:space="preserve">
+    <value>O equipamento pode ficar lento ou parar. Reiniciar liberta memória. Se acontecer muitas vezes, reduza os serviços ou aumente a memória.</value>
+  </data>
+  <data name="DeviceProblem_DiskFull" xml:space="preserve">
+    <value>Disco quase cheio</value>
+  </data>
+  <data name="DeviceProblemHelp_DiskFull" xml:space="preserve">
+    <value>Os serviços param quando o disco enche. Apague ficheiros antigos.</value>
+  </data>
+  <data name="DeviceProblem_ServiceFailed" xml:space="preserve">
+    <value>Serviço parou com erro</value>
+  </data>
+  <data name="DeviceProblemHelp_ServiceFailed" xml:space="preserve">
+    <value>Reinicie o serviço. Se voltar a parar, veja o registo dele.</value>
+  </data>
+  <data name="DeviceProblem_LoginAttempts" xml:space="preserve">
+    <value>Alguém está a tentar adivinhar a palavra-passe</value>
+  </data>
+  <data name="DeviceProblemHelp_LoginAttempts" xml:space="preserve">
+    <value>Houve muitas entradas falhadas. Use uma palavra-passe forte e permita a administração só a partir da sua rede.</value>
+  </data>
+  <data name="LocalProblem_NoAdapter" xml:space="preserve">
+    <value>Nenhuma placa de rede encontrada</value>
+  </data>
+  <data name="LocalProblemHelp_NoAdapter" xml:space="preserve">
+    <value>A placa está desactivada, avariada ou sem controlador. Verifique no Gestor de Dispositivos do Windows.</value>
+  </data>
+  <data name="LocalProblem_CableDisconnected" xml:space="preserve">
+    <value>Cabo desligado ou Wi-Fi sem ligação</value>
+  </data>
+  <data name="LocalProblemHelp_CableDisconnected" xml:space="preserve">
+    <value>Verifique o cabo nas duas pontas e se a luz da porta do switch acende. No Wi-Fi, volte a ligar à rede.</value>
+  </data>
+  <data name="LocalProblem_DuplicateIPAddress" xml:space="preserve">
+    <value>Outro equipamento usa o endereço IP deste computador</value>
+  </data>
+  <data name="LocalProblemHelp_DuplicateIPAddress" xml:space="preserve">
+    <value>Peça um endereço novo. Se o endereço for fixo, escolha um que ninguém use.</value>
+  </data>
+  <data name="LocalProblem_NoAddressFromDhcp" xml:space="preserve">
+    <value>Este computador não recebeu endereço IP</value>
+  </data>
+  <data name="LocalProblemHelp_NoAddressFromDhcp" xml:space="preserve">
+    <value>O router (DHCP) não respondeu. Peça o endereço de novo. Se outros computadores tiverem o mesmo problema, reinicie o router.</value>
+  </data>
+  <data name="LocalProblem_NoGateway" xml:space="preserve">
+    <value>Sem gateway configurado</value>
+  </data>
+  <data name="LocalProblemHelp_NoGateway" xml:space="preserve">
+    <value>Este computador só alcança a rede local. Se o endereço for fixo, indique o endereço do router como gateway.</value>
+  </data>
+  <data name="LocalProblem_GatewayConflict" xml:space="preserve">
+    <value>Dois equipamentos usam o endereço do router</value>
+  </data>
+  <data name="LocalProblemHelp_GatewayConflict" xml:space="preserve">
+    <value>Isto corta a internet a toda a gente. Procure o equipamento errado pelo endereço MAC na lista de equipamentos, mude o endereço dele e limpe a cache ARP.</value>
+  </data>
+  <data name="LocalProblem_GatewayNotReachable" xml:space="preserve">
+    <value>O router não responde</value>
+  </data>
+  <data name="LocalProblemHelp_GatewayNotReachable" xml:space="preserve">
+    <value>Verifique se o router está ligado e o cabo dele ao switch. Se os outros computadores funcionam, reinicie a placa de rede deste.</value>
+  </data>
+  <data name="LocalProblem_UnstableConnection" xml:space="preserve">
+    <value>Ligação instável ao router (pacotes perdidos)</value>
+  </data>
+  <data name="LocalProblemHelp_UnstableConnection" xml:space="preserve">
+    <value>No Wi-Fi, aproxime-se do ponto de acesso. No cabo, troque o cabo e procure um loop na rede.</value>
+  </data>
+  <data name="LocalProblem_NoInternet" xml:space="preserve">
+    <value>A rede funciona, mas o router não tem internet</value>
+  </data>
+  <data name="LocalProblemHelp_NoInternet" xml:space="preserve">
+    <value>O problema está entre o router e o fornecedor. Reinicie o router, verifique a linha e o saldo, e depois ligue ao fornecedor.</value>
+  </data>
+  <data name="LocalProblem_DnsNotWorking" xml:space="preserve">
+    <value>A internet funciona, mas os nomes não são encontrados (DNS)</value>
+  </data>
+  <data name="LocalProblemHelp_DnsNotWorking" xml:space="preserve">
+    <value>Limpe a cache DNS. Se continuar, use outro servidor DNS, por exemplo 1.1.1.1 ou 8.8.8.8.</value>
+  </data>
+  <data name="LocalProblem_DeviceIPAddressConflict" xml:space="preserve">
+    <value>Dois equipamentos do inventário usam o mesmo endereço IP</value>
+  </data>
+  <data name="LocalProblemHelp_DeviceIPAddressConflict" xml:space="preserve">
+    <value>Dê outro endereço a um deles, ou deixe o router atribuí-lo (DHCP).</value>
+  </data>
+  <data name="LocalFix_RenewAddress" xml:space="preserve">
+    <value>Pedir novo endereço IP</value>
+  </data>
+  <data name="LocalFix_RestartAdapter" xml:space="preserve">
+    <value>Reiniciar a placa de rede</value>
+  </data>
+  <data name="LocalFix_FlushDns" xml:space="preserve">
+    <value>Limpar a cache DNS</value>
+  </data>
+  <data name="LocalFix_ClearArpCache" xml:space="preserve">
+    <value>Limpar a cache ARP</value>
+  </data>
+  <data name="LocalFix_ResetNetwork" xml:space="preserve">
+    <value>Repor a rede do Windows</value>
+  </data>
+  <data name="DeviceConfigError_LoginFailed" xml:space="preserve">
+    <value>Utilizador ou palavra-passe errados.</value>
+  </data>
+  <data name="DeviceConfigError_EnableFailed" xml:space="preserve">
+    <value>Palavra-passe de enable errada.</value>
+  </data>
+  <data name="DeviceConfigError_HostKeyChanged" xml:space="preserve">
+    <value>A chave do equipamento mudou.</value>
+  </data>
+  <data name="DeviceConfigError_NotSupported" xml:space="preserve">
+    <value>Este equipamento ainda não é suportado.</value>
+  </data>
+  <data name="DeviceConfigError_NoAnswer" xml:space="preserve">
+    <value>O equipamento não responde.</value>
+  </data>
+  <data name="DeviceConfigError_CommandRejected" xml:space="preserve">
+    <value>O equipamento recusou um comando. Os seguintes não foram enviados.</value>
+  </data>
+  <data name="DeviceTaskGroup_Setup" xml:space="preserve">
+    <value>Configurar</value>
+  </data>
+  <data name="DeviceTaskGroup_Ports" xml:space="preserve">
+    <value>Portas e VLANs</value>
+  </data>
+  <data name="DeviceTaskGroup_Repair" xml:space="preserve">
+    <value>Reparar</value>
+  </data>
+  <data name="DiagnoseTab" xml:space="preserve">
+    <value>Diagnosticar</value>
+  </data>
+  <data name="DiagnoseNow" xml:space="preserve">
+    <value>Encontrar o problema</value>
+  </data>
+  <data name="ConfigureTab" xml:space="preserve">
+    <value>Configurar</value>
+  </data>
+  <data name="ConfigureDots" xml:space="preserve">
+    <value>Configurar...</value>
+  </data>
+  <data name="Solve" xml:space="preserve">
+    <value>Resolver</value>
+  </data>
+  <data name="NoProblemsFound" xml:space="preserve">
+    <value>Nenhum problema encontrado. A rede funciona.</value>
+  </data>
+  <data name="NoDeviceProblemsFound" xml:space="preserve">
+    <value>Nenhum problema encontrado no equipamento.</value>
+  </data>
+  <data name="ProblemsFoundMessage" xml:space="preserve">
+    <value>Problemas encontrados: {0}</value>
+  </data>
+  <data name="DiagnosisIntroduction" xml:space="preserve">
+    <value>Verifica cabo, endereço IP, conflitos, router, internet e DNS deste computador, e explica como resolver o problema. Funciona sem internet.</value>
+  </data>
+  <data name="Diagnosing" xml:space="preserve">
+    <value>A verificar a rede...</value>
+  </data>
+  <data name="QuickRepairs" xml:space="preserve">
+    <value>Reparações rápidas</value>
+  </data>
+  <data name="RepairDoneMessage" xml:space="preserve">
+    <value>Feito: {0}</value>
+  </data>
+  <data name="RestartWindowsMessage" xml:space="preserve">
+    <value>Reinicie o Windows para concluir a reparação.</value>
+  </data>
+  <data name="ResetNetworkMessage" xml:space="preserve">
+    <value>Todas as definições de rede do Windows são repostas, também os endereços IP fixos. Depois é preciso reiniciar o Windows.</value>
+  </data>
+  <data name="RepairAdminMessage" xml:space="preserve">
+    <value>As reparações precisam de direitos de administrador.</value>
+  </data>
+  <data name="ConsoleCable" xml:space="preserve">
+    <value>Cabo de consola</value>
+  </data>
+  <data name="NetworkSsh" xml:space="preserve">
+    <value>Rede (SSH)</value>
+  </data>
+  <data name="EnablePassword" xml:space="preserve">
+    <value>Palavra-passe de enable (opcional)</value>
+  </data>
+  <data name="ConnectingToDevice" xml:space="preserve">
+    <value>A ligar e a reconhecer o equipamento...</value>
+  </data>
+  <data name="CommandsToSend" xml:space="preserve">
+    <value>O que vai ser enviado ao equipamento</value>
+  </data>
+  <data name="ApplyToDevice" xml:space="preserve">
+    <value>Aplicar no equipamento</value>
+  </data>
+  <data name="DiagnoseDevice" xml:space="preserve">
+    <value>Diagnosticar o equipamento</value>
+  </data>
+  <data name="SaveConfigurationCopy" xml:space="preserve">
+    <value>Guardar cópia da configuração</value>
+  </data>
+  <data name="ConfigurationSavedMessage" xml:space="preserve">
+    <value>Cópia da configuração: {0}</value>
+  </data>
+  <data name="TaskDoneMessage" xml:space="preserve">
+    <value>Feito e guardado no equipamento: {0}</value>
+  </data>
+  <data name="Applying" xml:space="preserve">
+    <value>A trabalhar no equipamento...</value>
+  </data>
+  <data name="MayInterruptMessage" xml:space="preserve">
+    <value>Isto pode interromper por momentos a ligação do equipamento ou dos seus utilizadores. Se os valores estiverem errados, poderá só conseguir entrar com o cabo de consola.</value>
+  </data>
+  <data name="HostKeyChangedMessage" xml:space="preserve">
+    <value>A chave de "{0}" não é a conhecida. É normal depois de repor ou trocar o equipamento. Caso contrário, alguém pode estar a escutar a ligação. Confiar na chave nova?</value>
+  </data>
+  <data name="TrustNewKey" xml:space="preserve">
+    <value>Confiar na chave nova</value>
+  </data>
+  <data name="ConfigureIntroduction" xml:space="preserve">
+    <value>Ligue-se a um router, switch, ponto de acesso ou servidor. O RedeMestre reconhece a marca e mostra o que pode fazer, sem escrever comandos. Suportados: Cisco IOS, MikroTik, Huawei, switches HPE/Aruba e Linux.</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>Verifique este valor</value>
+  </data>
+  <data name="Library_SSHNET_Description" xml:space="preserve">
+    <value>Biblioteca SSH para .NET</value>
+  </data>
+  <data name="Library_BouncyCastle_Description" xml:space="preserve">
+    <value>Biblioteca de criptografia, usada pelo SSH.NET</value>
+  </data>
+  <data name="Library_SystemIOPorts_Description" xml:space="preserve">
+    <value>Acesso a portas série para .NET</value>
+  </data>
 </root>

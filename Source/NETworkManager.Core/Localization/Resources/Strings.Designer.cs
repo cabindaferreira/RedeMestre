@@ -1420,6 +1420,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Working on the device....
+        /// </summary>
+        public static string Applying {
+            get {
+                return ResourceManager.GetString("Applying", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Apply the profile to the selected network interface &quot;{0}&quot; instead?.
         /// </summary>
         public static string ApplyProfileToSelectedNetworkInterfaceXInstead {
@@ -1434,6 +1443,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ApplyThemeToPowerShellConsole {
             get {
                 return ResourceManager.GetString("ApplyThemeToPowerShellConsole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply to the device.
+        /// </summary>
+        public static string ApplyToDevice {
+            get {
+                return ResourceManager.GetString("ApplyToDevice", resourceCulture);
             }
         }
         
@@ -2366,6 +2384,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to What will be sent to the device.
+        /// </summary>
+        public static string CommandsToSend {
+            get {
+                return ResourceManager.GetString("CommandsToSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The command &quot;{0}&quot; does not accept arguments!.
         /// </summary>
         public static string CommandXDoesNotAcceptArguments {
@@ -2438,11 +2465,47 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy of the configuration: {0}.
+        /// </summary>
+        public static string ConfigurationSavedMessage {
+            get {
+                return ResourceManager.GetString("ConfigurationSavedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Configure.
         /// </summary>
         public static string Configure {
             get {
                 return ResourceManager.GetString("Configure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configure....
+        /// </summary>
+        public static string ConfigureDots {
+            get {
+                return ResourceManager.GetString("ConfigureDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect to a router, switch, access point or server. RedeMestre recognizes the brand and shows what it can do, no commands needed. Supported: Cisco IOS, MikroTik, Huawei, HPE/Aruba switches and Linux..
+        /// </summary>
+        public static string ConfigureIntroduction {
+            get {
+                return ResourceManager.GetString("ConfigureIntroduction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configure.
+        /// </summary>
+        public static string ConfigureTab {
+            get {
+                return ResourceManager.GetString("ConfigureTab", resourceCulture);
             }
         }
         
@@ -2569,6 +2632,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ConnectingDots {
             get {
                 return ResourceManager.GetString("ConnectingDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connecting and recognizing the device....
+        /// </summary>
+        public static string ConnectingToDevice {
+            get {
+                return ResourceManager.GetString("ConnectingToDevice", resourceCulture);
             }
         }
         
@@ -2794,6 +2866,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ConnectToXXX {
             get {
                 return ResourceManager.GetString("ConnectToXXX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Console cable.
+        /// </summary>
+        public static string ConsoleCable {
+            get {
+                return ResourceManager.GetString("ConsoleCable", resourceCulture);
             }
         }
         
@@ -3829,11 +3910,317 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The device rejected a command. The following ones were not sent..
+        /// </summary>
+        public static string DeviceConfigError_CommandRejected {
+            get {
+                return ResourceManager.GetString("DeviceConfigError_CommandRejected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrong enable password..
+        /// </summary>
+        public static string DeviceConfigError_EnableFailed {
+            get {
+                return ResourceManager.GetString("DeviceConfigError_EnableFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key of the device has changed..
+        /// </summary>
+        public static string DeviceConfigError_HostKeyChanged {
+            get {
+                return ResourceManager.GetString("DeviceConfigError_HostKeyChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrong username or password..
+        /// </summary>
+        public static string DeviceConfigError_LoginFailed {
+            get {
+                return ResourceManager.GetString("DeviceConfigError_LoginFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The device does not answer..
+        /// </summary>
+        public static string DeviceConfigError_NoAnswer {
+            get {
+                return ResourceManager.GetString("DeviceConfigError_NoAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This device is not supported yet..
+        /// </summary>
+        public static string DeviceConfigError_NotSupported {
+            get {
+                return ResourceManager.GetString("DeviceConfigError_NotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Device description.
         /// </summary>
         public static string DeviceDescription {
             get {
                 return ResourceManager.GetString("DeviceDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The DHCP server found addresses already in use.
+        /// </summary>
+        public static string DeviceProblem_DhcpConflicts {
+            get {
+                return ResourceManager.GetString("DeviceProblem_DhcpConflicts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disk almost full.
+        /// </summary>
+        public static string DeviceProblem_DiskFull {
+            get {
+                return ResourceManager.GetString("DeviceProblem_DiskFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Both sides of the connection are set differently.
+        /// </summary>
+        public static string DeviceProblem_DuplexMismatch {
+            get {
+                return ResourceManager.GetString("DeviceProblem_DuplexMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IP address conflict.
+        /// </summary>
+        public static string DeviceProblem_DuplicateIPAddress {
+            get {
+                return ResourceManager.GetString("DeviceProblem_DuplicateIPAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slow connection (half duplex).
+        /// </summary>
+        public static string DeviceProblem_HalfDuplex {
+            get {
+                return ResourceManager.GetString("DeviceProblem_HalfDuplex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processor overloaded.
+        /// </summary>
+        public static string DeviceProblem_HighCpu {
+            get {
+                return ResourceManager.GetString("DeviceProblem_HighCpu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Somebody tries to guess the password.
+        /// </summary>
+        public static string DeviceProblem_LoginAttempts {
+            get {
+                return ResourceManager.GetString("DeviceProblem_LoginAttempts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Memory almost full.
+        /// </summary>
+        public static string DeviceProblem_LowMemory {
+            get {
+                return ResourceManager.GetString("DeviceProblem_LowMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Different VLAN on both sides of the trunk.
+        /// </summary>
+        public static string DeviceProblem_NativeVlanMismatch {
+            get {
+                return ResourceManager.GetString("DeviceProblem_NativeVlanMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loop in the network.
+        /// </summary>
+        public static string DeviceProblem_NetworkLoop {
+            get {
+                return ResourceManager.GetString("DeviceProblem_NetworkLoop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No way to the internet configured.
+        /// </summary>
+        public static string DeviceProblem_NoDefaultGateway {
+            get {
+                return ResourceManager.GetString("DeviceProblem_NoDefaultGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port blocked by the switch.
+        /// </summary>
+        public static string DeviceProblem_PortErrorDisabled {
+            get {
+                return ResourceManager.GetString("DeviceProblem_PortErrorDisabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damaged cable or connector.
+        /// </summary>
+        public static string DeviceProblem_PortErrors {
+            get {
+                return ResourceManager.GetString("DeviceProblem_PortErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Service stopped with an error.
+        /// </summary>
+        public static string DeviceProblem_ServiceFailed {
+            get {
+                return ResourceManager.GetString("DeviceProblem_ServiceFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Somebody uses fixed addresses from the DHCP range. Move them outside of the range, then clear the conflicts..
+        /// </summary>
+        public static string DeviceProblemHelp_DhcpConflicts {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_DhcpConflicts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Services stop when the disk is full. Delete old files..
+        /// </summary>
+        public static string DeviceProblemHelp_DiskFull {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_DiskFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One side uses full duplex and the other half duplex, this makes the connection very slow. Set both sides to automatic..
+        /// </summary>
+        public static string DeviceProblemHelp_DuplexMismatch {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_DuplexMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two devices use the same IP address. Give one of them another address, then clear the ARP cache..
+        /// </summary>
+        public static string DeviceProblemHelp_DuplicateIPAddress {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_DuplicateIPAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The port cannot send and receive at the same time. Set speed and duplex to automatic on both sides, or replace the cable..
+        /// </summary>
+        public static string DeviceProblemHelp_HalfDuplex {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_HalfDuplex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Often caused by a loop, an attack or too much traffic. Solve the other problems of the list first, then check again..
+        /// </summary>
+        public static string DeviceProblemHelp_HighCpu {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_HighCpu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Many logins failed. Use a strong password and allow the administration only from your own network..
+        /// </summary>
+        public static string DeviceProblemHelp_LoginAttempts {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_LoginAttempts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The device can become slow or stop. A restart frees memory. If it happens often, reduce the services or add memory..
+        /// </summary>
+        public static string DeviceProblemHelp_LowMemory {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_LowMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The native VLAN of this port is not the one of the other switch. Set the same native VLAN on both switches..
+        /// </summary>
+        public static string DeviceProblemHelp_NativeVlanMismatch {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_NativeVlanMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The same data circulates between these ports. Look for a cable that connects two ports of the same network (or both ends in the same switch) and unplug it..
+        /// </summary>
+        public static string DeviceProblemHelp_NetworkLoop {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_NetworkLoop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The device does not know the router for other networks. Set the default gateway..
+        /// </summary>
+        public static string DeviceProblemHelp_NoDefaultGateway {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_NoDefaultGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The switch switched the port off to protect the network, usually because of a loop or a device that is not allowed. Check what is connected, then unlock the port..
+        /// </summary>
+        public static string DeviceProblemHelp_PortErrorDisabled {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_PortErrorDisabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data arrives damaged at this port. Replace the cable or crimp the connectors again. If it continues, try another port..
+        /// </summary>
+        public static string DeviceProblemHelp_PortErrors {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_PortErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart the service. If it stops again, look at its log..
+        /// </summary>
+        public static string DeviceProblemHelp_ServiceFailed {
+            get {
+                return ResourceManager.GetString("DeviceProblemHelp_ServiceFailed", resourceCulture);
             }
         }
         
@@ -3870,6 +4257,393 @@ namespace NETworkManager.Localization.Resources {
         public static string DeviceStatus_Online {
             get {
                 return ResourceManager.GetString("DeviceStatus_Online", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ports and VLANs.
+        /// </summary>
+        public static string DeviceTaskGroup_Ports {
+            get {
+                return ResourceManager.GetString("DeviceTaskGroup_Ports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repair.
+        /// </summary>
+        public static string DeviceTaskGroup_Repair {
+            get {
+                return ResourceManager.GetString("DeviceTaskGroup_Repair", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set up.
+        /// </summary>
+        public static string DeviceTaskGroup_Setup {
+            get {
+                return ResourceManager.GetString("DeviceTaskGroup_Setup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port for a computer, printer or phone (VLAN).
+        /// </summary>
+        public static string DeviceTaskId_AccessPort {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_AccessPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the ARP cache.
+        /// </summary>
+        public static string DeviceTaskId_ClearArpCache {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_ClearArpCache", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the DHCP conflicts.
+        /// </summary>
+        public static string DeviceTaskId_ClearDhcpConflicts {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_ClearDhcpConflicts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the DNS cache.
+        /// </summary>
+        public static string DeviceTaskId_ClearDnsCache {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_ClearDnsCache", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the MAC address table.
+        /// </summary>
+        public static string DeviceTaskId_ClearMacTable {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_ClearMacTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create a VLAN.
+        /// </summary>
+        public static string DeviceTaskId_CreateVlan {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_CreateVlan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the default gateway.
+        /// </summary>
+        public static string DeviceTaskId_DefaultGateway {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_DefaultGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assign IP addresses automatically (DHCP).
+        /// </summary>
+        public static string DeviceTaskId_DhcpServer {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_DhcpServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch off a port.
+        /// </summary>
+        public static string DeviceTaskId_DisablePort {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_DisablePort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the DNS servers.
+        /// </summary>
+        public static string DeviceTaskId_DnsServers {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_DnsServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch on a port.
+        /// </summary>
+        public static string DeviceTaskId_EnablePort {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_EnablePort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Free disk space (old logs and packages).
+        /// </summary>
+        public static string DeviceTaskId_FreeDiskSpace {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_FreeDiskSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart the device.
+        /// </summary>
+        public static string DeviceTaskId_RestartDevice {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_RestartDevice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart stopped services.
+        /// </summary>
+        public static string DeviceTaskId_RestartFailedServices {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_RestartFailedServices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart a port / unlock a blocked port.
+        /// </summary>
+        public static string DeviceTaskId_RestartPort {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_RestartPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create administrator and activate SSH.
+        /// </summary>
+        public static string DeviceTaskId_SecureAccess {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_SecureAccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the name.
+        /// </summary>
+        public static string DeviceTaskId_SetHostname {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_SetHostname", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the IP address of an interface.
+        /// </summary>
+        public static string DeviceTaskId_SetInterfaceAddress {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_SetInterfaceAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a route to another network.
+        /// </summary>
+        public static string DeviceTaskId_StaticRoute {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_StaticRoute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set date and time automatically.
+        /// </summary>
+        public static string DeviceTaskId_TimeServer {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_TimeServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port to another switch or access point (trunk).
+        /// </summary>
+        public static string DeviceTaskId_TrunkPort {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_TrunkPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set name and password of the Wi-Fi.
+        /// </summary>
+        public static string DeviceTaskId_Wifi {
+            get {
+                return ResourceManager.GetString("DeviceTaskId_Wifi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DNS server.
+        /// </summary>
+        public static string DeviceTaskParameter_DnsServer {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_DnsServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gateway (IP address of the router).
+        /// </summary>
+        public static string DeviceTaskParameter_Gateway {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_Gateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name (letters, digits, -).
+        /// </summary>
+        public static string DeviceTaskParameter_Hostname {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_Hostname", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port / interface.
+        /// </summary>
+        public static string DeviceTaskParameter_Interface {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_Interface", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IP address.
+        /// </summary>
+        public static string DeviceTaskParameter_IPAddress {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_IPAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network (e.g. 192.168.20.0).
+        /// </summary>
+        public static string DeviceTaskParameter_Network {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_Network", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New password (8 characters or more).
+        /// </summary>
+        public static string DeviceTaskParameter_Password {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last address to assign.
+        /// </summary>
+        public static string DeviceTaskParameter_RangeEnd {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_RangeEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First address to assign.
+        /// </summary>
+        public static string DeviceTaskParameter_RangeStart {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_RangeStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Second DNS server (optional).
+        /// </summary>
+        public static string DeviceTaskParameter_SecondDnsServer {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_SecondDnsServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wi-Fi name.
+        /// </summary>
+        public static string DeviceTaskParameter_Ssid {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_Ssid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Subnet mask.
+        /// </summary>
+        public static string DeviceTaskParameter_SubnetMask {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_SubnetMask", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time server.
+        /// </summary>
+        public static string DeviceTaskParameter_TimeServer {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_TimeServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New username.
+        /// </summary>
+        public static string DeviceTaskParameter_Username {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_Username", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VLAN number (1-4094).
+        /// </summary>
+        public static string DeviceTaskParameter_VlanId {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_VlanId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VLANs (e.g. 10,20,30-35).
+        /// </summary>
+        public static string DeviceTaskParameter_VlanList {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_VlanList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VLAN name.
+        /// </summary>
+        public static string DeviceTaskParameter_VlanName {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_VlanName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wi-Fi password (8 characters or more).
+        /// </summary>
+        public static string DeviceTaskParameter_WifiPassword {
+            get {
+                return ResourceManager.GetString("DeviceTaskParameter_WifiPassword", resourceCulture);
             }
         }
         
@@ -4005,6 +4779,51 @@ namespace NETworkManager.Localization.Resources {
         public static string DHCPServer {
             get {
                 return ResourceManager.GetString("DHCPServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diagnose the device.
+        /// </summary>
+        public static string DiagnoseDevice {
+            get {
+                return ResourceManager.GetString("DiagnoseDevice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find the problem.
+        /// </summary>
+        public static string DiagnoseNow {
+            get {
+                return ResourceManager.GetString("DiagnoseNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diagnose.
+        /// </summary>
+        public static string DiagnoseTab {
+            get {
+                return ResourceManager.GetString("DiagnoseTab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking the network....
+        /// </summary>
+        public static string Diagnosing {
+            get {
+                return ResourceManager.GetString("Diagnosing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checks cable, IP address, conflicts, router, internet and DNS of this computer, and explains how to solve the problem. Works without internet..
+        /// </summary>
+        public static string DiagnosisIntroduction {
+            get {
+                return ResourceManager.GetString("DiagnosisIntroduction", resourceCulture);
             }
         }
         
@@ -4640,6 +5459,15 @@ namespace NETworkManager.Localization.Resources {
         public static string EnableLog {
             get {
                 return ResourceManager.GetString("EnableLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable password (optional).
+        /// </summary>
+        public static string EnablePassword {
+            get {
+                return ResourceManager.GetString("EnablePassword", resourceCulture);
             }
         }
         
@@ -7190,6 +8018,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The key of "{0}" is not the known one. This is normal after a reset or replacement of the device. Otherwise somebody may be reading along. Trust the new key?.
+        /// </summary>
+        public static string HostKeyChangedMessage {
+            get {
+                return ResourceManager.GetString("HostKeyChangedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hostname.
         /// </summary>
         public static string Hostname {
@@ -7681,6 +8518,15 @@ namespace NETworkManager.Localization.Resources {
         public static string IntervalInSeconds {
             get {
                 return ResourceManager.GetString("IntervalInSeconds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check this value.
+        /// </summary>
+        public static string InvalidValue {
+            get {
+                return ResourceManager.GetString("InvalidValue", resourceCulture);
             }
         }
         
@@ -8308,6 +9154,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cryptography library, used by SSH.NET.
+        /// </summary>
+        public static string Library_BouncyCastle_Description {
+            get {
+                return ResourceManager.GetString("Library_BouncyCastle_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Shared Controlz for WPF and ... more.
         /// </summary>
         public static string Library_ControlzEx_Description {
@@ -8448,6 +9303,24 @@ namespace NETworkManager.Localization.Resources {
         public static string Library_SharpSNMP_Description {
             get {
                 return ResourceManager.GetString("Library_SharpSNMP_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SSH library for .NET.
+        /// </summary>
+        public static string Library_SSHNET_Description {
+            get {
+                return ResourceManager.GetString("Library_SSHNET_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Access to serial ports for .NET.
+        /// </summary>
+        public static string Library_SystemIOPorts_Description {
+            get {
+                return ResourceManager.GetString("Library_SystemIOPorts_Description", resourceCulture);
             }
         }
         
@@ -8695,6 +9568,51 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clear the ARP cache.
+        /// </summary>
+        public static string LocalFix_ClearArpCache {
+            get {
+                return ResourceManager.GetString("LocalFix_ClearArpCache", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the DNS cache.
+        /// </summary>
+        public static string LocalFix_FlushDns {
+            get {
+                return ResourceManager.GetString("LocalFix_FlushDns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Request a new IP address.
+        /// </summary>
+        public static string LocalFix_RenewAddress {
+            get {
+                return ResourceManager.GetString("LocalFix_RenewAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset the network of Windows.
+        /// </summary>
+        public static string LocalFix_ResetNetwork {
+            get {
+                return ResourceManager.GetString("LocalFix_ResetNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart the network adapter.
+        /// </summary>
+        public static string LocalFix_RestartAdapter {
+            get {
+                return ResourceManager.GetString("LocalFix_RestartAdapter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Local interface.
         /// </summary>
         public static string LocalInterface {
@@ -8727,6 +9645,204 @@ namespace NETworkManager.Localization.Resources {
         public static string LocalPorts {
             get {
                 return ResourceManager.GetString("LocalPorts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cable not connected or Wi-Fi off.
+        /// </summary>
+        public static string LocalProblem_CableDisconnected {
+            get {
+                return ResourceManager.GetString("LocalProblem_CableDisconnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two devices of the inventory use the same IP address.
+        /// </summary>
+        public static string LocalProblem_DeviceIPAddressConflict {
+            get {
+                return ResourceManager.GetString("LocalProblem_DeviceIPAddressConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Internet works, but names are not found (DNS).
+        /// </summary>
+        public static string LocalProblem_DnsNotWorking {
+            get {
+                return ResourceManager.GetString("LocalProblem_DnsNotWorking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another device uses the IP address of this computer.
+        /// </summary>
+        public static string LocalProblem_DuplicateIPAddress {
+            get {
+                return ResourceManager.GetString("LocalProblem_DuplicateIPAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two devices use the address of the router.
+        /// </summary>
+        public static string LocalProblem_GatewayConflict {
+            get {
+                return ResourceManager.GetString("LocalProblem_GatewayConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The router does not answer.
+        /// </summary>
+        public static string LocalProblem_GatewayNotReachable {
+            get {
+                return ResourceManager.GetString("LocalProblem_GatewayNotReachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No network adapter found.
+        /// </summary>
+        public static string LocalProblem_NoAdapter {
+            get {
+                return ResourceManager.GetString("LocalProblem_NoAdapter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This computer got no IP address.
+        /// </summary>
+        public static string LocalProblem_NoAddressFromDhcp {
+            get {
+                return ResourceManager.GetString("LocalProblem_NoAddressFromDhcp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No gateway configured.
+        /// </summary>
+        public static string LocalProblem_NoGateway {
+            get {
+                return ResourceManager.GetString("LocalProblem_NoGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The network works, but the router has no internet.
+        /// </summary>
+        public static string LocalProblem_NoInternet {
+            get {
+                return ResourceManager.GetString("LocalProblem_NoInternet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unstable connection to the router (lost packets).
+        /// </summary>
+        public static string LocalProblem_UnstableConnection {
+            get {
+                return ResourceManager.GetString("LocalProblem_UnstableConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check the cable on both ends and that the port of the switch is lit. On Wi-Fi, connect to the network again..
+        /// </summary>
+        public static string LocalProblemHelp_CableDisconnected {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_CableDisconnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give one of them another address, or let the router assign it (DHCP)..
+        /// </summary>
+        public static string LocalProblemHelp_DeviceIPAddressConflict {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_DeviceIPAddressConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the DNS cache. If it continues, use another DNS server, e.g. 1.1.1.1 or 8.8.8.8..
+        /// </summary>
+        public static string LocalProblemHelp_DnsNotWorking {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_DnsNotWorking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Request a new address. With a fixed address, choose one that nobody uses..
+        /// </summary>
+        public static string LocalProblemHelp_DuplicateIPAddress {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_DuplicateIPAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This interrupts the internet for everybody. Find the wrong device by its MAC address in the list of devices, change its address and clear the ARP cache..
+        /// </summary>
+        public static string LocalProblemHelp_GatewayConflict {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_GatewayConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check that the router is switched on and its cable to the switch. If other computers work, restart the network adapter of this one..
+        /// </summary>
+        public static string LocalProblemHelp_GatewayNotReachable {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_GatewayNotReachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The adapter is disabled, defective or its driver is missing. Check it in the Device Manager of Windows..
+        /// </summary>
+        public static string LocalProblemHelp_NoAdapter {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_NoAdapter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The router (DHCP) did not answer. Request the address again. If other computers have the same problem, restart the router..
+        /// </summary>
+        public static string LocalProblemHelp_NoAddressFromDhcp {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_NoAddressFromDhcp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This computer reaches the local network only. With a fixed address, enter the address of the router as gateway..
+        /// </summary>
+        public static string LocalProblemHelp_NoGateway {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_NoGateway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The problem is between the router and the provider. Restart the router, check the line and the balance, then call the provider..
+        /// </summary>
+        public static string LocalProblemHelp_NoInternet {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_NoInternet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On Wi-Fi, go closer to the access point. On cable, replace the cable and look for a loop in the network..
+        /// </summary>
+        public static string LocalProblemHelp_UnstableConnection {
+            get {
+                return ResourceManager.GetString("LocalProblemHelp_UnstableConnection", resourceCulture);
             }
         }
         
@@ -9006,6 +10122,15 @@ namespace NETworkManager.Localization.Resources {
         public static string MaxWindowsThreads {
             get {
                 return ResourceManager.GetString("MaxWindowsThreads", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This can interrupt the connection of the device or of its users for a moment. If the values are wrong, you may only reach it with the console cable..
+        /// </summary>
+        public static string MayInterruptMessage {
+            get {
+                return ResourceManager.GetString("MayInterruptMessage", resourceCulture);
             }
         }
         
@@ -9847,6 +10972,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Network (SSH).
+        /// </summary>
+        public static string NetworkSsh {
+            get {
+                return ResourceManager.GetString("NetworkSsh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Network Status.
         /// </summary>
         public static string NetworkStatus {
@@ -9991,6 +11125,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No problem found on the device..
+        /// </summary>
+        public static string NoDeviceProblemsFound {
+            get {
+                return ResourceManager.GetString("NoDeviceProblemsFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No devices yet. Enter an IP range and start a scan..
         /// </summary>
         public static string NoDevicesMessage {
@@ -10068,6 +11211,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NoPortsFoundCheckYourInput {
             get {
                 return ResourceManager.GetString("NoPortsFoundCheckYourInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No problem found. The network works..
+        /// </summary>
+        public static string NoProblemsFound {
+            get {
+                return ResourceManager.GetString("NoProblemsFound", resourceCulture);
             }
         }
         
@@ -11281,6 +12433,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Problems found: {0}.
+        /// </summary>
+        public static string ProblemsFoundMessage {
+            get {
+                return ResourceManager.GetString("ProblemsFoundMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Process ID.
         /// </summary>
         public static string ProcessID {
@@ -11593,6 +12754,15 @@ namespace NETworkManager.Localization.Resources {
         public static string QueryClass {
             get {
                 return ResourceManager.GetString("QueryClass", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quick repairs.
+        /// </summary>
+        public static string QuickRepairs {
+            get {
+                return ResourceManager.GetString("QuickRepairs", resourceCulture);
             }
         }
         
@@ -13145,6 +14315,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Repairs need administrator rights..
+        /// </summary>
+        public static string RepairAdminMessage {
+            get {
+                return ResourceManager.GetString("RepairAdminMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Done: {0}.
+        /// </summary>
+        public static string RepairDoneMessage {
+            get {
+                return ResourceManager.GetString("RepairDoneMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Repeat.
         /// </summary>
         public static string Repeat {
@@ -13213,6 +14401,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Reset {
             get {
                 return ResourceManager.GetString("Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All network settings of Windows are reset, also fixed IP addresses. Windows must be restarted afterwards..
+        /// </summary>
+        public static string ResetNetworkMessage {
+            get {
+                return ResourceManager.GetString("ResetNetworkMessage", resourceCulture);
             }
         }
         
@@ -13384,6 +14581,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RestartSession {
             get {
                 return ResourceManager.GetString("RestartSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart Windows to complete the repair..
+        /// </summary>
+        public static string RestartWindowsMessage {
+            get {
+                return ResourceManager.GetString("RestartWindowsMessage", resourceCulture);
             }
         }
         
@@ -13995,6 +15201,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Save {
             get {
                 return ResourceManager.GetString("Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save a copy of the configuration.
+        /// </summary>
+        public static string SaveConfigurationCopy {
+            get {
+                return ResourceManager.GetString("SaveConfigurationCopy", resourceCulture);
             }
         }
         
@@ -15158,6 +16373,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Solve.
+        /// </summary>
+        public static string Solve {
+            get {
+                return ResourceManager.GetString("Solve", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Source.
         /// </summary>
         public static string Source {
@@ -15551,6 +16775,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Targets {
             get {
                 return ResourceManager.GetString("Targets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Done and saved on the device: {0}.
+        /// </summary>
+        public static string TaskDoneMessage {
+            get {
+                return ResourceManager.GetString("TaskDoneMessage", resourceCulture);
             }
         }
         
@@ -16208,6 +17441,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Tray {
             get {
                 return ResourceManager.GetString("Tray", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trust the new key.
+        /// </summary>
+        public static string TrustNewKey {
+            get {
+                return ResourceManager.GetString("TrustNewKey", resourceCulture);
             }
         }
         

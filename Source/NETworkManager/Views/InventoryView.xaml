@@ -9,6 +9,7 @@
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:views="clr-namespace:NETworkManager.Views"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:InventoryViewModel}">
@@ -20,7 +21,7 @@
         <converters:DeviceStatusToStatusLevelConverter x:Key="DeviceStatusToStatusLevelConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
     </UserControl.Resources>
-    <TabControl Style="{StaticResource DefaultTabControl}">
+    <TabControl Style="{StaticResource DefaultTabControl}" SelectedIndex="{Binding SelectedTabIndex}">
         <TabItem Header="{x:Static localization:Strings.Devices}">
             <Grid Margin="10">
                 <Grid.RowDefinitions>
@@ -98,6 +99,15 @@
                         <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
                             <internalControls:OpenInMenuItem Source="Inventory" Target="{Binding SelectedDevice.OpenInTarget}" />
                             <Separator />
+                            <MenuItem Header="{x:Static localization:Strings.ConfigureDots}" Command="{Binding ConfigureDeviceCommand}">
+                                <MenuItem.Icon>
+                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=SlidersHorizontal}" />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                </MenuItem.Icon>
+                            </MenuItem>
                             <MenuItem Header="{x:Static localization:Strings.MarkAsAuthorized}" Command="{Binding AuthorizeCommand}">
                                 <MenuItem.Icon>
                                     <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
@@ -301,6 +311,12 @@
                     </StackPanel>
                 </DockPanel>
             </Grid>
+        </TabItem>
+        <TabItem Header="{x:Static localization:Strings.DiagnoseTab}">
+            <views:NetworkDiagnosisView DataContext="{Binding Diagnosis}" />
+        </TabItem>
+        <TabItem Header="{x:Static localization:Strings.ConfigureTab}">
+            <views:DeviceConfigurationView DataContext="{Binding Configuration}" />
         </TabItem>
         <TabItem Header="{x:Static localization:Strings.PatchPanels}">
             <Grid Margin="10">

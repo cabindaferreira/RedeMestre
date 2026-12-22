@@ -51,6 +51,7 @@ public sealed class InventoryService : PropertyChangedBase
 
             data.Devices.ForEach(Devices.Add);
             data.PatchPorts.ForEach(PatchPorts.Add);
+            DeviceKeys = data.DeviceKeys;
 
             if (damagedFilePath != null)
                 SetMessage(string.Format(Strings.InventoryDamagedMessage, damagedFilePath), StatusLevel.Warning);
@@ -76,6 +77,16 @@ public sealed class InventoryService : PropertyChangedBase
     public ObservableCollection<DeviceInfo> Devices { get; } = [];
 
     public ObservableCollection<PatchPortInfo> PatchPorts { get; } = [];
+
+    /// <summary>
+    ///     Known SSH keys of the configured devices.
+    /// </summary>
+    public Dictionary<string, string> DeviceKeys { get; } = [];
+
+    /// <summary>
+    ///     Folder for the copies of the device configurations.
+    /// </summary>
+    public static string BackupFolder => Path.Combine(SettingsManager.GetSettingsFolderLocation(), "DeviceBackups");
 
     /// <summary>
     ///     Raised when the devices were changed by a scan.
@@ -160,7 +171,7 @@ public sealed class InventoryService : PropertyChangedBase
 
         try
         {
-            InventoryFile.Save(FilePath, new InventoryData { Devices = [.. Devices], PatchPorts = [.. PatchPorts] });
+            InventoryFile.Save(FilePath, new InventoryData { Devices = [.. Devices], PatchPorts = [.. PatchPorts], DeviceKeys = DeviceKeys });
         }
         catch (Exception ex)
         {

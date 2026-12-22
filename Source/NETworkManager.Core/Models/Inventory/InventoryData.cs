@@ -12,4 +12,9 @@ public class InventoryData
     public List<DeviceInfo> Devices { get; set; } = [];
 
     public List<PatchPortInfo> PatchPorts { get; set; } = [];
+
+    /// <summary>
+    ///     SSH keys (SHA-256 fingerprints) of the configured devices by "host:port".
+    /// </summary>
+    public Dictionary<string, string> DeviceKeys { get; set; } = [];
 }

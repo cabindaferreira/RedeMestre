@@ -56,7 +56,7 @@
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="SelectedPill" Property="Background" Value="{DynamicResource Brushes.Navigation.Selected}" />
-                            <Setter TargetName="Indicator" Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                            <Setter TargetName="Indicator" Property="Fill" Value="{DynamicResource Brushes.Accent.Vivid}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

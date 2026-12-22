@@ -73,6 +73,9 @@ jobs:
           $null = Start-Process python -ArgumentList "-u", "Tests/Environments/DeviceConfig/cisco_simulador.py", "2222" -RedirectStandardOutput "saida/cisco.log" -RedirectStandardError "saida/cisco-erros.log" -PassThru -WindowStyle Hidden
           Start-Sleep 5
           ./Scripts/Teste-Equipamentos.ps1 -Exe "$PWD\Source\NETworkManager\bin\x64\Release\net10.0-windows\win-x64\RedeMestre.exe" -Saida "$PWD\saida"
+      - name: Fotos
+        shell: powershell
+        run: ./Scripts/Fotos.ps1 -Exe "$PWD\Source\NETworkManager\bin\x64\Release\net10.0-windows\win-x64\RedeMestre.exe" -Saida "$PWD\saida"
       - name: Testes
         if: always()
         working-directory: Source

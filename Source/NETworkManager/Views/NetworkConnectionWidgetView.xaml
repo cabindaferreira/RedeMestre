@@ -184,7 +184,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <!-- One card in three parts (computer, router, internet): rounded on the outside -->
-        <Border Grid.Column="0" Style="{StaticResource CardBorder}" BorderThickness="1,1,0,1" CornerRadius="8,0,0,8">
+        <Border Grid.Column="0" Style="{StaticResource CardBorder}" BorderThickness="1,1,0,1" CornerRadius="14,0,0,14">
             <Grid Margin="10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -232,7 +232,7 @@
                 </StackPanel>
             </Grid>
         </Border>
-        <Border Grid.Column="2" Style="{StaticResource CardBorder}" BorderThickness="0,1,1,1" CornerRadius="0,8,8,0">
+        <Border Grid.Column="2" Style="{StaticResource CardBorder}" BorderThickness="0,1,1,1" CornerRadius="0,14,14,0">
             <Grid Margin="10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />

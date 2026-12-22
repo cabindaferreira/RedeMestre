@@ -980,6 +980,13 @@ public static class SettingsManager
 
             Current.General_ApplicationList.Insert(Math.Min(1, Current.General_ApplicationList.Count),
                 new ApplicationInfo(ApplicationName.Inventory));
+
+            // Same update: the new look, unless another theme was chosen
+            if (Current is { Appearance_Theme: "Dark", Appearance_Accent: "Mint" })
+            {
+                Current.Appearance_Theme = GlobalStaticConfiguration.Appearance_Theme;
+                Current.Appearance_Accent = GlobalStaticConfiguration.Appearance_Accent;
+            }
         }
     }
     #endregion

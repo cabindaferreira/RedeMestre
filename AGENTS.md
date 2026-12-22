@@ -122,7 +122,7 @@ sizes or templates; theme-dependent brushes always with `DynamicResource`.
 **Themes** (`Appearance/` in `NETworkManager.UI`): MahApps `Light` / `Dark` plus own themes from `ThemeVariants` (dark Black,
 Midnight, Steel, Indigo; light Mist, Soft, Paper) and own accents (Sky, Ocean, Mint, Rose, Coral, Gold, Lavender,
 Slate, Graphite), created on demand in `AppearanceManager.ChangeTheme` (on failure: the default theme). A theme is dark
-by the brightness of its background (`ThemeVariants.IsDark`), not by its name. Default accent: Mint. Settings:
+by the brightness of its background (`ThemeVariants.IsDark`), not by its name. Default: theme Navy, accent Lagoon. Settings:
 `Appearance_Theme`, `Appearance_Accent`, `Appearance_AccentGlowIntensity` (Off / Subtle / Medium (default) / Strong),
 `Appearance_Animations` (System / On / Off). The embedded consoles get the theme colors
 (`AppearanceManager.ConsoleBackground` / `ConsoleForeground` / `ConsoleBoldForeground`, event `ConsoleColorsChanged`).
@@ -145,7 +145,7 @@ Charts use `ChartColors` (theme-aware palettes, gradient `AreaFill`).
 **Tokens** (`Resources/Styles/Theme.xaml`): font `Segoe UI Variable Text, Segoe UI`; `Fonts.Family.Mono` (`Cascadia Mono,
 Consolas`) for technical values (IP / MAC addresses, hostnames, ports, subnets, DNS servers, BSSID, OIDs, URLs, DNS
 records, raw output and inputs with such a watermark) - names, descriptions, states, times and paths use the UI font.
-Corner radii `CornerRadius.Control` 4, `.Control.Inner` 3, `.Overlay` / `.Card` 8. `Brushes.Overlay` (dialog overlay),
+Corner radii `CornerRadius.Control` 8, `.Control.Inner` 7, `.Overlay` 12, `.Card` 14. `Brushes.Overlay` (dialog overlay),
 `FocusVisual.Ring` (gray, no accent). Type scale (`TextBlockStyles.xaml`): `DefaultTextBlock` 14, `HeaderTextBlock` 16
 SemiBold, `MessageTextBlock` 16 gray.
 

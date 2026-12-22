@@ -34,11 +34,12 @@ public static class ThemeVariants
     public sealed record ThemeVariant(string Name, Color Background, string SourceBaseColorScheme, Color? Frame = null);
 
     /// <summary>
-    ///     Additional themes: dark (Black, Midnight, Steel, Indigo) and dimmed light themes (Mist like the Blue theme
+    ///     Additional themes: dark (Navy - the default of RedeMestre -, Black, Midnight, Steel, Indigo) and dimmed light themes (Mist like the Blue theme
     ///     of Visual Studio, Soft, Paper) with an own, clearly visible frame.
     /// </summary>
     public static readonly IReadOnlyList<ThemeVariant> Themes =
     [
+        new("Navy", Color.FromRgb(0x10, 0x1E, 0x33), ThemeManager.BaseColorDark, Color.FromRgb(0x0A, 0x14, 0x25)),
         new("Black", Color.FromRgb(0x14, 0x14, 0x14), ThemeManager.BaseColorDark),
         new("Midnight", Color.FromRgb(0x1C, 0x22, 0x30), ThemeManager.BaseColorDark),
         new("Steel", Color.FromRgb(0x2A, 0x30, 0x38), ThemeManager.BaseColorDark),
@@ -53,6 +54,7 @@ public static class ThemeVariants
     /// </summary>
     public static readonly IReadOnlyList<(string Name, Color Color)> Accents =
     [
+        ("Lagoon", Color.FromRgb(0x0E, 0x7F, 0x9E)),
         ("Sky", Color.FromRgb(0x2E, 0x9C, 0xDB)),
         ("Ocean", Color.FromRgb(0x0E, 0x7C, 0x86)),
         ("Mint", Color.FromRgb(0x2A, 0xA8, 0x86)),

@@ -95,10 +95,10 @@ public static class GlobalStaticConfiguration
     public static int Window_MaxTabWidth => 300; // px
 
     // Appearance
-    public static string Appearance_Theme => "Dark";
+    public static string Appearance_Theme => "Navy";
     // Mint (additional accent, see ThemeVariants): calmer than Lime, better contrast on light backgrounds. Only for new
     // installations, the accent is saved in the settings.
-    public static string Appearance_Accent => "Mint";
+    public static string Appearance_Accent => "Lagoon";
     public static bool Appearance_UseCustomTheme => false;
     public static AnimationMode Appearance_Animations => AnimationMode.System;
     // Medium for new installations (subtle, static); saved in the settings

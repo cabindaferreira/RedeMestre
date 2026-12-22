@@ -755,7 +755,7 @@
                                                             Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListViewItem}}}"
                                                             Value="True">
                                                             <Setter Property="Fill"
-                                                                    Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    Value="{DynamicResource Brushes.Accent.Vivid}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -778,7 +778,7 @@
                                                             Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListViewItem}}}"
                                                             Value="True">
                                                             <Setter Property="Fill"
-                                                                    Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    Value="{DynamicResource Brushes.Accent.Vivid}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>

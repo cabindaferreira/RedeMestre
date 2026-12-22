@@ -51,7 +51,7 @@
                                 <Border x:Name="BtnArrowBackground"
                                         Grid.Column="2"
                                         Width="{TemplateBinding mah:TextBoxHelper.ButtonWidth}"
-                                        CornerRadius="0,3,3,0"
+                                        CornerRadius="0,7,7,0"
                                         Background="Transparent">
                                     <Path x:Name="Arrow"
                                           Width="8"

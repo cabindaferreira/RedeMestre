@@ -95,6 +95,17 @@ public static class AppearanceManager
     public const string NavigationSelectedBrushKey = "Brushes.Navigation.Selected";
 
     /// <summary>
+    ///     Resource key of the vivid accent for small elements without text on them (indicator and icon of the selected
+    ///     item, line of the selected tab): in a dark theme as bright as possible, in a light theme the accent itself.
+    /// </summary>
+    public const string AccentVividBrushKey = "Brushes.Accent.Vivid";
+
+    /// <summary>
+    ///     Resource key of the background of cards (CardBorder): slightly raised above the box.
+    /// </summary>
+    public const string SurfaceCardBrushKey = "Brushes.Surface.Card";
+
+    /// <summary>
     ///     Resource key of the background of the windows with a frame (FrameWindow: main window, tab window, status
     ///     window; window, title bar, navigation): the frame color, with
     ///     <see cref="SettingsInfo.Appearance_AccentGlowIntensity" /> a subtle glow of the accent in the top left corner.
@@ -246,7 +257,7 @@ public static class AppearanceManager
     /// </summary>
     public static void Load()
     {
-        // Screenshot mode: the default theme and accent (Dark / Mint) for consistent screenshots, without changing the
+        // Screenshot mode: the default theme and accent (Navy / Lagoon) for consistent screenshots, without changing the
         // settings
         if (CommandLineManager.Current.Screenshot)
         {
@@ -483,7 +494,9 @@ public static class AppearanceManager
 
         // Selected item of the navigation: a light tint of the accent (mouse over stays the neutral tint)
         var accent = theme.Resources["MahApps.Colors.Accent"] is Color accentColor ? accentColor : Colors.Gray;
-        appResources[NavigationSelectedBrushKey] = CreateFrozenBrush(accent, 0.15);
+        appResources[NavigationSelectedBrushKey] = CreateFrozenBrush(accent, 0.25);
+        appResources[AccentVividBrushKey] = CreateFrozenBrush(ThemeVariants.IsDark(theme) ? Vivid(accent) : accent, 1);
+        appResources[SurfaceCardBrushKey] = CreateFrozenBrush(foreground, 0.04);
 
         _frameColor = frame;
         _accentColor = accent;
@@ -574,6 +587,14 @@ public static class AppearanceManager
         appResources[StatusSuccessBrushKey] = CreateFrozenBrush(isDark ? "#badc58" : "#558b16");
         appResources[StatusWarningBrushKey] = CreateFrozenBrush(isDark ? "#f1b856" : "#b06d00");
         appResources[StatusErrorBrushKey] = CreateFrozenBrush(isDark ? "#e5605a" : "#b95353");
+    }
+
+    // Same hue, as bright as possible
+    private static Color Vivid(Color color)
+    {
+        var factor = 255.0 / Math.Max(1, (int)Math.Max(color.R, Math.Max(color.G, color.B)));
+
+        return Color.FromRgb((byte)(color.R * factor), (byte)(color.G * factor), (byte)(color.B * factor));
     }
 
     /// <summary>

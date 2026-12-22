@@ -25,7 +25,7 @@
                                           SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                         <!-- Accent line on top of the selected tab, like the tabs of the tools (VS Code) -->
                         <Rectangle x:Name="PART_Selector" VerticalAlignment="Top" Height="2" Visibility="Collapsed"
-                                   IsHitTestVisible="False" Fill="{DynamicResource MahApps.Brushes.Accent}" />
+                                   IsHitTestVisible="False" Fill="{DynamicResource Brushes.Accent.Vivid}" />
                         <!-- Covers the line below the tab bar under the selected tab: the tab is part of the page -->
                         <Rectangle x:Name="PART_LineCover" VerticalAlignment="Bottom" Height="1" Margin="0,0,0,-1"
                                    Visibility="Collapsed" IsHitTestVisible="False"

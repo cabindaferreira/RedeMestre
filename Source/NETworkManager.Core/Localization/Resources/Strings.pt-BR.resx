@@ -6380,4 +6380,10 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="Library_SystemIOPorts_Description" xml:space="preserve">
     <value>Acesso a portas série para .NET</value>
   </data>
+  <data name="Theme_Navy" xml:space="preserve">
+    <value>Azul-noite</value>
+  </data>
+  <data name="Accent_Lagoon" xml:space="preserve">
+    <value>Lagoa</value>
+  </data>
 </root>

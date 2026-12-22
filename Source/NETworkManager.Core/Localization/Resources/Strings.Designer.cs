@@ -196,6 +196,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lagoon.
+        /// </summary>
+        public static string Accent_Lagoon {
+            get {
+                return ResourceManager.GetString("Accent_Lagoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lavender.
         /// </summary>
         public static string Accent_Lavender {
@@ -17081,6 +17090,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Theme_Mist {
             get {
                 return ResourceManager.GetString("Theme_Mist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Navy.
+        /// </summary>
+        public static string Theme_Navy {
+            get {
+                return ResourceManager.GetString("Theme_Navy", resourceCulture);
             }
         }
         

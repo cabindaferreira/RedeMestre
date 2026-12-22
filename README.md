@@ -6,6 +6,13 @@
 
 Scanner de IP e de portas, ping contínuo, traceroute, DNS, WiFi, SNMP, firewall, LLDP/CDP e ligações remotas (RDP, SSH, PowerShell, VNC), com perfis por cliente que podem ser cifrados.
 
+## Descarregar
+
+- **[Instalador para Windows (MSI)](https://github.com/cabindaferreira/RedeMestre/releases/latest/download/RedeMestre_Setup_x64.msi)**
+- [Versão portátil (ZIP)](https://github.com/cabindaferreira/RedeMestre/releases/latest/download/RedeMestre_Portable_x64.zip): extrair e abrir `RedeMestre.exe`
+
+Precisa do [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0). [Todas as versões e novidades](https://github.com/cabindaferreira/RedeMestre/releases).
+
 ## Equipamentos
 
 Inventário da rede, com aviso de equipamentos novos e desligados.

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publicar:
-        description: Criar uma pre-release com os ficheiros
+        description: Publicar uma versao com os ficheiros
         type: boolean
         default: false
   push:
@@ -46,10 +46,10 @@ jobs:
           $ErrorActionPreference = "Stop"
           $b = "Source/NETworkManager/bin/x64/Release/net10.0-windows/win-x64"
           New-Item saida -ItemType Directory | Out-Null
-          Copy-Item Source/NETworkManager.Setup/bin/x64/Release/en-US/NETworkManager.Setup.msi "saida/RedeMestre_$($env:VERSAO)_Setup_x64.msi"
+          Copy-Item Source/NETworkManager.Setup/bin/x64/Release/en-US/NETworkManager.Setup.msi "saida/RedeMestre_Setup_x64.msi"
           Get-ChildItem $b -Recurse -Filter *.pdb | Remove-Item
           New-Item "$b/IsPortable.settings" -ItemType File | Out-Null
-          Compress-Archive "$b/*" "saida/RedeMestre_$($env:VERSAO)_Portable_x64.zip"
+          Compress-Archive "$b/*" "saida/RedeMestre_Portable_x64.zip"
           Get-ChildItem saida -File | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content saida/SHA256SUMS
       - name: Abrir o programa
         run: |
@@ -75,6 +75,23 @@ jobs:
           ./Scripts/Teste-Equipamentos.ps1 -Exe "$PWD\Source\NETworkManager\bin\x64\Release\net10.0-windows\win-x64\RedeMestre.exe" -Saida "$PWD\saida"
           # No mesmo passo: o simulador termina com ele
           ./Scripts/Fotos.ps1 -Exe "$PWD\Source\NETworkManager\bin\x64\Release\net10.0-windows\win-x64\RedeMestre.exe" -Saida "$PWD\saida"
+      - name: Instalar e desinstalar o MSI
+        run: |
+          $ErrorActionPreference = "Stop"
+          $msi = "$PWD\saida\RedeMestre_Setup_x64.msi"
+          $exe = "$env:ProgramFiles\RedeMestre\RedeMestre.exe"
+          $r = Start-Process msiexec -ArgumentList "/i", "`"$msi`"", "/qn", "/l*v", "`"$PWD\saida\instalar.log`"" -Wait -PassThru
+          if ($r.ExitCode -ne 0 -or -not (Test-Path $exe)) { throw "A instalacao falhou, codigo $($r.ExitCode)" }
+          $p = Start-Process $exe -PassThru
+          Start-Sleep 20
+          $p.Refresh()
+          if ($p.HasExited -or -not $p.MainWindowTitle) { throw "O programa instalado nao abriu" }
+          "Instalado e aberto: $($p.MainWindowTitle)"
+          Stop-Process -Id $p.Id
+          $p.WaitForExit()
+          $r = Start-Process msiexec -ArgumentList "/x", "`"$msi`"", "/qn" -Wait -PassThru
+          if ($r.ExitCode -ne 0 -or (Test-Path $exe)) { throw "A desinstalacao falhou, codigo $($r.ExitCode)" }
+          "MSI: instalacao e desinstalacao concluidas"
       - name: Testes
         if: always()
         working-directory: Source
@@ -84,8 +101,8 @@ jobs:
         with:
           name: RedeMestre
           path: saida
-      - name: Pre-release
+      - name: Publicar a versao
         if: inputs.publicar
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:VERSAO (Get-ChildItem saida -Exclude captura.png) --prerelease --target $env:GITHUB_SHA --title "RedeMestre $env:VERSAO" --notes "Versao de teste."
+        run: gh release create $env:VERSAO saida/RedeMestre_Setup_x64.msi saida/RedeMestre_Portable_x64.zip saida/SHA256SUMS --latest --target $env:GITHUB_SHA --title "RedeMestre $env:VERSAO" --notes-file .github/notas-da-versao.md

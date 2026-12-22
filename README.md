@@ -19,6 +19,12 @@ Outras formas, que precisam do [.NET 10 Desktop Runtime (x64)](https://dotnet.mi
 
 [Todas as versões e novidades](https://github.com/cabindaferreira/RedeMestre/releases)
 
+## Início
+
+Mostra em que ponto a ligação à internet falha, os avisos e as tarefas mais comuns.
+
+![Página inicial com o caminho até à internet e os avisos](Images/Fotos/inicio.png)
+
 ## Equipamentos
 
 Inventário da rede, com aviso de equipamentos novos e desligados.
@@ -39,9 +45,15 @@ Liga-se ao router ou switch por SSH ou cabo de consola e faz as tarefas comuns s
 
 ## Patch panels
 
-Que tomada está ligada a que porta do switch.
+Que tomada está ligada a que porta do switch. Carregue numa porta do painel para ver onde ela vai dar.
 
-![Tabela de portas do patch panel](Images/Fotos/patch-panels.png)
+![Painel desenhado com as portas, as VLANs e a tabela das ligações](Images/Fotos/patch-panels.png)
+
+## Ferramentas
+
+As outras ferramentas numa só página, com pesquisa.
+
+![Página com as ferramentas em quatro grupos](Images/Fotos/ferramentas.png)
 
 As fotos usam dados de exemplo e um switch simulado.
 
@@ -63,3 +75,5 @@ O workflow `redemestre-windows.yml` corre os testes e cria o instalador e a vers
 ## Licença e origem
 
 [GNU GPL v3](LICENSE). O RedeMestre é uma versão modificada do [NETworkManager](https://github.com/BornToBeRoot/NETworkManager), © 2016-2026 BornToBeRoot e [contribuidores](CONTRIBUTORS.md). Modificado desde Dezembro de 2026. Não é um produto oficial desse projecto nem tem o seu apoio.
+
+Tipo de letra: [Figtree](https://github.com/erikdkennedy/figtree), com a SIL Open Font License 1.1.

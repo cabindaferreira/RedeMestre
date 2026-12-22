@@ -84,5 +84,23 @@ try { $null = Achar "Criar uma VLAN" $ct::ListItem } catch { Foto "erro"; throw 
 Carregar "Diagnosticar o equipamento"; Start-Sleep 6
 Abrir "Atribuir endere$([char]0xE7)os IP automaticamente (DHCP)" $ct::ListItem
 Foto "configurar"
+# Janela pequena e detalhes da ligacao
+Pagina "In$([char]0xED)cio"
+(Achar "Detalhes da liga$([char]0xE7)$([char]0xE3)o" $ct::Group).GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand(); Start-Sleep 5
+[Win]::MoveWindow($h, 60, 20, 1000, 860, $true) | Out-Null; Start-Sleep 1
+Foto "verificar-pequena"
+$p.CloseMainWindow() | Out-Null
+if (-not $p.WaitForExit(20000)) { $p.Kill() }
+# Tema escuro
+$s = Get-Content "$dados\Settings.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$s.Appearance_Theme = "Navy"
+[IO.File]::WriteAllText("$dados\Settings.json", ($s | ConvertTo-Json -Depth 20), $semBom)
+$p = Start-Process $Exe "--application:Dashboard" -PassThru
+for ($i = 0; $i -lt 60 -and $p.MainWindowHandle -eq 0; $i++) { Start-Sleep 1; $p.Refresh() }
+Start-Sleep 12; $p.Refresh(); $h = $p.MainWindowHandle
+[Win]::SetForegroundWindow($h) | Out-Null
+Foto "verificar-escuro-inicio"
+Pagina "Equipamentos"; Foto "verificar-escuro-equipamentos"
+Pagina "Ferramentas"; Foto "verificar-escuro-ferramentas"
 $p.CloseMainWindow() | Out-Null
 if (-not $p.WaitForExit(20000)) { $p.Kill() }

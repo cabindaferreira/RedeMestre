@@ -122,7 +122,7 @@ sizes or templates; theme-dependent brushes always with `DynamicResource`.
 **Themes** (`Appearance/` in `NETworkManager.UI`): MahApps `Light` / `Dark` plus own themes from `ThemeVariants` (dark Navy,
 Black, Midnight, Steel, Indigo; light Mist, Soft, Paper) and own accents (Lagoon, Sky, Ocean, Mint, Rose, Coral, Gold, Lavender,
 Slate, Graphite), created on demand in `AppearanceManager.ChangeTheme` (on failure: the default theme). A theme is dark
-by the brightness of its background (`ThemeVariants.IsDark`), not by its name. Default: theme Navy, accent Lagoon. Settings:
+by the brightness of its background (`ThemeVariants.IsDark`), not by its name. Default: theme Light, accent Lagoon. Settings:
 `Appearance_Theme`, `Appearance_Accent`, `Appearance_AccentGlowIntensity` (Off / Subtle / Medium (default) / Strong),
 `Appearance_Animations` (System / On / Off). The embedded consoles get the theme colors
 (`AppearanceManager.ConsoleBackground` / `ConsoleForeground` / `ConsoleBoldForeground`, event `ConsoleColorsChanged`).
@@ -131,8 +131,8 @@ by the brightness of its background (`ThemeVariants.IsDark`), not by its name. D
 
 | Key | Use |
 |---|---|
-| `Brushes.Surface.Frame` | window frame, title bar, navigation |
-| `Brushes.Surface.Window` / `.Inactive` | `FrameWindow` background with the accent glow (half when inactive) |
+| `Brushes.Surface.Frame` | window frame around the boxes of a tool, light panels of the pages |
+| `Brushes.Header.Background` / `.Inactive` | header of the `FrameWindow`: night blue in every theme with the accent glow (half when inactive). Controls in it use the brushes of `HeaderBrushes.xaml` |
 | `Brushes.Surface.Border` | all lines and surface borders (boxes, cards, separators, tabs, grid headers, popups, tooltips, dialogs); inputs / check boxes keep `MahApps.Brushes.Gray8` |
 | `Brushes.Surface.Card` | background of cards (`CardBorder`) |
 | `Brushes.Navigation.Selected` | selected tool in the navigation |
@@ -144,20 +144,25 @@ by the brightness of its background (`ThemeVariants.IsDark`), not by its name. D
 
 Charts use `ChartColors` (theme-aware palettes, gradient `AreaFill`).
 
-**Tokens** (`Resources/Styles/Theme.xaml`): font `Segoe UI Variable Text, Segoe UI`; `Fonts.Family.Mono` (`Cascadia Mono,
+**Tokens** (`Resources/Styles/Theme.xaml`): font `Figtree` (`Resources/Fonts`, fallback `Segoe UI Variable Text, Segoe UI`); `Fonts.Family.Mono` (`Cascadia Mono,
 Consolas`) for technical values (IP / MAC addresses, hostnames, ports, subnets, DNS servers, BSSID, OIDs, URLs, DNS
 records, raw output and inputs with such a watermark) - names, descriptions, states, times and paths use the UI font.
-Corner radii `CornerRadius.Control` 8, `.Control.Inner` 7, `.Overlay` 12, `.Card` 14. `Brushes.Overlay` (dialog overlay),
+Corner radii `CornerRadius.Control` 10, `.Control.Inner` 9, `.Overlay` 12, `.Card` 14. `Brushes.Overlay` (dialog overlay),
 `FocusVisual.Ring` (gray, no accent). Type scale (`TextBlockStyles.xaml`): `DefaultTextBlock` 14, `HeaderTextBlock` 16
-SemiBold, `MessageTextBlock` 16 gray.
+SemiBold, `PageTitleTextBlock` 30 Bold + `PageSubtitleTextBlock` 15 (pages of the header), `MessageTextBlock` 16 gray.
 
-**Layout**: the window frame (`FrameWindow`) holds the navigation and rounded boxes (`ViewBox`, gap 6, content in a `ClippedContent` grid) for the view and
+**Navigation (RedeMestre)**: no side menu. The header has the pages of `MainPage` (`MainPageInfo`): Home (`HomeView`, the application
+`Dashboard`; the old `DashboardView` is in its details), Devices / Diagnose / Configure / Patch panels (parts of `InventoryView`,
+`PagesTabControl`) and Tools (`ToolsView`: all other applications by `ApplicationManager.GetGroup`). A new tool needs a group.
+An open tool has a bar above it (all tools, tools of the group). From code: `NavigationManager.OpenPage(MainPage.X)`.
+
+**Layout**: the window frame (`FrameWindow`) holds rounded boxes (`ViewBox`, gap 6, content in a `ClippedContent` grid) for the view and
 the profiles; host views set `ViewLayoutHelper.HasOwnBoxes`. Cards (dashboard widgets, Ping Monitor hosts):
 `CardBorder`; groups: `SectionExpander`. Headers 36 high. Tabs (VS Code-like, Dragablz): change the tab look only in
 `DragablzStyles.xaml`; a single tab is shown as the view title; dragged-out tabs merge on the whole tab bar
 (`MergeTargetArea="HeaderPanel"`, `ShowMergeHint`) - features of our modified Dragablz. Data grids: rows 30 high; list design (rows 36 high, chevron, details as part of the row, groups with `ListDataGridGroupExpander`): `ListDataGrid` (`ListDataGridStyles.xaml`,
 first used by the Traceroute).
-Navigation lists (main window, settings, pages of the profile / group dialog): rounded pill on mouse over / selected and
+Navigation lists (settings, pages of the profile / group dialog): rounded pill on mouse over / selected and
 an accent indicator of the selected item (`NavigationListBoxItem`, `ListBoxStyles.xaml`); lists and tables keep a
 full-width row highlight.
 Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).

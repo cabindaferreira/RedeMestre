@@ -127,7 +127,7 @@
     <value>Windows-Testuser</value>
   </data>
   <data name="ExampleDomain" xml:space="preserve">
-    <value>borntoberoot.net</value>
+    <value>example.com</value>
   </data>
   <data name="ExampleGroupServers" xml:space="preserve">
     <value>Servers</value>
@@ -145,7 +145,7 @@
     <value>SERVER-01 or 10.0.0.10</value>
   </data>
   <data name="ExampleHostRange" xml:space="preserve">
-    <value>192.168.178.0/24; 10.8.0.0-100; 10.8.[0-9,254].1; server-01.borntoberoot.net/28</value>
+    <value>192.168.178.0/24; 10.8.0.0-100; 10.8.[0-9,254].1; server-01.example.com/28</value>
   </data>
   <data name="ExampleIPv4Address" xml:space="preserve">
     <value>10.0.0.10</value>
@@ -250,7 +250,7 @@
     <value>80; 443; 8080; 8443</value>
   </data>
   <data name="ExampleWebsiteUri" xml:space="preserve">
-    <value>http(s)://borntoberoot.net/index.html</value>
+    <value>http(s)://example.com/index.html</value>
   </data>
   <data name="GitHub" xml:space="preserve">
     <value>GitHub</value>
@@ -316,13 +316,13 @@
     <value>RedeMestre</value>
   </data>
   <data name="ExampleFqdn" xml:space="preserve">
-    <value>server-01.borntoberoot.net</value>
+    <value>server-01.example.com</value>
   </data>
   <data name="ExampleGatewayDomain" xml:space="preserve">
-    <value>gw.borntoberoot.net</value>
+    <value>gw.example.com</value>
   </data>
   <data name="ExampleHostWithRDPPort" xml:space="preserve">
-    <value>server-01.borntoberoot.net:3389</value>
+    <value>server-01.example.com:3389</value>
   </data>
   <data name="ExampleSsid" xml:space="preserve">
     <value>IoT-Devices</value>
@@ -343,7 +343,7 @@
     <value>Pr1v_S3cr3t%</value>
   </data>
   <data name="ExampleFqdnOrIPAddressPublic" xml:space="preserve">
-    <value>borntoberoot.net or 1.1.1.1</value>
+    <value>example.com or 1.1.1.1</value>
   </data>
   <data name="ExampleFirewallRuleName" xml:space="preserve">
     <value>MyApp - HTTP</value>
@@ -397,6 +397,6 @@
     <value>Maintenance</value>
   </data>
   <data name="ExampleHttpUrls" xml:space="preserve">
-    <value>https://borntoberoot.net/health; http://10.0.0.1:8080</value>
+    <value>https://example.com/health; http://10.0.0.1:8080</value>
   </data>
 </root>

@@ -100,7 +100,7 @@ public class HomeViewModel : ViewModelBase
             .Select(x => new HomeAlert(x.Title, x.Subject, CreateOpenCommand(MainPage.Diagnose)))
             .Concat(InventoryService.Current.Devices
                 .Where(x => x.Status == DeviceStatus.Offline && x.AlertWhenOffline)
-                .Select(x => new HomeAlert(string.Format(Strings.DeviceIsOffline, x.DisplayName), GetDetail(x),
+                .Select(x => new HomeAlert(string.Format(Strings.DeviceIsOffline, x.DisplayName), GetPlace(x),
                     CreateOpenCommand(MainPage.Devices))))
             .Concat(InventoryService.Current.Devices.Where(x => !x.IsAuthorized)
                 .Select(x => new HomeAlert(Strings.NewDevice, GetDetail(x), CreateOpenCommand(MainPage.Devices))))
@@ -128,9 +128,12 @@ public class HomeViewModel : ViewModelBase
 
     private static string GetDetail(DeviceInfo device)
     {
-        return string.Join(", ", new[]
-        {
-            device.DisplayName == device.IPAddress ? null : device.DisplayName, device.IPAddress, device.Location
-        }.Where(x => !string.IsNullOrEmpty(x)));
+        return device.DisplayName == device.IPAddress ? GetPlace(device) : $"{device.DisplayName}, {GetPlace(device)}";
+    }
+
+    private static string GetPlace(DeviceInfo device)
+    {
+        return string.Join(", ",
+            new[] { device.IPAddress, device.Location }.Where(x => !string.IsNullOrEmpty(x)));
     }
 }

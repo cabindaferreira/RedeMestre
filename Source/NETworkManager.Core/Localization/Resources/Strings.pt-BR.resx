@@ -700,10 +700,10 @@
     <value>Nível de autenticação</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
-    <value>Update every</value>
+    <value>Atualizar a cada</value>
   </data>
   <data name="Back" xml:space="preserve">
-    <value>voltar</value>
+    <value>Voltar</value>
   </data>
   <data name="Backup" xml:space="preserve">
     <value>Backup</value>
@@ -1302,7 +1302,7 @@ Os arquivos do perfil não foram afetados!</value>
     <value>Validar</value>
   </data>
   <data name="Connections" xml:space="preserve">
-    <value>Conexões</value>
+    <value>Ligações</value>
   </data>
   <data name="EnterValidIPScanRange" xml:space="preserve">
     <value>Digite um intervalo de IPs válido!</value>
@@ -1332,7 +1332,7 @@ Os arquivos do perfil não foram afetados!</value>
     <value>Pasta não existe!</value>
   </data>
   <data name="Listeners" xml:space="preserve">
-    <value>Escutas</value>
+    <value>Portas à escuta</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Aparência</value>
@@ -2118,7 +2118,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Tempo de atividade</value>
   </data>
   <data name="PingMonitor" xml:space="preserve">
-    <value>Monitor de Ping</value>
+    <value>Monitor de ping</value>
   </data>
   <data name="AddHost" xml:space="preserve">
     <value>Adicionar host</value>
@@ -2238,7 +2238,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Capturando pacotes de rede...</value>
   </data>
   <data name="LLDPCDPCapture" xml:space="preserve">
-    <value>LLDP / CDP Capture</value>
+    <value>Captura LLDP / CDP</value>
   </data>
   <data name="LLDPCDPProtocol_Cdp" xml:space="preserve">
     <value>CDP</value>
@@ -3528,7 +3528,7 @@ Clique direito para mais opções.</value>
     <value>Ficheiro hosts</value>
   </data>
   <data name="HostsFileEditor" xml:space="preserve">
-    <value>Editor de arquivo hosts</value>
+    <value>Ficheiro hosts</value>
   </data>
   <data name="HostsFileEditorAdminMessage" xml:space="preserve">
     <value>Modo somente leitura. Modificar o arquivo hosts requer direitos elevados!</value>
@@ -3927,13 +3927,13 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>Loading firewall rules...</value>
   </data>
   <data name="NoFirewallRulesFoundMessage" xml:space="preserve">
-    <value>No firewall rules found. Use "Add rule..." to create a rule or enable "Show all rules" in the settings to show all Windows Firewall rules.</value>
+    <value>Nenhuma regra encontrada. Crie uma com "Adicionar regra..." ou active "Mostrar todas as regras" nas configurações.</value>
   </data>
   <data name="IcmpTypes" xml:space="preserve">
     <value>ICMP types</value>
   </data>
   <data name="NetworkAdapter" xml:space="preserve">
-    <value>Network adapter</value>
+    <value>Placa de rede</value>
   </data>
   <data name="NetworkAdapters" xml:space="preserve">
     <value>Network adapters</value>
@@ -5036,16 +5036,16 @@ Do you want to start the scan?</value>
     <value>Animations of the application, e.g. when a dialog is opened or closed. "System" follows the Windows setting "Animation effects" (Settings &gt; Accessibility &gt; Visual effects), which is often turned off on terminal servers and in remote sessions.</value>
   </data>
   <data name="ActiveConnections" xml:space="preserve">
-    <value>Active connections</value>
+    <value>Ligações activas</value>
   </data>
   <data name="HostsFileEntries" xml:space="preserve">
-    <value>Hosts file entries</value>
+    <value>Entradas do ficheiro hosts</value>
   </data>
   <data name="ListeningPorts" xml:space="preserve">
-    <value>Listening ports</value>
+    <value>Portas à escuta</value>
   </data>
   <data name="NeighborEntries" xml:space="preserve">
-    <value>Neighbor entries</value>
+    <value>Equipamentos vizinhos</value>
   </data>
   <data name="AccentGlow" xml:space="preserve">
     <value>Accent glow</value>
@@ -5123,7 +5123,7 @@ Do you want to start the scan?</value>
     <value>Descoberta mDNS</value>
   </data>
   <data name="MDNSDiscovery_Browse" xml:space="preserve">
-    <value>Browse</value>
+    <value>Procurar</value>
   </data>
   <data name="MDNSDiscovery_Empty" xml:space="preserve">
     <value>No services found. Devices must advertise their services on the network of the selected interface; firewalls, VPNs and Wi-Fi client isolation can block discovery.</value>
@@ -5141,7 +5141,7 @@ Do you want to start the scan?</value>
     <value>SRV priority</value>
   </data>
   <data name="MDNSDiscovery_ServiceType" xml:space="preserve">
-    <value>Service type</value>
+    <value>Tipo de serviço</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeHelp" xml:space="preserve">
     <value>Enter * to discover all advertised service types (also probes common printer, scanner, web and media service types), or service types such as _ipp._tcp and/or service type profiles (e.g. Printers), separated by ";". The profiles can be changed in the settings. Discovery is limited to the local. domain.</value>
@@ -5165,7 +5165,7 @@ Do you want to start the scan?</value>
     <value>{0} records</value>
   </data>
   <data name="MDNSDiscovery_RawRecords" xml:space="preserve">
-    <value>Raw DNS records</value>
+    <value>Registos DNS originais</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeProfiles" xml:space="preserve">
     <value>Service type profiles</value>
@@ -5725,7 +5725,7 @@ Do you want to close all hosts?</value>
     <value>Only when the lookup is repeated automatically ("Query every"): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated).</value>
   </data>
   <data name="AutomaticallyQueryEvery" xml:space="preserve">
-    <value>Query every</value>
+    <value>Consultar a cada</value>
   </data>
   <data name="LastQueryAtX" xml:space="preserve">
     <value>Last query at {0}</value>

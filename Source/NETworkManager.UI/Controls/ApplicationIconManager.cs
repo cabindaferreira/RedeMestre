@@ -102,6 +102,9 @@ public static class ApplicationIconManager
             case ApplicationName.Listeners:
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.RadioTower });
                 break;
+            case ApplicationName.Inventory:
+                canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.Router });
+                break;
             case ApplicationName.NeighborTable:
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.Table });
                 break;

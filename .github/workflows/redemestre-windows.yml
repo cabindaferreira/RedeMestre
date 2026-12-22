@@ -53,6 +53,7 @@ jobs:
           Get-ChildItem saida -File | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content saida/SHA256SUMS
       - name: Abrir o programa
         run: |
+          $b = "Source/NETworkManager/bin/x64/Release/net10.0-windows/win-x64"
           $p = Start-Process "Source/NETworkManager/bin/x64/Release/net10.0-windows/win-x64/RedeMestre.exe" -PassThru
           Start-Sleep 25
           $p.Refresh()
@@ -64,7 +65,12 @@ jobs:
           [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
           $i.Save("$PWD/saida/captura.png")
           Stop-Process -Id $p.Id
+          Remove-Item "$b/IsPortable.settings", "$b/Settings", "$b/Profiles" -Recurse -Force -ErrorAction SilentlyContinue
+      - name: Ensaio do modulo Equipamentos
+        shell: powershell
+        run: ./Scripts/Teste-Equipamentos.ps1 -Exe "$PWD\Source\NETworkManager\bin\x64\Release\net10.0-windows\win-x64\RedeMestre.exe" -Saida "$PWD\saida"
       - name: Testes
+        if: always()
         working-directory: Source
         run: dotnet test --project NETworkManager.Tests/NETworkManager.Tests.csproj --configuration Release
       - uses: actions/upload-artifact@v4

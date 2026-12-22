@@ -619,6 +619,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add device.
+        /// </summary>
+        public static string AddDevice {
+            get {
+                return ResourceManager.GetString("AddDevice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add device....
+        /// </summary>
+        public static string AddDeviceDots {
+            get {
+                return ResourceManager.GetString("AddDeviceDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add DNS server.
         /// </summary>
         public static string AddDNSServer {
@@ -732,6 +750,24 @@ namespace NETworkManager.Localization.Resources {
         public static string AddOIDProfile {
             get {
                 return ResourceManager.GetString("AddOIDProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add port.
+        /// </summary>
+        public static string AddPort {
+            get {
+                return ResourceManager.GetString("AddPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add port....
+        /// </summary>
+        public static string AddPortDots {
+            get {
+                return ResourceManager.GetString("AddPortDots", resourceCulture);
             }
         }
         
@@ -903,6 +939,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Advanced {
             get {
                 return ResourceManager.GetString("Advanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alert when offline.
+        /// </summary>
+        public static string AlertWhenOffline {
+            get {
+                return ResourceManager.GetString("AlertWhenOffline", resourceCulture);
             }
         }
         
@@ -1119,6 +1164,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ApplicationName_HTTPHeaders {
             get {
                 return ResourceManager.GetString("ApplicationName_HTTPHeaders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Devices.
+        /// </summary>
+        public static string ApplicationName_Inventory {
+            get {
+                return ResourceManager.GetString("ApplicationName_Inventory", resourceCulture);
             }
         }
         
@@ -1506,6 +1560,15 @@ namespace NETworkManager.Localization.Resources {
         public static string AuthenticationLevel {
             get {
                 return ResourceManager.GetString("AuthenticationLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Authorized.
+        /// </summary>
+        public static string Authorized {
+            get {
+                return ResourceManager.GetString("Authorized", resourceCulture);
             }
         }
         
@@ -3342,6 +3405,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete devices.
+        /// </summary>
+        public static string DeleteDevices {
+            get {
+                return ResourceManager.GetString("DeleteDevices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected devices are permanently deleted from the inventory:.
+        /// </summary>
+        public static string DeleteDevicesMessage {
+            get {
+                return ResourceManager.GetString("DeleteDevicesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Delete DNS server.
         /// </summary>
         public static string DeleteDNSServer {
@@ -3499,6 +3580,24 @@ namespace NETworkManager.Localization.Resources {
         public static string DeletePortProfilesMessage {
             get {
                 return ResourceManager.GetString("DeletePortProfilesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete ports.
+        /// </summary>
+        public static string DeletePorts {
+            get {
+                return ResourceManager.GetString("DeletePorts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected ports are permanently deleted:.
+        /// </summary>
+        public static string DeletePortsMessage {
+            get {
+                return ResourceManager.GetString("DeletePortsMessage", resourceCulture);
             }
         }
         
@@ -3735,6 +3834,141 @@ namespace NETworkManager.Localization.Resources {
         public static string DeviceDescription {
             get {
                 return ResourceManager.GetString("DeviceDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Devices.
+        /// </summary>
+        public static string Devices {
+            get {
+                return ResourceManager.GetString("Devices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not checked.
+        /// </summary>
+        public static string DeviceStatus_NotChecked {
+            get {
+                return ResourceManager.GetString("DeviceStatus_NotChecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offline.
+        /// </summary>
+        public static string DeviceStatus_Offline {
+            get {
+                return ResourceManager.GetString("DeviceStatus_Offline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string DeviceStatus_Online {
+            get {
+                return ResourceManager.GetString("DeviceStatus_Online", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Access point.
+        /// </summary>
+        public static string DeviceType_AccessPoint {
+            get {
+                return ResourceManager.GetString("DeviceType_AccessPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Camera.
+        /// </summary>
+        public static string DeviceType_Camera {
+            get {
+                return ResourceManager.GetString("DeviceType_Camera", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Computer.
+        /// </summary>
+        public static string DeviceType_Computer {
+            get {
+                return ResourceManager.GetString("DeviceType_Computer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Firewall.
+        /// </summary>
+        public static string DeviceType_Firewall {
+            get {
+                return ResourceManager.GetString("DeviceType_Firewall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other.
+        /// </summary>
+        public static string DeviceType_Other {
+            get {
+                return ResourceManager.GetString("DeviceType_Other", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Phone.
+        /// </summary>
+        public static string DeviceType_Phone {
+            get {
+                return ResourceManager.GetString("DeviceType_Phone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Printer.
+        /// </summary>
+        public static string DeviceType_Printer {
+            get {
+                return ResourceManager.GetString("DeviceType_Printer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Router.
+        /// </summary>
+        public static string DeviceType_Router {
+            get {
+                return ResourceManager.GetString("DeviceType_Router", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server.
+        /// </summary>
+        public static string DeviceType_Server {
+            get {
+                return ResourceManager.GetString("DeviceType_Server", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch.
+        /// </summary>
+        public static string DeviceType_Switch {
+            get {
+                return ResourceManager.GetString("DeviceType_Switch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown.
+        /// </summary>
+        public static string DeviceType_Unknown {
+            get {
+                return ResourceManager.GetString("DeviceType_Unknown", resourceCulture);
             }
         }
         
@@ -4119,6 +4353,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit device.
+        /// </summary>
+        public static string EditDevice {
+            get {
+                return ResourceManager.GetString("EditDevice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit DNS server.
         /// </summary>
         public static string EditDNSServer {
@@ -4214,6 +4457,15 @@ namespace NETworkManager.Localization.Resources {
         public static string EditOIDProfile {
             get {
                 return ResourceManager.GetString("EditOIDProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit port.
+        /// </summary>
+        public static string EditPort {
+            get {
+                return ResourceManager.GetString("EditPort", resourceCulture);
             }
         }
         
@@ -4991,6 +5243,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Events {
             get {
                 return ResourceManager.GetString("Events", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every {0} min.
+        /// </summary>
+        public static string EveryXMinutes {
+            get {
+                return ResourceManager.GetString("EveryXMinutes", resourceCulture);
             }
         }
         
@@ -6322,6 +6583,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Scans the range regularly while RedeMestre is running. Shows a notification when a new device appears, and when a device with "Alert when offline" does not answer two scans in a row or is back online..
+        /// </summary>
+        public static string HelpMessage_MonitorTheNetwork {
+            get {
+                return ResourceManager.GetString("HelpMessage_MonitorTheNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a &quot;Host is down&quot; notification is shown. Higher values reduce noise from flapping hosts..
         /// </summary>
         public static string HelpMessage_NotificationFailureThreshold {
@@ -7415,6 +7685,51 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The inventory file is damaged. It was kept as "{0}" and an empty inventory is used..
+        /// </summary>
+        public static string InventoryDamagedMessage {
+            get {
+                return ResourceManager.GetString("InventoryDamagedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No device answered. The inventory was not changed. Check the IP range and the network connection of this computer..
+        /// </summary>
+        public static string InventoryNoAnswerMessage {
+            get {
+                return ResourceManager.GetString("InventoryNoAnswerMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The inventory could not be saved: {0}.
+        /// </summary>
+        public static string InventoryNotSavedMessage {
+            get {
+                return ResourceManager.GetString("InventoryNotSavedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The IP range is too large (maximum {0} addresses)..
+        /// </summary>
+        public static string InventoryRangeTooLargeMessage {
+            get {
+                return ResourceManager.GetString("InventoryRangeTooLargeMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} devices answered: {1} new, {2} back online, {3} went offline..
+        /// </summary>
+        public static string InventoryScanResultMessage {
+            get {
+                return ResourceManager.GetString("InventoryScanResultMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to IP address.
         /// </summary>
         public static string IPAddress {
@@ -7880,6 +8195,15 @@ namespace NETworkManager.Localization.Resources {
         public static string LastScanAtX {
             get {
                 return ResourceManager.GetString("LastScanAtX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last seen.
+        /// </summary>
+        public static string LastSeen {
+            get {
+                return ResourceManager.GetString("LastSeen", resourceCulture);
             }
         }
         
@@ -8578,6 +8902,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mark as authorized.
+        /// </summary>
+        public static string MarkAsAuthorized {
+            get {
+                return ResourceManager.GetString("MarkAsAuthorized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Master Password.
         /// </summary>
         public static string MasterPassword {
@@ -9127,6 +9460,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Monitor the network.
+        /// </summary>
+        public static string MonitorTheNetwork {
+            get {
+                return ResourceManager.GetString("MonitorTheNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Move.
         /// </summary>
         public static string Move {
@@ -9541,6 +9883,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New device.
+        /// </summary>
+        public static string NewDevice {
+            get {
+                return ResourceManager.GetString("NewDevice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to New password.
         /// </summary>
         public static string NewPassword {
@@ -9640,6 +9991,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No devices yet. Enter an IP range and start a scan..
+        /// </summary>
+        public static string NoDevicesMessage {
+            get {
+                return ResourceManager.GetString("NoDevicesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No DNS record found for &quot;{0}&quot;! Check your input and the settings..
         /// </summary>
         public static string NoDNSRecordFoundCheckYourInputAndSettings {
@@ -9690,6 +10050,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NoOpenPortsFound {
             get {
                 return ResourceManager.GetString("NoOpenPortsFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No ports yet. Add the ports of your patch panel to document where they go..
+        /// </summary>
+        public static string NoPatchPortsMessage {
+            get {
+                return ResourceManager.GetString("NoPatchPortsMessage", resourceCulture);
             }
         }
         
@@ -9763,6 +10132,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Note {
             get {
                 return ResourceManager.GetString("Note", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notes.
+        /// </summary>
+        public static string Notes {
+            get {
+                return ResourceManager.GetString("Notes", resourceCulture);
             }
         }
         
@@ -10226,6 +10604,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Outlet.
+        /// </summary>
+        public static string Outlet {
+            get {
+                return ResourceManager.GetString("Outlet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to override.
         /// </summary>
         public static string Override {
@@ -10321,6 +10708,24 @@ namespace NETworkManager.Localization.Resources {
         public static string Paste {
             get {
                 return ResourceManager.GetString("Paste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Patch panel.
+        /// </summary>
+        public static string PatchPanel {
+            get {
+                return ResourceManager.GetString("PatchPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Patch panels.
+        /// </summary>
+        public static string PatchPanels {
+            get {
+                return ResourceManager.GetString("PatchPanels", resourceCulture);
             }
         }
         
@@ -12749,6 +13154,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Report....
+        /// </summary>
+        public static string ReportDots {
+            get {
+                return ResourceManager.GetString("ReportDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Report an issue or create a feature request..
         /// </summary>
         public static string ReportIssueOrCreateFeatureRequest {
@@ -15092,6 +15506,24 @@ namespace NETworkManager.Localization.Resources {
         public static string SupportThisProjectWithADonation {
             get {
                 return ResourceManager.GetString("SupportThisProjectWithADonation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch.
+        /// </summary>
+        public static string Switch {
+            get {
+                return ResourceManager.GetString("Switch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch port.
+        /// </summary>
+        public static string SwitchPort {
+            get {
+                return ResourceManager.GetString("SwitchPort", resourceCulture);
             }
         }
         

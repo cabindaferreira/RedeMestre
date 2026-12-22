@@ -1800,7 +1800,7 @@ Changes to this value will take effect after restarting the application.</value>
   <data name="WelcomeMessage" xml:space="preserve">
     <value>Thank you for using RedeMestre!
 
-If you enjoy it, please consider supporting its development — whether by leaving a star on GitHub, making a donation, or simply sharing it with others. Your support helps keep the project going and growing.</value>
+You can report problems and suggest improvements on GitHub.</value>
   </data>
   <data name="HelpMessage_CheckForUpdatesAtStartup" xml:space="preserve">
     <value>When starting the program, it checks in the background whether a new program version is available on GitHub.
@@ -5821,5 +5821,149 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   </data>
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
     <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
+  </data>
+  <data name="ApplicationName_Inventory" xml:space="preserve">
+    <value>Devices</value>
+  </data>
+  <data name="Devices" xml:space="preserve">
+    <value>Devices</value>
+  </data>
+  <data name="DeviceType_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="DeviceType_Router" xml:space="preserve">
+    <value>Router</value>
+  </data>
+  <data name="DeviceType_Switch" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="DeviceType_AccessPoint" xml:space="preserve">
+    <value>Access point</value>
+  </data>
+  <data name="DeviceType_Firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="DeviceType_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="DeviceType_Computer" xml:space="preserve">
+    <value>Computer</value>
+  </data>
+  <data name="DeviceType_Printer" xml:space="preserve">
+    <value>Printer</value>
+  </data>
+  <data name="DeviceType_Camera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="DeviceType_Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="DeviceType_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="DeviceStatus_NotChecked" xml:space="preserve">
+    <value>Not checked</value>
+  </data>
+  <data name="DeviceStatus_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="DeviceStatus_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Last seen</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Authorized</value>
+  </data>
+  <data name="MarkAsAuthorized" xml:space="preserve">
+    <value>Mark as authorized</value>
+  </data>
+  <data name="AlertWhenOffline" xml:space="preserve">
+    <value>Alert when offline</value>
+  </data>
+  <data name="AddDevice" xml:space="preserve">
+    <value>Add device</value>
+  </data>
+  <data name="AddDeviceDots" xml:space="preserve">
+    <value>Add device...</value>
+  </data>
+  <data name="EditDevice" xml:space="preserve">
+    <value>Edit device</value>
+  </data>
+  <data name="DeleteDevices" xml:space="preserve">
+    <value>Delete devices</value>
+  </data>
+  <data name="DeleteDevicesMessage" xml:space="preserve">
+    <value>The selected devices are permanently deleted from the inventory:</value>
+  </data>
+  <data name="MonitorTheNetwork" xml:space="preserve">
+    <value>Monitor the network</value>
+  </data>
+  <data name="EveryXMinutes" xml:space="preserve">
+    <value>Every {0} min</value>
+  </data>
+  <data name="HelpMessage_MonitorTheNetwork" xml:space="preserve">
+    <value>Scans the range regularly while RedeMestre is running. Shows a notification when a new device appears, and when a device with "Alert when offline" does not answer two scans in a row or is back online.</value>
+  </data>
+  <data name="ReportDots" xml:space="preserve">
+    <value>Report...</value>
+  </data>
+  <data name="PatchPanels" xml:space="preserve">
+    <value>Patch panels</value>
+  </data>
+  <data name="PatchPanel" xml:space="preserve">
+    <value>Patch panel</value>
+  </data>
+  <data name="Outlet" xml:space="preserve">
+    <value>Outlet</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="SwitchPort" xml:space="preserve">
+    <value>Switch port</value>
+  </data>
+  <data name="AddPort" xml:space="preserve">
+    <value>Add port</value>
+  </data>
+  <data name="AddPortDots" xml:space="preserve">
+    <value>Add port...</value>
+  </data>
+  <data name="EditPort" xml:space="preserve">
+    <value>Edit port</value>
+  </data>
+  <data name="DeletePorts" xml:space="preserve">
+    <value>Delete ports</value>
+  </data>
+  <data name="DeletePortsMessage" xml:space="preserve">
+    <value>The selected ports are permanently deleted:</value>
+  </data>
+  <data name="NoDevicesMessage" xml:space="preserve">
+    <value>No devices yet. Enter an IP range and start a scan.</value>
+  </data>
+  <data name="NoPatchPortsMessage" xml:space="preserve">
+    <value>No ports yet. Add the ports of your patch panel to document where they go.</value>
+  </data>
+  <data name="InventoryScanResultMessage" xml:space="preserve">
+    <value>{0} devices answered: {1} new, {2} back online, {3} went offline.</value>
+  </data>
+  <data name="InventoryNoAnswerMessage" xml:space="preserve">
+    <value>No device answered. The inventory was not changed. Check the IP range and the network connection of this computer.</value>
+  </data>
+  <data name="InventoryDamagedMessage" xml:space="preserve">
+    <value>The inventory file is damaged. It was kept as "{0}" and an empty inventory is used.</value>
+  </data>
+  <data name="InventoryNotSavedMessage" xml:space="preserve">
+    <value>The inventory could not be saved: {0}</value>
+  </data>
+  <data name="InventoryRangeTooLargeMessage" xml:space="preserve">
+    <value>The IP range is too large (maximum {0} addresses).</value>
+  </data>
+  <data name="NewDevice" xml:space="preserve">
+    <value>New device</value>
   </data>
 </root>

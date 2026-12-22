@@ -5287,6 +5287,75 @@ public class SettingsInfo : INotifyPropertyChanged
 
     #endregion
 
+    #region Inventory
+
+    public string Inventory_ScanRange
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool Inventory_MonitoringEnabled
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public int Inventory_MonitoringInterval
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Inventory_MonitoringInterval;
+
+    public string Inventory_ExportFilePath
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ExportFileType Inventory_ExportFileType
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Inventory_ExportFileType;
+
+    #endregion
+
     #region NeighborTable
 
     public bool NeighborTable_AutoRefreshEnabled

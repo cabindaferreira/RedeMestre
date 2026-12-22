@@ -972,6 +972,15 @@ public static class SettingsManager
 
             SetDefaultLists(Current);
         }
+
+        // New tool: Devices (behind the dashboard)
+        if (Current.General_ApplicationList.All(x => x.Name != ApplicationName.Inventory))
+        {
+            Log.Info("Add the tool \"Inventory\" to the application list...");
+
+            Current.General_ApplicationList.Insert(Math.Min(1, Current.General_ApplicationList.Count),
+                new ApplicationInfo(ApplicationName.Inventory));
+        }
     }
     #endregion
 }

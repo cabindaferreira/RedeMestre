@@ -660,6 +660,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         NetworkChange.NetworkAvailabilityChanged += (_, _) => OnNetworkHasChanged();
         NetworkChange.NetworkAddressChanged += (_, _) => OnNetworkHasChanged();
 
+        // Monitoring of the network (inventory), also if the tool isn't opened
+        if (SettingsManager.Current.Inventory_MonitoringEnabled)
+            Inventory.InventoryService.Current.ApplyMonitoring();
+
         // Search for updates... 
         if (PolicyManager.Current?.Update_CheckForUpdatesAtStartup
             ?? SettingsManager.Current.Update_CheckForUpdatesAtStartup)
@@ -795,6 +799,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     private ConnectionsView _connectionsView;
     private ListenersView _listenersView;
     private NeighborTableView _neighborTableView;
+    private InventoryView _inventoryView;
 
     /// <summary>
     ///     Method when the application view becomes visible (again). Either when switching the applications
@@ -1037,6 +1042,14 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 ContentControlApplication.Content = _neighborTableView;
                 break;
+            case ApplicationName.Inventory:
+                if (_inventoryView == null)
+                    _inventoryView = new InventoryView();
+                else
+                    _inventoryView.OnViewVisible();
+
+                ContentControlApplication.Content = _inventoryView;
+                break;
             default:
                 Log.Error("Cannot show unknown application view: " + name);
                 break;
@@ -1133,6 +1146,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 break;
             case ApplicationName.NeighborTable:
                 _neighborTableView?.OnViewHide();
+                break;
+            case ApplicationName.Inventory:
+                _inventoryView?.OnViewHide();
                 break;
             default:
                 Log.Error("Cannot hide unknown application view: " + name);

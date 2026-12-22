@@ -539,6 +539,10 @@ public static class GlobalStaticConfiguration
     // Neighbor Table
     public static ExportFileType NeighborTable_ExportFileType => ExportFileType.Csv;
 
+    // Inventory (interval of the monitoring in minutes)
+    public static int Inventory_MonitoringInterval => 5;
+    public static ExportFileType Inventory_ExportFileType => ExportFileType.Csv;
+
     public static AutoRefreshTimeInfo NeighborTable_AutoRefreshTime =>
         AutoRefreshTime.GetDefaults.First(x => x.Value == 30 && x.TimeUnit == TimeUnit.Second);
 

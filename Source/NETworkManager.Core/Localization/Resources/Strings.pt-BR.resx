@@ -1800,7 +1800,7 @@ Alterar esse valor requer uma reinicialização do aplicativo para entrar em vig
   <data name="WelcomeMessage" xml:space="preserve">
     <value>Obrigado por usar o RedeMestre!
 
-Se você gostou, considere apoiar o desenvolvimento — seja deixando uma estrela no GitHub, fazendo uma doação ou simplesmente compartilhando com outras pessoas. Seu apoio ajuda a manter o projeto funcionando e crescendo.</value>
+Pode comunicar problemas e sugerir melhorias no GitHub.</value>
   </data>
   <data name="HelpMessage_CheckForUpdatesAtStartup" xml:space="preserve">
     <value>Ao iniciar o programa, ele verifica em segundo plano se uma nova versão do programa está disponível no GitHub.
@@ -5821,5 +5821,149 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   </data>
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
     <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
+  </data>
+  <data name="ApplicationName_Inventory" xml:space="preserve">
+    <value>Equipamentos</value>
+  </data>
+  <data name="Devices" xml:space="preserve">
+    <value>Equipamentos</value>
+  </data>
+  <data name="DeviceType_Unknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
+  <data name="DeviceType_Router" xml:space="preserve">
+    <value>Router</value>
+  </data>
+  <data name="DeviceType_Switch" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="DeviceType_AccessPoint" xml:space="preserve">
+    <value>Ponto de acesso</value>
+  </data>
+  <data name="DeviceType_Firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="DeviceType_Server" xml:space="preserve">
+    <value>Servidor</value>
+  </data>
+  <data name="DeviceType_Computer" xml:space="preserve">
+    <value>Computador</value>
+  </data>
+  <data name="DeviceType_Printer" xml:space="preserve">
+    <value>Impressora</value>
+  </data>
+  <data name="DeviceType_Camera" xml:space="preserve">
+    <value>Câmara</value>
+  </data>
+  <data name="DeviceType_Phone" xml:space="preserve">
+    <value>Telefone</value>
+  </data>
+  <data name="DeviceType_Other" xml:space="preserve">
+    <value>Outro</value>
+  </data>
+  <data name="DeviceStatus_NotChecked" xml:space="preserve">
+    <value>Não verificado</value>
+  </data>
+  <data name="DeviceStatus_Online" xml:space="preserve">
+    <value>Ligado</value>
+  </data>
+  <data name="DeviceStatus_Offline" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Visto pela última vez</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Autorizado</value>
+  </data>
+  <data name="MarkAsAuthorized" xml:space="preserve">
+    <value>Marcar como autorizado</value>
+  </data>
+  <data name="AlertWhenOffline" xml:space="preserve">
+    <value>Avisar quando desligar</value>
+  </data>
+  <data name="AddDevice" xml:space="preserve">
+    <value>Adicionar equipamento</value>
+  </data>
+  <data name="AddDeviceDots" xml:space="preserve">
+    <value>Adicionar equipamento...</value>
+  </data>
+  <data name="EditDevice" xml:space="preserve">
+    <value>Editar equipamento</value>
+  </data>
+  <data name="DeleteDevices" xml:space="preserve">
+    <value>Eliminar equipamentos</value>
+  </data>
+  <data name="DeleteDevicesMessage" xml:space="preserve">
+    <value>Os equipamentos seleccionados são eliminados do inventário de forma permanente:</value>
+  </data>
+  <data name="MonitorTheNetwork" xml:space="preserve">
+    <value>Vigiar a rede</value>
+  </data>
+  <data name="EveryXMinutes" xml:space="preserve">
+    <value>A cada {0} min</value>
+  </data>
+  <data name="HelpMessage_MonitorTheNetwork" xml:space="preserve">
+    <value>Analisa o intervalo regularmente enquanto o RedeMestre estiver aberto. Mostra um aviso quando aparece um equipamento novo, e quando um equipamento com "Avisar quando desligar" não responde a duas análises seguidas ou volta a responder.</value>
+  </data>
+  <data name="ReportDots" xml:space="preserve">
+    <value>Relatório...</value>
+  </data>
+  <data name="PatchPanels" xml:space="preserve">
+    <value>Patch panels</value>
+  </data>
+  <data name="PatchPanel" xml:space="preserve">
+    <value>Patch panel</value>
+  </data>
+  <data name="Outlet" xml:space="preserve">
+    <value>Tomada</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="SwitchPort" xml:space="preserve">
+    <value>Porta do switch</value>
+  </data>
+  <data name="AddPort" xml:space="preserve">
+    <value>Adicionar porta</value>
+  </data>
+  <data name="AddPortDots" xml:space="preserve">
+    <value>Adicionar porta...</value>
+  </data>
+  <data name="EditPort" xml:space="preserve">
+    <value>Editar porta</value>
+  </data>
+  <data name="DeletePorts" xml:space="preserve">
+    <value>Eliminar portas</value>
+  </data>
+  <data name="DeletePortsMessage" xml:space="preserve">
+    <value>As portas seleccionadas são eliminadas de forma permanente:</value>
+  </data>
+  <data name="NoDevicesMessage" xml:space="preserve">
+    <value>Ainda não há equipamentos. Indique um intervalo de IP e inicie a análise.</value>
+  </data>
+  <data name="NoPatchPortsMessage" xml:space="preserve">
+    <value>Ainda não há portas. Adicione as portas do patch panel para registar para onde vão.</value>
+  </data>
+  <data name="InventoryScanResultMessage" xml:space="preserve">
+    <value>{0} equipamentos responderam: {1} novos, {2} voltaram a ligar, {3} desligaram.</value>
+  </data>
+  <data name="InventoryNoAnswerMessage" xml:space="preserve">
+    <value>Nenhum equipamento respondeu. O inventário não foi alterado. Verifique o intervalo de IP e a ligação deste computador à rede.</value>
+  </data>
+  <data name="InventoryDamagedMessage" xml:space="preserve">
+    <value>O ficheiro do inventário está danificado. Foi guardado como "{0}" e está a ser usado um inventário vazio.</value>
+  </data>
+  <data name="InventoryNotSavedMessage" xml:space="preserve">
+    <value>Não foi possível guardar o inventário: {0}</value>
+  </data>
+  <data name="InventoryRangeTooLargeMessage" xml:space="preserve">
+    <value>O intervalo de IP é demasiado grande (máximo {0} endereços).</value>
+  </data>
+  <data name="NewDevice" xml:space="preserve">
+    <value>Equipamento novo</value>
   </data>
 </root>

@@ -18,6 +18,11 @@ public enum ApplicationName
     Dashboard,
 
     /// <summary>
+    ///     Inventory of the devices in the network and the ports of the patch panels.
+    /// </summary>
+    Inventory,
+
+    /// <summary>
     ///     Network interface application.
     /// </summary>
     NetworkInterface,

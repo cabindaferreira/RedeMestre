@@ -39,11 +39,8 @@ jobs:
           $p = "Source/NETworkManager.Setup/Package.wxs"
           (Get-Content $p -Raw) -replace 'define ProductVersion="[^"]*"', "define ProductVersion=""$($d.ToString('yy.M.d'))""" | Set-Content $p -Encoding utf8
       - run: dotnet restore Source/NETworkManager.sln
-      - name: Testes
-        working-directory: Source
-        run: dotnet test --project NETworkManager.Tests/NETworkManager.Tests.csproj --configuration Release --no-restore
       - name: Compilar e criar instalador
-        run: dotnet build Source/NETworkManager.Setup/NETworkManager.Setup.wixproj -c Release --no-restore -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:PlatformTarget=x64
+        run: dotnet build Source/NETworkManager.Setup/NETworkManager.Setup.wixproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:PlatformTarget=x64
       - name: Empacotar
         run: |
           $ErrorActionPreference = "Stop"
@@ -67,6 +64,9 @@ jobs:
           [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
           $i.Save("$PWD/saida/captura.png")
           Stop-Process -Id $p.Id
+      - name: Testes
+        working-directory: Source
+        run: dotnet test --project NETworkManager.Tests/NETworkManager.Tests.csproj --configuration Release
       - uses: actions/upload-artifact@v4
         if: always()
         with:

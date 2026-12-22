@@ -119,8 +119,8 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
 Calm look on top of MahApps.Metro (no WPF Fluent / WPF-UI). Use the existing tokens and styles instead of local colors,
 sizes or templates; theme-dependent brushes always with `DynamicResource`.
 
-**Themes** (`Appearance/` in `NETworkManager.UI`): MahApps `Light` / `Dark` plus own themes from `ThemeVariants` (dark Black,
-Midnight, Steel, Indigo; light Mist, Soft, Paper) and own accents (Sky, Ocean, Mint, Rose, Coral, Gold, Lavender,
+**Themes** (`Appearance/` in `NETworkManager.UI`): MahApps `Light` / `Dark` plus own themes from `ThemeVariants` (dark Navy,
+Black, Midnight, Steel, Indigo; light Mist, Soft, Paper) and own accents (Lagoon, Sky, Ocean, Mint, Rose, Coral, Gold, Lavender,
 Slate, Graphite), created on demand in `AppearanceManager.ChangeTheme` (on failure: the default theme). A theme is dark
 by the brightness of its background (`ThemeVariants.IsDark`), not by its name. Default: theme Navy, accent Lagoon. Settings:
 `Appearance_Theme`, `Appearance_Accent`, `Appearance_AccentGlowIntensity` (Off / Subtle / Medium (default) / Strong),
@@ -134,7 +134,9 @@ by the brightness of its background (`ThemeVariants.IsDark`), not by its name. D
 | `Brushes.Surface.Frame` | window frame, title bar, navigation |
 | `Brushes.Surface.Window` / `.Inactive` | `FrameWindow` background with the accent glow (half when inactive) |
 | `Brushes.Surface.Border` | all lines and surface borders (boxes, cards, separators, tabs, grid headers, popups, tooltips, dialogs); inputs / check boxes keep `MahApps.Brushes.Gray8` |
+| `Brushes.Surface.Card` | background of cards (`CardBorder`) |
 | `Brushes.Navigation.Selected` | selected tool in the navigation |
+| `Brushes.Accent.Vivid` | bright accent for indicators, icons and lines of the selected item - never behind text |
 | `Brushes.Control.MouseOver` / `.Pressed` / `.Border.MouseOver` | hover / pressed of icon buttons, lists, tabs; input border on hover |
 | `Brushes.Button.Background` / `.MouseOver` / `.Pressed` | secondary buttons, title bar fields |
 | `Brushes.Status.Success` / `.Warning` / `.Error` | status icons, texts, validation - never hard-code these colors |

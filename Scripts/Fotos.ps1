@@ -74,7 +74,7 @@ Foto "patch-panels"
 Abrir "Configurar" $ct::TabItem
 Campo "TextBoxHost" "127.0.0.1"; Campo "TextBoxPort" "2222"; Campo "TextBoxUsername" "admin"; Campo "PasswordBoxPassword" "Ensaio#2026"
 Carregar "Conectar"
-$null = Achar "Criar uma VLAN" $ct::ListItem
+try { $null = Achar "Criar uma VLAN" $ct::ListItem } catch { Foto "erro"; throw }
 Carregar "Diagnosticar o equipamento"; Start-Sleep 6
 Abrir "Atribuir endere$([char]0xE7)os IP automaticamente (DHCP)" $ct::ListItem
 Foto "configurar"

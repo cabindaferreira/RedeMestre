@@ -165,6 +165,8 @@ $ferramentas = @((Janela $p).FindAll([System.Windows.Automation.TreeScope]::Desc
 Write-Host "Ferramentas: $($ferramentas -join ', ')"
 if ($ferramentas.Count -ne 28) { throw "Esperava 28 ferramentas, encontrei $($ferramentas.Count)" }
 foreach ($f in $ferramentas) {
+    # O Windows pede autorizacao de localizacao ao abrir o Wi-Fi
+    if ($f -eq "Wi-Fi") { continue }
     Clicar $p $f
     Start-Sleep 2
     $null = Elemento $p $f ([System.Windows.Automation.ControlType]::Text)

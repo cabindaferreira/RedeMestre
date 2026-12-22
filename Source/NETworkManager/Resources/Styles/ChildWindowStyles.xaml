@@ -123,6 +123,8 @@
                                                                               VerticalAlignment="Stretch"
                                                                               HorizontalContentAlignment="{TemplateBinding TitleHorizontalAlignment}"
                                                                               VerticalContentAlignment="{TemplateBinding TitleVerticalAlignment}"
+                                                                              Margin="10,0,0,0"
+                                                                              FontWeight="SemiBold"
                                                                               Content="{TemplateBinding Title}"
                                                                               ContentCharacterCasing="{TemplateBinding TitleCharacterCasing}"
                                                                               ContentTemplate="{TemplateBinding TitleTemplate}"
@@ -255,7 +257,8 @@
         <Setter Property="EnableDropShadow" Value="True" />
         <!-- Dims the window behind the dialog (same in light and dark theme) -->
         <Setter Property="OverlayBrush" Value="{StaticResource Brushes.Overlay}" />
-        <Setter Property="TitleBarForeground" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
+        <Setter Property="TitleBarForeground" Value="{DynamicResource ResourceKey=MahApps.Brushes.Text}" />
+        <Setter Property="TitleFontFamily" Value="{DynamicResource MahApps.Fonts.Family.Control}" />
         <Setter Property="ChildWindowWidth" Value="500" />
         <Setter Property="ChildWindowMaxHeight" Value="500" />
     </Style>

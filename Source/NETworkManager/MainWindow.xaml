@@ -192,11 +192,11 @@
                 </ComboBox.ItemTemplate>
             </ComboBox>
             <Button Command="{Binding OpenRunCommand}" ToolTip="{x:Static localization:Strings.RunCommandDotsWithHotKey}"
-                    AutomationProperties.Name="{x:Static localization:Strings.RunCommandDotsWithHotKey}" Cursor="Hand" Focusable="False" >
+                    AutomationProperties.Name="{x:Static localization:Strings.RunCommandDotsWithHotKey}" Cursor="Hand" Focusable="False" Opacity="1">
                 <icons:LucideIcon Kind="Terminal" Width="20" Height="20" />
             </Button>
             <Button Command="{Binding OpenSettingsCommand}" ToolTip="{x:Static localization:Strings.Settings}"
-                    AutomationProperties.Name="{x:Static localization:Strings.Settings}" Cursor="Hand" Focusable="False" >
+                    AutomationProperties.Name="{x:Static localization:Strings.Settings}" Cursor="Hand" Focusable="False" Opacity="1">
                 <icons:LucideIcon Kind="Settings" Width="20" Height="20" />
             </Button>
         </mah:WindowCommands>

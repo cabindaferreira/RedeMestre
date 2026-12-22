@@ -41,10 +41,13 @@
             <!-- Disabled: no MahApps overlay, dimmed instead (see DefaultComboBox) -->
             <SolidColorBrush x:Key="MahApps.Brushes.Control.Disabled" Color="Transparent" />
             <!-- MahApps.Metro 3 sets this border thickness while the input has the focus -->
-            <Thickness x:Key="TextControlBorderThemeThicknessFocused">0,0,0,1</Thickness>
+            <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
         </Style.Resources>
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="mah:ControlsHelper.CornerRadius" Value="{StaticResource CornerRadius.Control}" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="8,0,4,0" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray8}" />
         <!-- Gray border while the input has the focus (like the keyboard focus ring), a bit darker / lighter border
@@ -55,7 +58,7 @@
         <Setter Property="ContextMenu" Value="{StaticResource CutCopyPasteContextMenu}" />
         <Setter Property="Validation.ErrorTemplate" Value="{StaticResource DefaultErrorTemplate}" />
         <Setter Property="mah:TextBoxHelper.Watermark" Value="{x:Static localization:Strings.SearchDots}" />
-        <!-- Underline only: takes the color of the surface it is on (e.g. navigation, profile panel) -->
+        <!-- Border only: takes the color of the surface it is on (e.g. navigation, profile panel) -->
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="mah:TextBoxHelper.ClearTextButton" Value="True" />
         <Style.Triggers>

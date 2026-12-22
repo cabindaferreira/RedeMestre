@@ -3125,7 +3125,7 @@ Se a opção for desabilitada novamente, os valores não serão mais modificados
     <value>A conexão do Gateway RD foi encerrada porque a autorização periódica do usuário falhou. Seu computador ou dispositivo não atendeu aos requisitos de proteção de acesso à rede (NAP) definidos pelo administrador da rede. Entre em contato com o administrador da rede para obter assistência.</value>
   </data>
   <data name="Connected" xml:space="preserve">
-    <value>Conectad</value>
+    <value>Conectado</value>
   </data>
   <data name="ErrorWhileScanningWiFiAdapterXXXWithErrorXXX" xml:space="preserve">
     <value>Erro ao examinar adaptador Wi-Fi "{0}" com erro: "{1}"</value>

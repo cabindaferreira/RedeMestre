@@ -21,8 +21,8 @@
     </UserControl.Resources>
     <DockPanel Margin="32,26,32,20">
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Text="{x:Static localization:Strings.ConfigureTab}" Style="{StaticResource PageTitleTextBlock}" Margin="0,0,0,4" />
-            <TextBlock Text="{x:Static localization:Strings.ConfigureIntroduction}" Style="{StaticResource PageSubtitleTextBlock}" Margin="0,0,0,16"
+            <TextBlock Text="{x:Static localization:Strings.ConfigureTab}" Style="{StaticResource PageTitleTextBlock}" Margin="0,0,0,8" />
+            <TextBlock Text="{x:Static localization:Strings.ConfigureIntroduction}" Style="{StaticResource PageSubtitleTextBlock}" Margin="0,-6,0,16"
                        Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
             <StackPanel IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}"
                         Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">

@@ -1,0 +1,65 @@
+﻿<!-- Copyright (c) .NET Foundation and contributors. All rights reserved. Licensed under the Microsoft Reciprocal License. See LICENSE.TXT file in the project root for full license information. -->
+
+
+<WixLocalization Culture="pt-pt" Language="2070" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Instalação do [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="CheckingForUpdatesLabel" Value="A procurar actualizações" />
+  <String Id="UpdateButton" Value="&amp;Actualizar para a versão [WixStdBAUpdateAvailable]" />
+  <String Id="InstallVersion" Value="Versão [WixBundleVersion]" />
+  <String Id="ConfirmCancelMessage" Value="Tem a certeza de que quer cancelar?" />
+  <String Id="ExecuteUpgradeRelatedBundleMessage" Value="Versão anterior" />
+  <String Id="HelpHeader" Value="Ajuda da instalação" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall - instala, repara ou desinstala. Instalar é a opção normal.&#xA;&#xA;/passive | /quiet - mostra só o progresso, ou não mostra nada.&#xA;&#xA;/norestart - não reinicia o computador.&#xA;/log ficheiro.txt - guarda o registo nesse ficheiro. Normalmente fica em %TEMP%." />
+  <String Id="HelpCloseButton" Value="&amp;Fechar" />
+  <String Id="InstallAcceptCheckbox" Value="&amp;Aceito os termos da licença" />
+  <String Id="InstallOptionsButton" Value="&amp;Opções" />
+  <String Id="InstallInstallButton" Value="&amp;Instalar" />
+  <String Id="InstallCancelButton" Value="&amp;Cancelar" />
+  <String Id="OptionsHeader" Value="Opções" />
+  <String Id="OptionsLocationLabel" Value="Pasta de instalação:" />
+  <String Id="OptionsBrowseButton" Value="&amp;Procurar" />
+  <String Id="OptionsOkButton" Value="&amp;OK" />
+  <String Id="OptionsCancelButton" Value="&amp;Cancelar" />
+  <String Id="ProgressHeader" Value="A instalar" />
+  <String Id="ProgressLabel" Value="A processar:" />
+  <String Id="OverallProgressPackageText" Value="A preparar..." />
+  <String Id="ProgressCancelButton" Value="&amp;Cancelar" />
+  <String Id="ModifyHeader" Value="Já está instalado" />
+  <String Id="ModifyRepairButton" Value="&amp;Reparar" />
+  <String Id="ModifyUninstallButton" Value="&amp;Desinstalar" />
+  <String Id="ModifyCancelButton" Value="&amp;Cancelar" />
+  <String Id="SuccessHeader" Value="Concluído" />
+  <String Id="SuccessCacheHeader" Value="Concluído" />
+  <String Id="SuccessInstallHeader" Value="Instalação concluída" />
+  <String Id="SuccessLayoutHeader" Value="Concluído" />
+  <String Id="SuccessModifyHeader" Value="Alteração concluída" />
+  <String Id="SuccessRepairHeader" Value="Reparação concluída" />
+  <String Id="SuccessUninstallHeader" Value="Desinstalação concluída" />
+  <String Id="SuccessUnsafeUninstallHeader" Value="Desinstalação concluída" />
+  <String Id="SuccessLaunchButton" Value="&amp;Abrir" />
+  <String Id="SuccessRestartText" Value="Reinicie o computador antes de usar o programa." />
+  <String Id="SuccessUninstallRestartText" Value="Reinicie o computador para terminar a desinstalação." />
+  <String Id="SuccessRestartButton" Value="&amp;Reiniciar" />
+  <String Id="SuccessCloseButton" Value="&amp;Fechar" />
+  <String Id="FailureHeader" Value="A instalação falhou" />
+  <String Id="FailureCacheHeader" Value="Falhou" />
+  <String Id="FailureInstallHeader" Value="A instalação falhou" />
+  <String Id="FailureLayoutHeader" Value="Falhou" />
+  <String Id="FailureModifyHeader" Value="A alteração falhou" />
+  <String Id="FailureRepairHeader" Value="A reparação falhou" />
+  <String Id="FailureUninstallHeader" Value="A desinstalação falhou" />
+  <String Id="FailureUnsafeUninstallHeader" Value="A desinstalação falhou" />
+  <String Id="FailureHyperlinkLogText" Value="Não foi possível concluir. Resolva o problema e tente de novo. Os pormenores estão no &lt;a href=&quot;#&quot;&gt;ficheiro de registo&lt;/a&gt;." />
+  <String Id="FailureRestartText" Value="Reinicie o computador para terminar de repor o estado anterior." />
+  <String Id="FailureRestartButton" Value="&amp;Reiniciar" />
+  <String Id="FailureCloseButton" Value="&amp;Fechar" />
+  <String Id="FilesInUseTitle" Value="Ficheiros em uso" />
+  <String Id="FilesInUseLabel" Value="Estes programas estão a usar ficheiros que têm de ser actualizados:" />
+  <String Id="FilesInUseNetfxCloseRadioButton" Value="Fechar os &amp;programas." />
+  <String Id="FilesInUseCloseRadioButton" Value="Fechar os &amp;programas e tentar abri-los de novo." />
+  <String Id="FilesInUseDontCloseRadioButton" Value="&amp;Não fechar. Será preciso reiniciar o computador." />
+  <String Id="FilesInUseRetryButton" Value="&amp;Tentar de novo" />
+  <String Id="FilesInUseIgnoreButton" Value="&amp;Ignorar" />
+  <String Id="FilesInUseExitButton" Value="&amp;Sair" />
+</WixLocalization>

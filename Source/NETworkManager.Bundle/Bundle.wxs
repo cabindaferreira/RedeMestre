@@ -1,0 +1,35 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+    <Bundle Name="RedeMestre"
+            Manufacturer="cabindaferreira"
+            Version="$(var.Versao)"
+            UpgradeCode="5b0f7c0e-3f0a-4f6b-9a53-8f1f3f0c7a21"
+            AboutUrl="https://github.com/cabindaferreira/RedeMestre"
+            IconSourceFile="..\NETworkManager\RedeMestre.ico"
+            Compressed="yes">
+        <BootstrapperApplication>
+            <bal:WixStandardBootstrapperApplication Theme="rtfLicense"
+                                                    LicenseFile="..\NETworkManager.Setup\Resources\LICENSE.rtf"
+                                                    LogoFile="..\..\Images\RedeMestre_64x64.png"
+                                                    LaunchTarget="[ProgramFiles64Folder]RedeMestre\RedeMestre.exe"
+                                                    SuppressOptionsUI="yes"/>
+            <!-- English is the default, Portuguese if Windows is in Portuguese (Portugal / Brazil) -->
+            <Payload Name="2070\thm.wxl" SourceFile="pt.wxl"/>
+            <Payload Name="1046\thm.wxl" SourceFile="pt.wxl"/>
+        </BootstrapperApplication>
+
+        <netfx:DotNetCoreSearch RuntimeType="desktop" Platform="x64" MajorVersion="10" Variable="DotNetDesktop"/>
+
+        <Chain>
+            <ExePackage Id="DotNetDesktop" DisplayName=".NET 10 Desktop Runtime"
+                        SourceFile="$(var.Runtime)"
+                        DetectCondition="DotNetDesktop &gt;= v10.0.0"
+                        InstallArguments="/install /quiet /norestart"
+                        Permanent="yes" PerMachine="yes" Vital="yes">
+                <ExitCode Value="3010" Behavior="scheduleReboot"/>
+            </ExePackage>
+            <MsiPackage Id="RedeMestre" SourceFile="$(var.Msi)"/>
+        </Chain>
+    </Bundle>
+</Wix>

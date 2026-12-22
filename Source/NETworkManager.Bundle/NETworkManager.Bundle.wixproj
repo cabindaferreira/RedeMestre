@@ -1,0 +1,13 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+    <!-- Setup as .exe: the MSI and the .NET Desktop Runtime in one file, works offline. Not part of the solution, built by
+         .github/workflows/redemestre-windows.yml with the properties Msi, Runtime (paths) and Versao. -->
+    <PropertyGroup>
+        <OutputType>Bundle</OutputType>
+        <OutputName>RedeMestre_Setup_x64</OutputName>
+        <DefineConstants>Msi=$(Msi);Runtime=$(Runtime);Versao=$(Versao)</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="WixToolset.BootstrapperApplications.wixext" Version="6.0.2"/>
+        <PackageReference Include="WixToolset.Netfx.wixext" Version="6.0.2"/>
+    </ItemGroup>
+</Project>

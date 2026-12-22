@@ -1,11 +1,10 @@
-Primeira versão pública do RedeMestre.
-
 ## Descarregar
 
-- **RedeMestre_Setup_x64.msi**: instalador.
+- **RedeMestre_Setup_x64.exe**: instalador, a escolha para a maioria das pessoas. Traz o .NET 10 e funciona sem internet.
 - **RedeMestre_Portable_x64.zip**: versão portátil, basta extrair e abrir `RedeMestre.exe`.
+- **RedeMestre_Setup_x64.msi**: para instalar em vários computadores.
 
-Precisa do Windows 10 22H2 ou posterior (64 bits) e do [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
+Precisa do Windows 10 22H2 ou posterior (64 bits). A versão portátil e o MSI precisam também do [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 Os ficheiros não têm assinatura digital, por isso o Windows pode mostrar um aviso ao abrir. Os códigos para os verificar estão em `SHA256SUMS`.
 
@@ -16,6 +15,7 @@ Os ficheiros não têm assinatura digital, por isso o Windows pode mostrar um av
 - **Configurar**: tarefas comuns em routers e switches sem escrever comandos, por SSH ou cabo de consola.
 - **Patch panels**: que tomada está ligada a que porta do switch.
 - Novo aspecto azul-noite e ciano.
+- Instalador `.exe` com tudo incluído.
 
 ## Antes de usar em equipamentos importantes
 

@@ -29,7 +29,9 @@ jobs:
       - name: Versao
         run: |
           $d = Get-Date
-          $v = $d.ToString("yyyy.M.d.0")
+          # A segunda versao publicada no mesmo dia termina em .1
+          $n = @(git ls-remote --tags --refs origin $d.ToString("yyyy.M.d.*")).Count
+          $v = $d.ToString("yyyy.M.d.") + $n
           "VERSAO=$v" >> $env:GITHUB_ENV
           foreach ($f in "Source/GlobalAssemblyInfo.cs", "Source/3rdparty/Dragablz/Properties/AssemblyInfo.cs") {
             $t = (Get-Content $f -Raw) -replace 'AssemblyFileVersion\("[^"]*"\)', "AssemblyFileVersion(""$v"")"
@@ -37,7 +39,7 @@ jobs:
             Set-Content $f $t -Encoding utf8
           }
           $p = "Source/NETworkManager.Setup/Package.wxs"
-          (Get-Content $p -Raw) -replace 'define ProductVersion="[^"]*"', "define ProductVersion=""$($d.ToString('yy.M.d'))""" | Set-Content $p -Encoding utf8
+          (Get-Content $p -Raw) -replace 'define ProductVersion="[^"]*"', "define ProductVersion=""$($d.ToString('yy.M.d'))""" -replace 'define FullVersion="[^"]*"', "define FullVersion=""$v""" | Set-Content $p -Encoding utf8
       - run: dotnet restore Source/NETworkManager.sln
       - name: Compilar e criar instalador
         run: dotnet build Source/NETworkManager.Setup/NETworkManager.Setup.wixproj -c Release -p:Platform=x64 -p:RuntimeIdentifier=win-x64 -p:PlatformTarget=x64
@@ -47,6 +49,15 @@ jobs:
           $b = "Source/NETworkManager/bin/x64/Release/net10.0-windows/win-x64"
           New-Item saida -ItemType Directory | Out-Null
           Copy-Item Source/NETworkManager.Setup/bin/x64/Release/en-US/NETworkManager.Setup.msi "saida/RedeMestre_Setup_x64.msi"
+          # Instalador .exe: o MSI e o .NET Desktop Runtime num so ficheiro
+          $net = "$env:RUNNER_TEMP\windowsdesktop-runtime-win-x64.exe"
+          Invoke-WebRequest https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe -OutFile $net
+          $a = Get-AuthenticodeSignature $net
+          if ($a.Status -ne "Valid" -or $a.SignerCertificate.Subject -notlike "*O=Microsoft Corporation*") { throw "Assinatura do .NET invalida: $($a.Status)" }
+          ".NET Desktop Runtime $((Get-Item $net).VersionInfo.ProductVersion)"
+          dotnet build Source/NETworkManager.Bundle/NETworkManager.Bundle.wixproj -c Release -p:Platform=x64 "-p:Msi=$PWD\saida\RedeMestre_Setup_x64.msi" "-p:Runtime=$net" "-p:Versao=$env:VERSAO"
+          if ($LASTEXITCODE -ne 0) { throw "O instalador .exe nao foi criado" }
+          Copy-Item (Get-ChildItem Source/NETworkManager.Bundle/bin -Recurse -Filter RedeMestre_Setup_x64.exe | Select-Object -First 1) saida
           Get-ChildItem $b -Recurse -Filter *.pdb | Remove-Item
           New-Item "$b/IsPortable.settings" -ItemType File | Out-Null
           Compress-Archive "$b/*" "saida/RedeMestre_Portable_x64.zip"
@@ -96,6 +107,36 @@ jobs:
         if: always()
         working-directory: Source
         run: dotnet test --project NETworkManager.Tests/NETworkManager.Tests.csproj --configuration Release
+      - name: Instalador .exe num Windows sem o .NET 10
+        run: |
+          $ErrorActionPreference = "Stop"
+          $setup = "$PWD\saida\RedeMestre_Setup_x64.exe"
+          $exe = "$env:ProgramFiles\RedeMestre\RedeMestre.exe"
+          $net = "$env:ProgramFiles\dotnet\shared\Microsoft.WindowsDesktop.App"
+          Get-ChildItem $net -Filter "10.*" | Remove-Item -Recurse -Force
+          Start-Process $setup -ArgumentList "-lang", "2070"
+          Start-Sleep 12
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object System.Drawing.Bitmap $s.Width, $s.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+          $i.Save("$PWD/saida/instalador.png")
+          Get-Process RedeMestre_Setup_x64 -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 3
+          $r = Start-Process $setup -ArgumentList "/install", "/quiet", "/norestart", "/log", "`"$PWD\saida\instalar-exe.log`"" -Wait -PassThru
+          "Codigo $($r.ExitCode); .NET: $((Get-ChildItem $net -Filter '10.*').Name)"
+          if ($r.ExitCode -notin 0, 3010 -or -not (Test-Path $exe)) { throw "A instalacao falhou" }
+          if (-not (Get-ChildItem $net -Filter "10.*")) { throw "O .NET 10 nao foi instalado" }
+          $p = Start-Process $exe -PassThru
+          Start-Sleep 20
+          $p.Refresh()
+          if ($p.HasExited -or -not $p.MainWindowTitle) { throw "O programa instalado nao abriu" }
+          "Instalado e aberto: $($p.MainWindowTitle)"
+          Stop-Process -Id $p.Id
+          $p.WaitForExit()
+          $r = Start-Process $setup -ArgumentList "/uninstall", "/quiet", "/norestart" -Wait -PassThru
+          if ($r.ExitCode -notin 0, 3010 -or (Test-Path $exe)) { throw "A desinstalacao falhou, codigo $($r.ExitCode)" }
+          "EXE: instalacao e desinstalacao concluidas"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -105,4 +146,4 @@ jobs:
         if: inputs.publicar
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:VERSAO saida/RedeMestre_Setup_x64.msi saida/RedeMestre_Portable_x64.zip saida/SHA256SUMS --latest --target $env:GITHUB_SHA --title "RedeMestre $env:VERSAO" --notes-file .github/notas-da-versao.md
+        run: gh release create $env:VERSAO saida/RedeMestre_Setup_x64.exe saida/RedeMestre_Setup_x64.msi saida/RedeMestre_Portable_x64.zip saida/SHA256SUMS --latest --target $env:GITHUB_SHA --title "RedeMestre $env:VERSAO" --notes-file .github/notas-da-versao.md

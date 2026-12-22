@@ -1,13 +1,15 @@
 ﻿<Wix xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns="http://wixtoolset.org/schemas/v4/wxs">
     <?define ProductVersion="0.0.0" ?>
+    <?define FullVersion="0.0.0.0" ?>
 
-    <Package Name="RedeMestre 20$(var.ProductVersion).0"
+    <Package Name="RedeMestre $(var.FullVersion)"
              Manufacturer="cabindaferreira"
              Version="$(var.ProductVersion)"
 
              UpgradeCode="89d3cd40-8814-47dc-92c5-6ea2bbd41d05">
-        <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)"/>
+        <!-- The fourth part of the version (second release of a day) is ignored by the MSI -->
+        <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="!(loc.DowngradeError)"/>
 
         <!-- Include CAB file in MSI -->
         <MediaTemplate EmbedCab="true"/>

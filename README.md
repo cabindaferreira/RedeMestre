@@ -8,10 +8,16 @@ Scanner de IP e de portas, ping contínuo, traceroute, DNS, WiFi, SNMP, firewall
 
 ## Descarregar
 
-- **[Instalador para Windows (MSI)](https://github.com/cabindaferreira/RedeMestre/releases/latest/download/RedeMestre_Setup_x64.msi)**
-- [Versão portátil (ZIP)](https://github.com/cabindaferreira/RedeMestre/releases/latest/download/RedeMestre_Portable_x64.zip): extrair e abrir `RedeMestre.exe`
+**[Descarregar o RedeMestre para Windows (.exe)](https://github.com/cabindaferreira/RedeMestre/releases/latest/download/RedeMestre_Setup_x64.exe)**
 
-Precisa do [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0). [Todas as versões e novidades](https://github.com/cabindaferreira/RedeMestre/releases).
+O instalador traz tudo o que é preciso e funciona sem internet.
+
+Outras formas, que precisam do [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) já instalado:
+
+- [Versão portátil (ZIP)](https://github.com/cabindaferreira/RedeMestre/releases/latest/download/RedeMestre_Portable_x64.zip): extrair e abrir `RedeMestre.exe`
+- [Pacote MSI](https://github.com/cabindaferreira/RedeMestre/releases/latest/download/RedeMestre_Setup_x64.msi), para instalar em vários computadores
+
+[Todas as versões e novidades](https://github.com/cabindaferreira/RedeMestre/releases)
 
 ## Equipamentos
 
@@ -41,7 +47,7 @@ As fotos usam dados de exemplo e um switch simulado.
 
 ## Requisitos
 
-Windows 10 22H2 ou posterior, Windows 11 ou Windows Server, com o .NET 10 Desktop Runtime (x64).
+Windows 10 22H2 ou posterior, Windows 11 ou Windows Server, de 64 bits. O .NET 10 Desktop Runtime vem no instalador `.exe`.
 
 ## Compilar
 

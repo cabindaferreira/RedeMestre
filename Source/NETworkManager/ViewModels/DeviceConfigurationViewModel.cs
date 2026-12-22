@@ -155,6 +155,9 @@ public class DeviceConfigurationViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+
+            // The buttons are otherwise only updated by the next input of the user
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 
@@ -276,6 +279,9 @@ public class DeviceConfigurationViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+
+            // The buttons are otherwise only updated by the next input of the user
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 

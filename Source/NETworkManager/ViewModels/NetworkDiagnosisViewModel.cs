@@ -36,6 +36,9 @@ public class NetworkDiagnosisViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+
+            // The buttons are otherwise only updated by the next input of the user
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 

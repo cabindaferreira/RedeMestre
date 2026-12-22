@@ -42,6 +42,8 @@ function Fechar($p) {
     if (-not $p.WaitForExit(20000)) { $p.Kill(); throw "Nao fechou" }
 }
 
+trap { Captura "erro"; break }
+
 # 1. Primeiro arranque: cria as definicoes
 $p = Start-Process $Exe -PassThru
 Clicar $p "Continue"
@@ -104,6 +106,8 @@ function Campo($p, $propriedade, $valor, $texto) {
     if ($e.Current.ClassName -eq "NumericUpDown") {
         $e = $e.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
     }
+    # O valor e aceite quando o campo perde o foco
+    $e.SetFocus()
     $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($texto)
 }
 $id = [System.Windows.Automation.AutomationElement]::AutomationIdProperty
